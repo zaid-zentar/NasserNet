@@ -1,0 +1,72 @@
+/*
+ * NasserNet design tokens (Tailwind CSS v4, CSS-first config).
+ *
+ * Tokens in @theme generate utilities automatically, e.g.:
+ *   --color-brand-600  -> bg-brand-600 / text-brand-600 / border-brand-600
+ *   --font-display     -> font-display
+ *   --radius-xl        -> rounded-xl
+ *   --shadow-card      -> shadow-card
+ *
+ * Logical utilities (ms-*, me-*, ps-*, pe-*, start-*, end-*) are built into
+ * Tailwind v4 and follow the document direction (LTR / RTL).
+ */
+@theme {
+  /* Brand — zellige teal */
+  --color-brand-50: #effaf8;
+  --color-brand-100: #d7f2ee;
+  --color-brand-200: #b1e5de;
+  --color-brand-300: #7fd2c9;
+  --color-brand-400: #48b8af;
+  --color-brand-500: #279c95;
+  --color-brand-600: #1b7e7a;
+  --color-brand-700: #196561;
+  --color-brand-800: #184f4d;
+  --color-brand-900: #174240;
+  --color-brand-950: #072827;
+
+  /* Accent — saffron */
+  --color-accent-50: #fff9eb;
+  --color-accent-100: #ffefc6;
+  --color-accent-200: #ffdd88;
+  --color-accent-300: #ffc84a;
+  --color-accent-400: #ffb21f;
+  --color-accent-500: #f9950a;
+  --color-accent-600: #dd7002;
+  --color-accent-700: #b74e06;
+  --color-accent-800: #943c0c;
+  --color-accent-900: #7a320d;
+  --color-accent-950: #421605;
+
+  /* Semantic colors */
+  --color-background: #f8f7f3;
+  --color-surface: #ffffff;
+  --color-ink: #14201f;
+  --color-muted: #5f6f6d;
+  --color-line: #dfe7e5;
+  --color-success: #15803d;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Cairo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cairo', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px 0 rgb(7 40 39 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(7 40 39 / 0.08), 0 1px 2px -1px rgb(7 40 39 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(7 40 39 / 0.1), 0 2px 6px -2px rgb(7 40 39 / 0.06);
+  --shadow-lg: 0 12px 28px -6px rgb(7 40 39 / 0.14), 0 4px 10px -4px rgb(7 40 39 / 0.08);
+  --shadow-xl: 0 24px 48px -12px rgb(7 40 39 / 0.2);
+  --shadow-card: 0 1px 2px 0 rgb(7 40 39 / 0.04), 0 8px 24px -12px rgb(7 40 39 / 0.12);
+}
