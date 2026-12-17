@@ -2,7 +2,7 @@
 
 NasserNet is a Cash on Delivery (COD) online store built for the Moroccan market. This monorepo holds the React storefront/admin client, the FastAPI backend, and project documentation.
 
-> **Status:** scaffolding only — application code has not been written yet.
+> **Status:** foundation in progress — the frontend scaffold and the FastAPI health/API skeleton are in place; business features are not implemented yet.
 
 ## Structure
 
@@ -14,16 +14,35 @@ NasserNet is a Cash on Delivery (COD) online store built for the Moroccan market
 
 ## Planned stack
 
-- **Frontend:** React, Vite, TypeScript; Arabic, French, and English (RTL/LTR)
-- **Backend:** FastAPI (Python), Pydantic
+- **Frontend:** React, Vite, TypeScript, Tailwind CSS; Arabic, French, and English (RTL/LTR)
+- **Backend:** FastAPI (Python 3.11), Pydantic v2, Firebase Admin, Cloudinary, SlowAPI
 - **Database:** Firebase Firestore (accessed only by the backend)
 - **Payments:** Cash on Delivery only
 - **Market:** Morocco, prices in MAD
 
 ## Local setup
 
-1. Copy `.env.example` to `.env` (and/or app-level `.env` files) and fill in local values.
-2. Add Firebase credentials locally; `.env` files (other than `.env.example`) and service-account keys are ignored by Git.
-3. Tooling manifests (Vite app, Python dependencies) will be added with the first implementation milestone.
+### Frontend
 
-**Never commit real secrets or credentials.**
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+Runs at http://localhost:5173. See `frontend/README.md` for scripts and conventions.
+
+### Backend (Python 3.11)
+
+```powershell
+cd backend
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+Runs at http://localhost:8000 with Swagger UI at http://localhost:8000/docs and health check at http://localhost:8000/health. See `backend/README.md` for tests and lint commands.
+
+`.env` files (other than `.env.example`) and service-account keys are ignored by Git. **Never commit real secrets or credentials.**
