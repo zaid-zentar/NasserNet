@@ -310,7 +310,10 @@ ${Array.from({ length: 9 }, (_, r) => Array.from({ length: 11 }, (_, c) => `<cir
   },
 }
 
-export const zellige = (bg, ink) => `<pattern id="zl" width="160" height="160" patternUnits="userSpaceOnUse">
+export const zellige = (
+  bg,
+  ink,
+) => `<pattern id="zl" width="160" height="160" patternUnits="userSpaceOnUse">
 <rect width="160" height="160" fill="${bg}"/>
 <g fill="none" stroke="${ink}" stroke-width="3" opacity=".18">
 <path d="M80 20 L96 64 L140 80 L96 96 L80 140 L64 96 L20 80 L64 64 Z"/>

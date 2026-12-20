@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "title": "NasserNet : achetez en ligne, payez à la livraison au Maroc",
+    "description": "Mode, high-tech, maison et beauté livrés dans toutes les villes du Maroc. Vous payez en espèces à la réception."
+  },
+  "common": {
+    "store": "NasserNet",
+    "skip": "Aller au contenu",
+    "home": "Accueil",
+    "shop": "Boutique",
+    "categories": "Catégories",
+    "allCategories": "Toutes les catégories",
+    "deals": "Promos",
+    "newArrivals": "Nouveautés",
+    "bestSellers": "Meilleures ventes",
+    "trackOrder": "Suivre ma commande",
+    "help": "Aide",
+    "menu": "Menu",
+    "close": "Fermer",
+    "cart": "Panier",
+    "search": "Rechercher",
+    "language": "Langue",
+    "viewAll": "Tout voir",
+    "seeMore": "Voir plus",
+    "back": "Retour",
+    "retry": "Réessayer",
+    "loading": "Chargement",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "free": "Gratuite",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "whatsapp": "WhatsApp",
+    "orderOnWhatsapp": "Commander sur WhatsApp",
+    "chatOnWhatsapp": "Écrivez-nous sur WhatsApp",
+    "mockBanner": "Mode démo : données d’exemple, aucune vraie commande n’est passée."
+  },
+  "lang": { "ar": "العربية", "fr": "Français", "en": "English" },
+  "search": {
+    "placeholder": "Caftan, casque, argan…",
+    "label": "Rechercher des produits",
+    "products": "Produits",
+    "categories": "Catégories",
+    "noSuggestions": "Aucun résultat pour « {{q}} »",
+    "seeAll": "Voir tous les résultats pour « {{q}} »",
+    "popular": "Recherches populaires",
+    "popularTerms": ["Caftan", "Babouches", "Casque", "Argan", "Montre"]
+  },
+  "trust": {
+    "cod": { "title": "Paiement à la livraison", "text": "Payez à la réception du colis" },
+    "delivery": {
+      "title": "Livraison partout au Maroc",
+      "text": "En 24 à 72 h dans toutes les villes"
+    },
+    "returns": { "title": "Retours faciles", "text": "7 jours pour changer d’avis" },
+    "support": { "title": "Support WhatsApp", "text": "Réponse 7 jours sur 7" }
+  },
+  "home": {
+    "hero": [
+      {
+        "title": "Des caftans pour la saison des fêtes",
+        "text": "Finitions à la main, du S au XXL. Essayez chez vous, payez le livreur.",
+        "cta": "Voir la mode"
+      },
+      {
+        "title": "Audio et high-tech jusqu’à -35 %",
+        "text": "Casques, téléphones et montres garantis 12 mois.",
+        "cta": "Voir le high-tech"
+      },
+      {
+        "title": "Le plateau à thé, au complet",
+        "text": "Berrads ciselés, tajines de Safi et lanternes en laiton faits au Maroc.",
+        "cta": "Voir la maison"
+      }
+    ],
+    "heroAside": [
+      { "title": "Babouches dès 199 MAD", "cta": "Voir les chaussures" },
+      { "title": "Soins à l’argan pressé à froid", "cta": "Voir la beauté" }
+    ],
+    "slide": "Diapositive {{n}} sur {{total}}",
+    "goToSlide": "Aller à la diapositive {{n}}",
+    "pause": "Mettre en pause",
+    "play": "Lancer le diaporama",
+    "shopByCategory": "Acheter par catégorie",
+    "flashDeals": "Ventes flash",
+    "flashEnds": "Se termine dans",
+    "flashHint": "Nouvelles offres chaque nuit à minuit",
+    "bestSellers": "Meilleures ventes du mois",
+    "newArrivals": "Tout juste arrivés",
+    "banners": [
+      {
+        "title": "La beauté de la côte de l’argan",
+        "text": "Crèmes, huiles et parfums d’Essaouira et de la vallée du Dadès.",
+        "cta": "Découvrir la beauté"
+      },
+      {
+        "title": "Des sacs pour la ville et le souk",
+        "text": "Cuir, toile et tout ce qu’il faut pour tout emporter.",
+        "cta": "Découvrir les sacs"
+      }
+    ]
+  },
+  "time": {
+    "h": "h",
+    "m": "min",
+    "s": "s",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "seconds": "Secondes"
+  },
+  "product": {
+    "addToCart": "Ajouter au panier",
+    "adding": "Ajout…",
+    "added": "Ajouté au panier",
+    "quickAdd": "Ajouter {{name}} au panier",
+    "buyNow": "Commander",
+    "soldOut": "Épuisé",
+    "inStock": "En stock",
+    "onlyLeft_one": "Plus que {{count}} en stock",
+    "onlyLeft_other": "Plus que {{count}} en stock",
+    "sold": "{{count}} vendus",
+    "off": "-{{percent}} %",
+    "save": "Vous économisez {{amount}}",
+    "was": "Avant {{price}}",
+    "now": "Maintenant {{price}}",
+    "rating": "Noté {{rating}} sur 5",
+    "reviews_one": "{{count}} avis",
+    "reviews_other": "{{count}} avis",
+    "size": "Taille",
+    "color": "Couleur",
+    "chooseOption": "Choisissez une option",
+    "selectSize": "Choisissez une taille pour continuer",
+    "quantity": "Quantité",
+    "decrease": "Diminuer la quantité",
+    "increase": "Augmenter la quantité",
+    "gallery": "Images du produit",
+    "image": "Image {{n}}",
+    "zoom": "Agrandir l’image",
+    "closeZoom": "Fermer l’agrandissement",
+    "description": "Description",
+    "details": "Livraison et retours",
+    "reviewsTab": "Avis",
+    "related": "Vous aimerez aussi",
+    "codTitle": "Paiement à la livraison",
+    "codText": "Pas besoin de carte. Vérifiez le colis, puis payez le livreur.",
+    "deliveryTitle": "Livré en 24 à 72 h",
+    "deliveryText": "{{fee}} partout au Maroc, gratuite dès {{threshold}}.",
+    "returnsTitle": "Retours sous 7 jours",
+    "returnsText": "Les articles non utilisés dans leur emballage peuvent être retournés.",
+    "detailsText": [
+      "Chaque commande est confirmée par téléphone avant l’envoi.",
+      "Livraison en 24 h à Casablanca et Rabat, 48 à 72 h dans les autres villes.",
+      "Payez le livreur en espèces à la réception du colis.",
+      "Retour des articles non utilisés sous 7 jours, voir la politique de retour."
+    ],
+    "basedOn": "Sur {{count}} avis",
+    "stars_one": "{{count}} étoile",
+    "stars_other": "{{count}} étoiles",
+    "noReviews": "Pas encore d’avis. Les clients peuvent noter après la livraison.",
+    "verified": "Achat vérifié",
+    "notFound": "Ce produit n’est plus disponible.",
+    "share": "Partager",
+    "breadcrumb": "Fil d’Ariane",
+    "total": "Total"
+  },
+  "shop": {
+    "title": "Tous les produits",
+    "searchTitle": "Résultats pour « {{q}} »",
+    "results_one": "{{count}} produit",
+    "results_other": "{{count}} produits",
+    "filters": "Filtres",
+    "filter": "Filtrer",
+    "sort": "Trier par",
+    "sortOptions": {
+      "newest": "Nouveautés",
+      "best_selling": "Meilleures ventes",
+      "price_asc": "Prix croissant",
+      "price_desc": "Prix décroissant"
+    },
+    "category": "Catégorie",
+    "price": "Prix (MAD)",
+    "min": "Min",
+    "max": "Max",
+    "availability": "Disponibilité",
+    "onSale": "En promotion",
+    "inStock": "En stock uniquement",
+    "rating": "Avis clients",
+    "ratingUp": "{{n}} étoiles et plus",
+    "clearAll": "Tout effacer",
+    "removeFilter": "Retirer le filtre {{label}}",
+    "showResults_one": "Voir {{count}} produit",
+    "showResults_other": "Voir {{count}} produits",
+    "emptyTitle": "Aucun produit ne correspond à ces filtres",
+    "emptyText": "Retirez un filtre ou lancez une autre recherche.",
+    "page": "Page {{n}}",
+    "pagination": "Pagination"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "count_one": "{{count}} article",
+    "count_other": "{{count}} articles",
+    "emptyTitle": "Votre panier est vide",
+    "emptyText": "Parcourez les promos ou recherchez ce qu’il vous faut.",
+    "startShopping": "Commencer mes achats",
+    "subtotal": "Sous-total",
+    "delivery": "Livraison",
+    "total": "Total",
+    "freeLeft": "Plus que {{amount}} pour la livraison gratuite",
+    "freeUnlocked": "La livraison est gratuite",
+    "checkout": "Passer la commande",
+    "viewCart": "Voir le panier",
+    "continue": "Continuer mes achats",
+    "remove": "Retirer {{name}}",
+    "removed": "Retiré du panier",
+    "undo": "Annuler",
+    "maxStock": "Seulement {{count}} disponibles",
+    "codNote": "Vous payez en espèces à la réception."
+  },
+  "checkout": {
+    "title": "Commande",
+    "secure": "Vos coordonnées servent uniquement à livrer cette commande.",
+    "delivery": "Adresse de livraison",
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "phoneHint": "Nous appelons ce numéro pour confirmer. Format : 06 ou 07.",
+    "city": "Ville",
+    "cityPlaceholder": "Choisissez votre ville",
+    "address": "Adresse",
+    "addressPlaceholder": "Rue, immeuble, appartement, quartier",
+    "notes": "Note pour le livreur (facultatif)",
+    "payment": "Paiement",
+    "codTitle": "Paiement à la livraison",
+    "codText": "Payez le livreur à la réception du colis. Ni carte, ni paiement en ligne.",
+    "summary": "Récapitulatif",
+    "confirm": "Confirmer la commande",
+    "confirming": "Envoi de la commande…",
+    "payLater": "Vous payez à la réception de votre commande",
+    "terms": "En confirmant, vous acceptez les <terms>conditions de vente</terms>.",
+    "emptyTitle": "Rien à commander",
+    "emptyText": "Ajoutez d’abord des produits à votre panier.",
+    "errors": {
+      "fullName": "Indiquez votre prénom et votre nom",
+      "phone": "Indiquez un numéro mobile marocain, ex. 0612345678",
+      "city": "Choisissez une ville",
+      "address": "Indiquez l’adresse de livraison (8 caractères minimum)",
+      "failed": "La commande n’a pas été envoyée. Vérifiez votre connexion et réessayez.",
+      "stock": "Un des produits n’est plus en stock. Mettez à jour votre panier et réessayez."
+    }
+  },
+  "success": {
+    "title": "Commande reçue",
+    "text": "Merci {{name}}. Nous appelons le {{phone}} pour confirmer avant l’envoi.",
+    "code": "Numéro de commande",
+    "copy": "Copier",
+    "copied": "Copié",
+    "next": "La suite",
+    "steps": [
+      "Nous vous appelons dans quelques heures pour confirmer.",
+      "Votre colis part, livraison en 24 à 72 h.",
+      "Payez le livreur en espèces à la réception."
+    ],
+    "track": "Suivre cette commande",
+    "continue": "Continuer mes achats",
+    "missing": "Cette page de confirmation a expiré. Utilisez le suivi de commande pour vérifier votre commande."
+  },
+  "track": {
+    "title": "Suivre ma commande",
+    "text": "Saisissez le numéro de commande reçu et le téléphone utilisé pour commander.",
+    "code": "Numéro de commande",
+    "codePlaceholder": "NN-2026-000123",
+    "phone": "Téléphone",
+    "submit": "Suivre la commande",
+    "notFound": "Aucune commande ne correspond à ce numéro et ce téléphone. Vérifiez les deux et réessayez.",
+    "placed": "Passée le {{date}}",
+    "status": {
+      "new": "Reçue",
+      "confirmed": "Confirmée",
+      "shipped": "En route",
+      "delivered": "Livrée",
+      "cancelled": "Annulée",
+      "no_answer": "Nous n’avons pas pu vous joindre"
+    },
+    "statusHelp": {
+      "no_answer": "Appelez-nous ou écrivez-nous sur WhatsApp pour confirmer votre commande.",
+      "cancelled": "Cette commande a été annulée. Contactez-nous s’il s’agit d’une erreur."
+    },
+    "items": "Articles"
+  },
+  "about": {
+    "title": "À propos de NasserNet",
+    "lead": "Une boutique en ligne pensée pour le Maroc : vous ne payez qu’une fois le colis entre vos mains.",
+    "body": [
+      "NasserNet est née d’une idée simple : acheter en ligne ne devrait demander ni carte bancaire ni confiance aveugle. Chaque commande est confirmée par téléphone, livrée dans toutes les villes du royaume et payée en espèces à la porte.",
+      "Nous travaillons avec des artisans marocains pour les babouches, tajines, lanternes et caftans, et avec des distributeurs de confiance pour le high-tech, pour que chaque appareil arrive avec sa garantie."
+    ],
+    "stats": [
+      { "value": "120+", "label": "villes livrées" },
+      { "value": "24–72 h", "label": "délai de livraison" },
+      { "value": "7 jours", "label": "pour retourner un article" }
+    ]
+  },
+  "contact": {
+    "title": "Nous contacter",
+    "lead": "Le plus rapide est WhatsApp. Nous répondons tous les jours de 9 h à 21 h.",
+    "hours": "Tous les jours, 9 h – 21 h",
+    "email": "E-mail",
+    "formTitle": "Envoyez-nous un message",
+    "name": "Votre nom",
+    "phone": "Téléphone",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "sending": "Envoi…",
+    "sent": "Message envoyé. Nous répondons dans la journée.",
+    "errors": {
+      "name": "Indiquez votre nom",
+      "phone": "Indiquez un numéro valide",
+      "message": "Écrivez au moins 10 caractères"
+    }
+  },
+  "legal": {
+    "updated": "Mis à jour le {{date}}",
+    "toc": "Sur cette page",
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "sections": [
+        {
+          "h": "Ce que nous collectons",
+          "p": "Pour livrer une commande, nous collectons votre nom, votre téléphone, votre ville, votre adresse et une note facultative. Nous ne demandons aucune donnée bancaire puisque le paiement se fait à la livraison."
+        },
+        {
+          "h": "Pourquoi nous l’utilisons",
+          "p": "Vos données servent à confirmer la commande par téléphone, à remettre le colis au livreur et à gérer les retours. Nous ne vendons ni ne louons vos données."
+        },
+        {
+          "h": "Cookies et mesure d’audience",
+          "p": "Des cookies essentiels conservent votre panier et votre langue. Les cookies de mesure, qui nous montrent quels produits sont consultés, ne sont déposés que si vous les acceptez dans les paramètres."
+        },
+        {
+          "h": "Durée de conservation",
+          "p": "Les données de commande sont conservées le temps exigé par la comptabilité et le droit de la consommation, puis supprimées."
+        },
+        {
+          "h": "Vos droits",
+          "p": "Conformément à la loi marocaine 09-08, vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous contactant sur WhatsApp ou par e-mail."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions générales de vente",
+      "sections": [
+        {
+          "h": "Commandes",
+          "p": "Une commande est définitive une fois confirmée avec vous par téléphone. Les prix sont indiqués en dirhams marocains, toutes taxes comprises."
+        },
+        {
+          "h": "Paiement",
+          "p": "Le paiement se fait en espèces au livreur, à la réception. Aucun paiement en ligne n’est demandé."
+        },
+        {
+          "h": "Livraison",
+          "p": "Nous livrons dans toutes les villes du Maroc, en général sous 24 à 72 heures après confirmation. Les frais sont affichés avant la confirmation et offerts au-delà du seuil indiqué dans le panier."
+        },
+        {
+          "h": "Garantie",
+          "p": "Les produits électroniques bénéficient de la garantie constructeur indiquée sur la fiche produit. Conservez l’emballage et le bon de livraison."
+        },
+        {
+          "h": "Litiges",
+          "p": "Contactez-nous d’abord, nous répondons à chaque message. Les présentes conditions sont régies par le droit marocain."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Retours et échanges",
+      "sections": [
+        {
+          "h": "7 jours pour retourner",
+          "p": "Vous pouvez retourner un article non utilisé dans son emballage d’origine sous 7 jours après la livraison."
+        },
+        {
+          "h": "Comment retourner",
+          "p": "Envoyez-nous votre numéro de commande sur WhatsApp. Nous organisons un enlèvement ou vous indiquons le point de dépôt le plus proche."
+        },
+        {
+          "h": "Remboursements et échanges",
+          "p": "À réception de l’article, nous proposons un échange ou un remboursement par virement ou transfert d’argent sous 5 jours ouvrés."
+        },
+        {
+          "h": "Articles non retournables",
+          "p": "Produits de beauté et parfums ouverts, pour des raisons d’hygiène, et articles endommagés après la livraison."
+        }
+      ]
+    }
+  },
+  "cookies": {
+    "title": "Cookies sur NasserNet",
+    "text": "Nous utilisons des cookies essentiels pour votre panier et votre langue. Avec votre accord, nous mesurons aussi les produits consultés pour améliorer la boutique.",
+    "accept": "Tout accepter",
+    "reject": "Essentiels uniquement",
+    "settings": "Paramètres des cookies",
+    "save": "Enregistrer mes choix",
+    "essential": "Essentiels",
+    "essentialText": "Panier, langue et sécurité. Toujours actifs.",
+    "analytics": "Mesure d’audience",
+    "analyticsText": "Consultations et clics produits, anonymes.",
+    "always": "Toujours actifs",
+    "saved": "Choix des cookies enregistrés"
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas",
+    "text": "Le lien est peut-être ancien ou mal saisi. Cherchez dans la boutique ou revenez à l’accueil.",
+    "home": "Retour à l’accueil"
+  },
+  "errors": {
+    "title": "Le contenu n’a pas pu être chargé",
+    "text": "Vérifiez votre connexion et réessayez.",
+    "unavailable": "La boutique est momentanément indisponible. Réessayez dans un instant.",
+    "boundary": "Cette page a rencontré une erreur. Rechargez pour réessayer.",
+    "reload": "Recharger la page"
+  },
+  "footer": {
+    "tagline": "Vos achats en ligne partout au Maroc, payés à la livraison.",
+    "shop": "Boutique",
+    "help": "Aide",
+    "company": "Entreprise",
+    "about": "À propos",
+    "contact": "Contact",
+    "privacy": "Confidentialité",
+    "terms": "Conditions de vente",
+    "returns": "Retours",
+    "cookies": "Paramètres des cookies",
+    "follow": "Suivez-nous",
+    "newsletter": "Les promos sur WhatsApp",
+    "newsletterText": "Recevez les ventes flash avant tout le monde.",
+    "rights": "© {{year}} NasserNet. Tous droits réservés.",
+    "payment": "Paiement : à la livraison"
+  },
+  "nav": {
+    "home": "Accueil",
+    "categories": "Catégories",
+    "search": "Recherche",
+    "cart": "Panier",
+    "track": "Suivi"
+  },
+  "admin": {
+    "title": "Administration",
+    "login": {
+      "title": "Connexion au tableau de bord",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "error": "E-mail ou mot de passe incorrect.",
+      "mockHint": "Mode démo : n’importe quel e-mail et un mot de passe de 6 caractères ou plus."
+    },
+    "logout": "Se déconnecter",
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "orders": "Commandes",
+      "products": "Produits",
+      "categories": "Catégories",
+      "reviews": "Avis",
+      "settings": "Paramètres",
+      "viewStore": "Voir la boutique"
+    },
+    "dashboard": {
+      "revenue": "CA livré",
+      "orders": "Commandes",
+      "newOrders": "À confirmer",
+      "avgBasket": "Panier moyen",
+      "chart": "Commandes, 14 derniers jours",
+      "top": "Produits phares",
+      "byStatus": "Commandes par statut",
+      "recent": "Dernières commandes"
+    },
+    "orders": {
+      "search": "Rechercher code, nom, téléphone ou ville",
+      "all": "Toutes",
+      "code": "Commande",
+      "customer": "Client",
+      "city": "Ville",
+      "total": "Total",
+      "status": "Statut",
+      "date": "Date",
+      "empty": "Aucune commande pour ce filtre.",
+      "detail": "Commande {{code}}",
+      "items": "Articles",
+      "notes": "Note du client",
+      "adminNotes": "Notes internes",
+      "changeStatus": "Changer le statut",
+      "updated": "Commande mise à jour",
+      "call": "Appeler",
+      "open": "Ouvrir la commande {{code}}"
+    },
+    "products": {
+      "new": "Nouveau produit",
+      "search": "Rechercher un produit",
+      "product": "Produit",
+      "price": "Prix",
+      "stock": "Stock",
+      "status": "Statut",
+      "active": "Visible",
+      "hidden": "Masqué",
+      "featured": "Mis en avant",
+      "empty": "Aucun produit pour l’instant.",
+      "deleted": "Produit supprimé",
+      "confirmDelete": "Supprimer « {{name}} » ? Cette action est définitive.",
+      "lowStock": "Stock faible"
+    },
+    "form": {
+      "newTitle": "Nouveau produit",
+      "editTitle": "Modifier le produit",
+      "general": "Général",
+      "titleField": "Titre",
+      "descriptionField": "Description",
+      "slug": "Slug d’URL",
+      "slugHint": "Minuscules, chiffres et tirets.",
+      "category": "Catégorie",
+      "pricing": "Prix et stock",
+      "priceBefore": "Prix d’origine (MAD)",
+      "priceAfter": "Prix de vente (MAD)",
+      "stock": "Stock",
+      "images": "Images",
+      "imagesHint": "JPG, PNG ou WebP, 5 Mo max. La première image sert de couverture.",
+      "upload": "Ajouter des images",
+      "uploading": "Envoi…",
+      "removeImage": "Retirer l’image {{n}}",
+      "makeCover": "Mettre en couverture",
+      "variants": "Tailles",
+      "variantsHint": "Séparées par des virgules, ex. S, M, L",
+      "visibility": "Visibilité",
+      "isActive": "Visible dans la boutique",
+      "isFeatured": "Mis en avant sur l’accueil",
+      "saved": "Produit enregistré",
+      "errors": {
+        "required": "Obligatoire",
+        "slug": "Minuscules, chiffres et tirets uniquement",
+        "priceAfter": "Doit être inférieur ou égal au prix d’origine",
+        "number": "Indiquez un nombre entier",
+        "fileType": "JPG, PNG ou WebP uniquement",
+        "fileSize": "Image de plus de 5 Mo"
+      }
+    },
+    "categories": {
+      "new": "Nouvelle catégorie",
+      "name": "Nom",
+      "slug": "Slug",
+      "order": "Ordre",
+      "image": "URL de l’image",
+      "products": "Produits",
+      "saved": "Catégorie enregistrée",
+      "deleted": "Catégorie supprimée",
+      "inUse": "Déplacez d’abord ses produits vers une autre catégorie."
+    },
+    "reviews": {
+      "pending": "En attente",
+      "approved": "Approuvés",
+      "rejected": "Refusés",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "empty": "Aucun avis dans cette liste.",
+      "updated": "Avis mis à jour"
+    },
+    "settings": {
+      "store": "Boutique",
+      "storeName": "Nom de la boutique",
+      "whatsapp": "Numéro WhatsApp",
+      "delivery": "Livraison",
+      "deliveryFee": "Frais de livraison (MAD)",
+      "threshold": "Livraison gratuite dès (MAD)",
+      "announcement": "Bandeau d’annonce",
+      "announcementHint": "Laissez vide pour masquer le bandeau dans cette langue.",
+      "social": "Réseaux sociaux",
+      "saved": "Paramètres enregistrés"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "Rien de nouveau.",
+      "markRead": "Tout marquer comme lu",
+      "order": "Nouvelle commande {{title}}",
+      "review": "Avis de {{title}} à modérer",
+      "stock": "Stock faible : {{title}}",
+      "open": "Notifications, {{count}} non lues"
+    }
+  }
+}

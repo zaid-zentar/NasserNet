@@ -1,20 +1,27 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="fr" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1b7e7a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a3bc4" />
     <meta
       name="description"
-      content="NasserNet — online shopping in Morocco with cash on delivery."
+      content="Mode, high-tech, maison et beauté livrés dans toutes les villes du Maroc. Paiement à la livraison."
     />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>NasserNet</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      // Set language and direction before first paint so RTL pages never flash LTR.
+      ;(function () {
+        try {
+          var q = new URLSearchParams(location.search).get('lang')
+          var l = q || localStorage.getItem('nn-lang') || (navigator.language || 'fr').slice(0, 2)
+          if (['ar', 'fr', 'en'].indexOf(l) < 0) l = 'fr'
+          document.documentElement.lang = l
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -123,15 +123,47 @@ function sceneSvg(items) {
 // --------------------------------------------------------------------------
 const jobs = []
 for (const [key, spec] of Object.entries(products)) {
-  jobs.push({ key: `products/${key}-1`, svg: productSvg(spec, false), w: 1200, h: 1500, alpha: false, widths: [320, 640, 960], avif: false })
-  jobs.push({ key: `products/${key}-2`, svg: productSvg(spec, true), w: 1200, h: 1500, alpha: false, widths: [320, 640, 960], avif: false })
+  jobs.push({
+    key: `products/${key}-1`,
+    svg: productSvg(spec, false),
+    w: 1200,
+    h: 1500,
+    alpha: false,
+    widths: [320, 640, 960],
+    avif: false,
+  })
+  jobs.push({
+    key: `products/${key}-2`,
+    svg: productSvg(spec, true),
+    w: 1200,
+    h: 1500,
+    alpha: false,
+    widths: [320, 640, 960],
+    avif: false,
+  })
 }
 for (const [key, spec] of Object.entries(categories)) {
-  jobs.push({ key: `categories/${key}`, svg: singleSvg(spec), w: 800, h: 800, alpha: true, widths: [160, 320, 480], avif: false })
+  jobs.push({
+    key: `categories/${key}`,
+    svg: singleSvg(spec),
+    w: 800,
+    h: 800,
+    alpha: true,
+    widths: [160, 320, 480],
+    avif: false,
+  })
 }
 for (const [key, items] of Object.entries(scenes)) {
   const hero = key.startsWith('hero')
-  jobs.push({ key: `${hero ? 'hero' : 'banners'}/${key}`, svg: sceneSvg(items), w: 1440, h: 1200, alpha: true, widths: hero ? [480, 800, 1200] : [400, 640, 960], avif: true })
+  jobs.push({
+    key: `${hero ? 'hero' : 'banners'}/${key}`,
+    svg: sceneSvg(items),
+    w: 1440,
+    h: 1200,
+    alpha: true,
+    widths: hero ? [480, 800, 1200] : [400, 640, 960],
+    avif: true,
+  })
 }
 
 const browser = await chromium.launch()
@@ -140,14 +172,22 @@ const manifest = {}
 
 for (const job of jobs) {
   await page.setViewportSize({ width: job.w, height: job.h })
-  await page.setContent(`<html><body style="margin:0;background:transparent">${job.svg}</body></html>`)
+  await page.setContent(
+    `<html><body style="margin:0;background:transparent">${job.svg}</body></html>`,
+  )
   let png = await page.locator('svg').screenshot({ omitBackground: job.alpha })
   if (job.alpha) {
     // Crop transparent margins so the artwork fills its box, then keep a small gutter.
     const trimmed = await sharp(png).trim().toBuffer({ resolveWithObject: true })
     const pad = Math.round(Math.max(trimmed.info.width, trimmed.info.height) * 0.04)
     png = await sharp(trimmed.data)
-      .extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .extend({
+        top: pad,
+        bottom: pad,
+        left: pad,
+        right: pad,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
       .png()
       .toBuffer()
   }
@@ -159,7 +199,10 @@ for (const job of jobs) {
   const ratio = meta.height / meta.width
   for (const w of job.widths) {
     const img = sharp(png).resize({ width: w })
-    await img.clone().webp({ quality: job.alpha ? 80 : 76, alphaQuality: 80, effort: 5 }).toFile(`${base}-${w}.webp`)
+    await img
+      .clone()
+      .webp({ quality: job.alpha ? 80 : 76, alphaQuality: 80, effort: 5 })
+      .toFile(`${base}-${w}.webp`)
     if (job.avif) await img.clone().avif({ quality: 52, effort: 5 }).toFile(`${base}-${w}.avif`)
   }
   const { dominant } = await sharp(png).stats()
