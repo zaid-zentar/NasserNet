@@ -19,6 +19,20 @@
           if (['ar', 'fr', 'en'].indexOf(l) < 0) l = 'fr'
           document.documentElement.lang = l
           document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'
+          // Home: start the hero image (the LCP element) before the app boots.
+          if (location.pathname === '/') {
+            var p = document.createElement('link')
+            p.rel = 'preload'
+            p.as = 'image'
+            p.type = 'image/avif'
+            p.setAttribute('fetchpriority', 'high')
+            p.setAttribute('imagesizes', '(min-width: 1024px) 34vw, 45vw')
+            p.setAttribute(
+              'imagesrcset',
+              '/images/hero/hero-fashion-480.avif 480w, /images/hero/hero-fashion-800.avif 800w, /images/hero/hero-fashion-1200.avif 1200w',
+            )
+            document.head.appendChild(p)
+          }
         } catch (e) {}
       })()
     </script>

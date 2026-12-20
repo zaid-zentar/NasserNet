@@ -1,5 +1,4 @@
 import { USE_MOCK } from '@/lib/env'
-import { mockApi } from '@/mocks/mockApi'
 
 import { ApiError, type Api } from './types'
 
@@ -18,4 +17,28 @@ function unavailable(): Api {
   return new Proxy({}, handler) as Api
 }
 
-export const api: Api = USE_MOCK ? mockApi : unavailable()
+/**
+ * The mock layer is loaded on first use, so its seed data stays out of the
+ * entry bundle. Every method is async, so callers do not notice.
+ */
+function lazyMock(): Api {
+  // Start fetching the chunk right away, in parallel with the first render.
+  const pending = import('@/mocks/mockApi').then((m) => m.mockApi)
+  const load = () => pending
+  const wrap = (pick: (api: Api) => Record<string, unknown>): ProxyHandler<object> => ({
+    get: (_t, key: string) =>
+      key === 'admin'
+        ? new Proxy(
+            {},
+            wrap((a) => a.admin as unknown as Record<string, unknown>),
+          )
+        : (...args: unknown[]) =>
+            load().then((a) => (pick(a)[key] as (...x: unknown[]) => unknown)(...args)),
+  })
+  return new Proxy(
+    {},
+    wrap((a) => a as unknown as Record<string, unknown>),
+  ) as Api
+}
+
+export const api: Api = USE_MOCK ? lazyMock() : unavailable()

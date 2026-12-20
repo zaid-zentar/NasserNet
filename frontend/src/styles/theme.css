@@ -3,7 +3,7 @@
  *
  * Palette
  *   Majorelle  #2a3bc4  brand: links, primary buttons, focus rings
- *   Harissa    #d7341a  sale accent: discount badges, sale prices, urgency
+ *   Harissa    #c22b12  sale accent: discount badges, sale prices, urgency
  *   Saffron    #f5b301  flash deals band, rating stars
  *   Ink        #0f1530  text
  *   Mist       #f4f5f9  page background behind white cards
@@ -34,7 +34,7 @@
   --color-sale-50: #fdf1ee;
   --color-sale-100: #fbe0d9;
   --color-sale-500: #e5502f;
-  --color-sale-600: #d7341a;
+  --color-sale-600: #c22b12;
   --color-sale-700: #b32813;
 
   --color-saffron-50: #fffaeb;

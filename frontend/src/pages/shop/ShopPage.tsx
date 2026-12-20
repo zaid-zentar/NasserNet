@@ -356,11 +356,15 @@ export default function ShopPage() {
               )}
             </Button>
             <div className="ms-auto flex items-center gap-2">
-              <label htmlFor="sort" className="hidden text-sm text-muted sm:block">
+              <label
+                htmlFor="sort"
+                className="hidden text-sm whitespace-nowrap text-muted sm:block"
+              >
                 {t('shop.sort')}
               </label>
               <Select
                 id="sort"
+                aria-label={t('shop.sort')}
                 value={query.sort}
                 onChange={(e) => update({ sort: e.target.value })}
                 className="h-10 w-auto min-w-44 rounded-full py-0 text-sm"
@@ -443,6 +447,7 @@ export default function ShopPage() {
             />
           ) : (
             <>
+              <h2 className="sr-only">{t('shop.results', { count: data?.total ?? 0 })}</h2>
               <ProductGrid
                 className={cn(
                   'xl:grid-cols-4 transition-opacity',

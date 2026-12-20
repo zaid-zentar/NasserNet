@@ -98,7 +98,7 @@ export default function ProductsPage() {
         ) : (
           <ul className="divide-y divide-line">
             <li
-              className="hidden grid-cols-[minmax(0,2.4fr)_1fr_1fr_0.7fr_0.9fr_5.5rem] gap-4 px-5 py-3 text-caption font-semibold text-muted md:grid"
+              className="hidden grid-cols-[minmax(0,2.4fr)_1fr_1fr_0.7fr_0.9fr_5.5rem] gap-4 px-5 py-3 text-caption font-semibold text-muted lg:grid"
               aria-hidden
             >
               <span>{t('admin.products.product')}</span>
@@ -117,7 +117,7 @@ export default function ProductsPage() {
             {list.data?.map((p) => (
               <li
                 key={p.id}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3 md:grid-cols-[minmax(0,2.4fr)_1fr_1fr_0.7fr_0.9fr_5.5rem] md:px-5"
+                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3 lg:grid-cols-[minmax(0,2.4fr)_1fr_1fr_0.7fr_0.9fr_5.5rem] lg:px-5"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   {p.images[0] ? (
@@ -144,22 +144,22 @@ export default function ProductsPage() {
                     </span>
                   </span>
                 </span>
-                <span className="hidden text-sm text-ink-2 md:block">{catName(p.categoryId)}</span>
+                <span className="hidden text-sm text-ink-2 lg:block">{catName(p.categoryId)}</span>
                 <Price
                   value={p.priceAfter}
                   before={p.priceBefore}
                   size="sm"
-                  className="hidden md:inline-flex"
+                  className="hidden lg:inline-flex"
                 />
                 <span
                   className={cn(
-                    'tabular hidden text-sm font-semibold md:block',
+                    'tabular hidden text-sm font-semibold lg:block',
                     p.stock <= 3 && 'text-sale-600',
                   )}
                 >
                   {p.stock}
                 </span>
-                <span className="hidden flex-wrap gap-1 md:flex">
+                <span className="hidden flex-wrap gap-1 lg:flex">
                   <span
                     className={cn(
                       'rounded-full px-2 py-0.5 text-caption font-semibold',
@@ -191,7 +191,7 @@ export default function ProductsPage() {
                     <Trash2 className="size-4" aria-hidden />
                   </button>
                 </span>
-                <span className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-muted md:hidden">
+                <span className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-muted lg:hidden">
                   <Price value={p.priceAfter} before={p.priceBefore} size="sm" />
                   <span className={cn(p.stock <= 3 && 'font-semibold text-sale-600')}>
                     {t('admin.products.stock')}: {p.stock}

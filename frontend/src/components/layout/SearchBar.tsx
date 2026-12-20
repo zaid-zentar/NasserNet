@@ -223,9 +223,7 @@ export function SearchBar({
                     />
                   )}
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">{o.label}</span>
-                  {o.kind === 'product' && (
-                    <Price value={o.price} before={o.before} size="sm" className="shrink-0" />
-                  )}
+                  {o.kind === 'product' && <Price value={o.price} size="sm" className="shrink-0" />}
                 </div>
               </li>
             ))}

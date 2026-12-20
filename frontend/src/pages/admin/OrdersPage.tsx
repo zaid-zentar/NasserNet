@@ -189,7 +189,7 @@ export default function OrdersPage() {
         ) : (
           <>
             {/* Desktop table */}
-            <div className="hidden overflow-x-auto md:block">
+            <div className="hidden overflow-x-auto lg:block">
               <table className="w-full text-sm">
                 <thead className="border-b border-line text-start text-caption text-muted">
                   <tr>
@@ -251,7 +251,7 @@ export default function OrdersPage() {
               </table>
             </div>
             {/* Mobile cards */}
-            <ul className="divide-y divide-line md:hidden">
+            <ul className="divide-y divide-line lg:hidden">
               {list.isLoading &&
                 Array.from({ length: 6 }, (_, i) => (
                   <li key={i} className="p-4">

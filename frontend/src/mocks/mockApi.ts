@@ -219,8 +219,8 @@ export const mockApi: Api = {
         d.setDate(d.getDate() - (13 - i))
         const key = d.toISOString().slice(0, 10)
         const dayOrders = db.orders.filter((o) => o.createdAt.slice(0, 10) === key)
-        // Seed older days with a plausible curve so the chart is not empty.
-        const synthetic = dayOrders.length ? 0 : 4 + Math.round(3 * Math.sin(i / 2) + (i % 3))
+        // Demo traffic on top of the seeded orders so the chart has a realistic shape.
+        const synthetic = 4 + Math.round(3 * Math.sin(i / 2) + (i % 3))
         const count = dayOrders.length + synthetic
         return {
           date: key,

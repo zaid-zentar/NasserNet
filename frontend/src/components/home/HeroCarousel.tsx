@@ -152,7 +152,7 @@ export function HeroCarousel() {
                 aria-label={t('home.goToSlide', { n: i + 1 })}
                 aria-current={i === index}
                 onClick={() => go(i, i > index ? 1 : -1)}
-                className="grid h-8 place-items-center px-0.5"
+                className="grid h-8 min-w-6 place-items-center px-0.5"
               >
                 <span
                   className={cn(

@@ -1,6 +1,6 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { Cookie } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
@@ -29,14 +29,11 @@ export function CookieConsent() {
   const { t } = useTranslation()
   const reduce = useReducedMotion()
   const settingsOpen = usePanel() === 'cookies'
-  const [visible, setVisible] = useState(false)
+  // Shown on first render (not after a delay): a late-appearing banner would
+  // become the page's largest paint and hurt LCP.
+  const [visible, setVisible] = useState(() => readConsent() === null)
   const [analytics, setAnalytics] = useState(false)
 
-  useEffect(() => {
-    // Delay so the banner never competes with the first paint (and LCP).
-    const id = setTimeout(() => setVisible(readConsent() === null), 1200)
-    return () => clearTimeout(id)
-  }, [])
   // Reset the toggle to the stored choice each time the settings open.
   const [wasOpen, setWasOpen] = useState(settingsOpen)
   if (wasOpen !== settingsOpen) {
@@ -57,7 +54,7 @@ export function CookieConsent() {
         {visible && !settingsOpen && (
           <m.section
             aria-labelledby="cookie-title"
-            initial={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
