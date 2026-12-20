@@ -156,3 +156,50 @@ export interface Settings {
   announcementBanner: LocalizedText
   socialLinks: SocialLinks
 }
+
+// ---------------------------------------------------------------------------
+// Catalog API request/response shapes (mirror backend/app/schemas)
+// ---------------------------------------------------------------------------
+
+/** One page of a cursor-paginated list. Send `nextCursor` back as `cursor`. */
+export interface Page<T> {
+  items: T[]
+  nextCursor: string | null
+}
+
+/** `sort` query parameter of `GET /products`. */
+export type ProductSort = 'newest' | 'price_asc' | 'price_desc' | 'best_selling'
+
+/**
+ * Body of `POST /admin/products`. The backend sets `id`, `discountPercent`, the
+ * counters and the timestamps. `priceAfter` must be <= `priceBefore`.
+ */
+export interface ProductCreate {
+  slug: string
+  title: LocalizedText
+  description: LocalizedText
+  categoryId: string
+  images?: string[]
+  priceBefore: number
+  priceAfter: number
+  stock: number
+  variants?: ProductVariant[]
+  /** Defaults to true. */
+  isActive?: boolean
+  /** Defaults to false. */
+  isFeatured?: boolean
+}
+
+/** Body of `PATCH /admin/products/{id}`: send only the fields to change, never null. */
+export type ProductUpdate = Partial<ProductCreate>
+
+/** Body of `POST /admin/categories`. */
+export interface CategoryCreate {
+  slug: string
+  name: LocalizedText
+  image: string
+  order: number
+}
+
+/** Body of `PATCH /admin/categories/{id}`: send only the fields to change, never null. */
+export type CategoryUpdate = Partial<CategoryCreate>

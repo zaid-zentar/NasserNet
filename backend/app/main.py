@@ -15,6 +15,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import Settings, get_settings
 from app.core.logging import RequestLoggingMiddleware, configure_logging
+from app.routers import categories, products
+from app.services.errors import ServiceError
 
 APP_NAME = "NasserNet API"
 APP_VERSION = "0.1.0"
@@ -31,6 +33,7 @@ _ERROR_CODES: dict[int, str] = {
     409: "conflict",
     422: "validation_error",
     429: "too_many_requests",
+    503: "service_unavailable",
 }
 
 
@@ -104,6 +107,16 @@ async def validation_exception_handler(
     )
 
 
+async def service_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, ServiceError)
+    return _error_response(
+        request,
+        status_code=exc.status_code,
+        code=_ERROR_CODES.get(exc.status_code, "http_error"),
+        message=exc.message,
+    )
+
+
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     request_id = getattr(request.state, "request_id", None)
     logger.error(
@@ -160,7 +173,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     application.add_exception_handler(StarletteHTTPException, http_exception_handler)
     application.add_exception_handler(RequestValidationError, validation_exception_handler)
+    application.add_exception_handler(ServiceError, service_exception_handler)
     application.add_exception_handler(Exception, unhandled_exception_handler)
+
+    for router_module in (products, categories):
+        application.include_router(router_module.router)
+        application.include_router(router_module.admin_router)
 
     @application.get(
         "/health",
