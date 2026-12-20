@@ -1,12 +1,36 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
+import { Suspense } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import App from '@/App'
+import i18n from '@/i18n'
 
 describe('App', () => {
-  it('renders the NasserNet home page', () => {
-    render(<App />)
+  it('renders the storefront home page with the hero and trust bar', async () => {
+    await i18n.changeLanguage('en')
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <Suspense fallback={null}>
+          <App />
+        </Suspense>
+      </QueryClientProvider>,
+    )
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /kaftans for the season/i },
+        { timeout: 4000 },
+      ),
+    ).toBeTruthy()
+    expect(screen.getAllByText('Cash on delivery').length).toBeGreaterThan(0)
+    expect(document.documentElement.dir).toBe('ltr')
+  })
 
-    expect(screen.getByRole('heading', { name: 'NasserNet' })).toBeTruthy()
+  it('switches the document to RTL for Arabic', async () => {
+    await i18n.changeLanguage('ar')
+    expect(document.documentElement.lang).toBe('ar')
+    expect(document.documentElement.dir).toBe('rtl')
+    await i18n.changeLanguage('en')
   })
 })

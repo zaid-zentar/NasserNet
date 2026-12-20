@@ -1,72 +1,107 @@
 /*
  * NasserNet design tokens (Tailwind CSS v4, CSS-first config).
  *
- * Tokens in @theme generate utilities automatically, e.g.:
- *   --color-brand-600  -> bg-brand-600 / text-brand-600 / border-brand-600
- *   --font-display     -> font-display
- *   --radius-xl        -> rounded-xl
- *   --shadow-card      -> shadow-card
+ * Palette
+ *   Majorelle  #2a3bc4  brand: links, primary buttons, focus rings
+ *   Harissa    #c22b12  sale accent: discount badges, sale prices, urgency
+ *   Saffron    #f5b301  flash deals band, rating stars
+ *   Ink        #0f1530  text
+ *   Mist       #f4f5f9  page background behind white cards
+ *   Mint       #0e7a5a  cash on delivery and other reassurance
  *
- * Logical utilities (ms-*, me-*, ps-*, pe-*, start-*, end-*) are built into
- * Tailwind v4 and follow the document direction (LTR / RTL).
+ * Logical utilities (ms-*, me-*, ps-*, pe-*, start-*, end-*) follow the
+ * document direction, so components never need separate RTL styles.
  */
 @theme {
-  /* Brand — zellige teal */
-  --color-brand-50: #effaf8;
-  --color-brand-100: #d7f2ee;
-  --color-brand-200: #b1e5de;
-  --color-brand-300: #7fd2c9;
-  --color-brand-400: #48b8af;
-  --color-brand-500: #279c95;
-  --color-brand-600: #1b7e7a;
-  --color-brand-700: #196561;
-  --color-brand-800: #184f4d;
-  --color-brand-900: #174240;
-  --color-brand-950: #072827;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* Accent — saffron */
-  --color-accent-50: #fff9eb;
-  --color-accent-100: #ffefc6;
-  --color-accent-200: #ffdd88;
-  --color-accent-300: #ffc84a;
-  --color-accent-400: #ffb21f;
-  --color-accent-500: #f9950a;
-  --color-accent-600: #dd7002;
-  --color-accent-700: #b74e06;
-  --color-accent-800: #943c0c;
-  --color-accent-900: #7a320d;
-  --color-accent-950: #421605;
+  --color-brand-50: #eef0fd;
+  --color-brand-100: #dfe3fb;
+  --color-brand-200: #c4ccf7;
+  --color-brand-300: #9ca8f0;
+  --color-brand-400: #6f7ee5;
+  --color-brand-500: #4b59d9;
+  --color-brand-600: #2a3bc4;
+  --color-brand-700: #2230a3;
+  --color-brand-800: #1f2a83;
+  --color-brand-900: #1d2768;
+  --color-brand-950: #11163d;
 
-  /* Semantic colors */
-  --color-background: #f8f7f3;
+  --color-sale-50: #fdf1ee;
+  --color-sale-100: #fbe0d9;
+  --color-sale-500: #e5502f;
+  --color-sale-600: #c22b12;
+  --color-sale-700: #b32813;
+
+  --color-saffron-50: #fffaeb;
+  --color-saffron-100: #fff3cc;
+  --color-saffron-300: #ffd659;
+  --color-saffron-400: #f5b301;
+  --color-saffron-500: #db9a00;
+  --color-saffron-700: #8a5b00;
+
+  --color-mint-50: #e8f5ef;
+  --color-mint-100: #cdeadc;
+  --color-mint-600: #0e7a5a;
+  --color-mint-700: #0b6249;
+
+  --color-ink: #0f1530;
+  --color-ink-2: #2b3150;
+  --color-muted: #545b78;
+  --color-subtle: #8a90a8;
+  --color-line: #e3e6ef;
+  --color-line-strong: #cdd2e0;
+  --color-mist: #f4f5f9;
   --color-surface: #ffffff;
-  --color-ink: #14201f;
-  --color-muted: #5f6f6d;
-  --color-line: #dfe7e5;
-  --color-success: #15803d;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
+  --color-danger: #c42b14;
+  --color-warning: #b26b00;
+  --color-success: #0e7a5a;
 
-  /* Typography */
-  --font-sans: 'Inter', 'Cairo', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Cairo', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: 'Cairo', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+  /* Fonts: Arabic swaps both stacks to Cairo (see index.css). */
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Inter', ui-sans-serif, sans-serif;
+  --font-arabic: 'Cairo', 'Cairo Fallback', 'Segoe UI', Tahoma, sans-serif;
 
-  /* Radius */
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
+  /* Type scale (1.2 minor third from a 16px body), with matched leading. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.3rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.65rem;
+  --text-price: 1.125rem;
+  --text-price--line-height: 1.4rem;
+  --text-price-lg: 1.75rem;
+  --text-price-lg--line-height: 2.1rem;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.6rem;
+  --text-h2: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+  --text-h2--line-height: 1.15;
+  --text-h1: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  --text-h1--line-height: 1.08;
+  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
+  --text-display--line-height: 1;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
-  --radius-pill: 9999px;
 
-  /* Elevation */
-  --shadow-xs: 0 1px 2px 0 rgb(7 40 39 / 0.05);
-  --shadow-sm: 0 1px 3px 0 rgb(7 40 39 / 0.08), 0 1px 2px -1px rgb(7 40 39 / 0.06);
-  --shadow-md: 0 4px 12px -2px rgb(7 40 39 / 0.1), 0 2px 6px -2px rgb(7 40 39 / 0.06);
-  --shadow-lg: 0 12px 28px -6px rgb(7 40 39 / 0.14), 0 4px 10px -4px rgb(7 40 39 / 0.08);
-  --shadow-xl: 0 24px 48px -12px rgb(7 40 39 / 0.2);
-  --shadow-card: 0 1px 2px 0 rgb(7 40 39 / 0.04), 0 8px 24px -12px rgb(7 40 39 / 0.12);
+  --shadow-xs: 0 1px 2px rgb(15 21 48 / 0.06);
+  --shadow-sm: 0 1px 3px rgb(15 21 48 / 0.08), 0 1px 2px -1px rgb(15 21 48 / 0.06);
+  --shadow-card: 0 1px 2px rgb(15 21 48 / 0.04), 0 10px 30px -14px rgb(15 21 48 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(15 21 48 / 0.05), 0 22px 40px -18px rgb(42 59 196 / 0.35);
+  --shadow-drawer: 0 0 0 1px rgb(15 21 48 / 0.04), 0 30px 60px -20px rgb(15 21 48 / 0.35);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 26rem;
 }

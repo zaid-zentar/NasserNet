@@ -1,0 +1,490 @@
+{
+  "products/kaftan-zellige-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoMAA8AA4BaJYgCw7ERH8hWuZoAAP73DpMsaM81yecy/W72QDzr7SkggPaFV2nPRQ/Xd1GfZaRwFCDoz2pGoAAA"
+  },
+  "products/kaftan-zellige-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8f8",
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoMAA8AA4BaJbACdAEfohSphRdgAP7yNWE00vtZBiIV2Cyw5KqE3vzwbd3EXKsxDdp4L5rAJ4+jpkxEM/4WlWjaPDzs2zvLg+83Ff+3cwwAvH9TwAA="
+  },
+  "products/kaftan-emerald-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8f8f8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAA8AA4BaJQAAXa/389zIMAAA/vcOkyxo0EFPEVhY+O+cLEk+waZUVLeZ8EIn5m5y2+UV7gr5cAAA"
+  },
+  "products/kaftan-emerald-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#d8e8e8",
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoMAA8AA4BaJaAAAvaf7qfKQAD+8jVckIYguywF8Xa75ZCABxaBG8G1lpJKOw6TQu96/r7NLq2eVGNofT/uYH1J/tbBp0FIAAA="
+  },
+  "products/djellaba-sand-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8e8",
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAgCdASoMAA8AA4BaJYwCdAEVz0SNHngAAP73DAiG2NA4NeBWjN03JAGl7nSizVW0Kj6WnRVIIAAA"
+  },
+  "products/djellaba-sand-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8d8",
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJQBOgBuzQorteAAA/vOIb+57Sa1qXFy1LU8nsqlrZVFWC/Rnu2wq8HUDQWmbAwIAAA=="
+  },
+  "products/sneaker-urban-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8f8",
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoMAA8AA4BaJZwAAueFEDwAAP72DN0rTtturtTyqjbzDyAA"
+  },
+  "products/sneaker-urban-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#d8e8e8",
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoMAA8AA4BaJZwCsAFAAAD+8KxJkPPNWbdGW4ZnYg9ZnNDAAAA="
+  },
+  "products/sneaker-runner-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAA8AA4BaJYgCdAEPAAPiS2AAAP73BJs3DWp3r2/kV1dmx0Eoh/nnwQm7PRPS6SrllZAC9xXScBgA"
+  },
+  "products/sneaker-runner-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8d8",
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoMAA8AA4BaJZgCdAEO4mMoUgAA/vNw8xJubnEUdzAGZ2M6QonNSOrYtXyCfh5alBlcysv9uuCSryYxV6L8GnO6TSRnDbEPixgkgAAA"
+  },
+  "products/babouche-saffron-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8e8",
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJZgCdAEPAAPiGoAA/vcC6ajKHjZ4QJ7MGscopec7lPcAPALQW2tDJ8h3l31SBIAAAA=="
+  },
+  "products/babouche-saffron-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8d8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAA8AA4BaJbACdAEPAANw6gAA/vTO4LnqborI1/PJKf/ARkBnt8G5IWfTZWLfdC7zJHg3+H4Y2Nk/ELgAAA=="
+  },
+  "products/headphones-studio-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJaQAAuXoGXZyWAAA/vcFR18ZczR5CLznhTbmWuPIVr5HpoHWcC3bYHBD8zUAsJL3mmdi5AA="
+  },
+  "products/headphones-studio-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8e8",
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoMAA8AA4BaJZwAAl3PkyPYkAD+84ikvci9tVGM6I1jUAAPltaaUbsBzj5H/xKOZNISYuN3b4u0KHe7pvW9xb0H/nYNWoRIw8gAAA=="
+  },
+  "products/headphones-sky-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8f8f8",
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoMAA8AA4BaJQBOgCHfL51J25AAAP73BT6xx6auWptV0QNBmNbsatOyCvRbncTxJhJ6eRTHsclAAA=="
+  },
+  "products/headphones-sky-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#d8e8f8",
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoMAA8AA4BaJZACdADdh14ZRWwA/vOCsksFczOPQrvY5cfmyeULjrxqoDD8V0w9WNlIsihUNe6W6XInqVgAo49IHqTAFjeCgAA="
+  },
+  "products/speaker-mini-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8f8f8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAA8AA4BaJQAAXOun7ngAAP73BRFOPTV2TaKnzxJ8UjJ7m2kODXY609DoIeFSqvpyH7eRl3JoVXgA"
+  },
+  "products/speaker-mini-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#d8e8e8",
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoMAA8AA4BaJZgAAt0NeOGZWWAA/vOBC6VPAI/gJkZLuC/tm1QiNju4WQirakXoXkbxnB7XQ7f8B/a4bnMc//cggIAAAA=="
+  },
+  "products/phone-pro-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJQBYdiFsDMqkqQAA/vYSjgTujoa4yry0r+avUC/lV/r2F/z5IujlgchMGkGBkdJ56t0QAAA="
+  },
+  "products/phone-pro-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8e8",
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AA4BaJZgCdAEUVCZp+mhwAP7uPVha8kI72wkTEtOR4srnhQVlU5PpEmWI3i0M1HpZF9IfitGboutSHEqQ9N2uTnG/c+AQygAA"
+  },
+  "products/earbuds-air-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8f8",
+    "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoMAA8AA4BaJZwABAAAAP7yB7DWsggODReGTpIYAAA="
+  },
+  "products/earbuds-air-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#d8d8e8",
+    "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoMAA8AA4BaJZwABAAAAP7wpschps63nVJeAAAA"
+  },
+  "products/smartwatch-sport-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8e8",
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AA4BaJYwCdAEO/1TOaAAA/vcOvAlQpAYemQt7T1vN3bxlNLWX3zr4bO0FrAylu62O81mSWCPKZksSAAAA"
+  },
+  "products/smartwatch-sport-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8d8",
+    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoMAA8AA4BaJYgCdAED/6LnPgvtAAD+9N8ZAC1uUV5m9rfA0Wfv/4QxbXSVWbnLAGrPTtVeYhtsft/kYofkGcuxGsaT7gC1xOwXSuAWXKlnfxlPSmWgAAAA"
+  },
+  "products/teapot-silver-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8f8f8",
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoMAA8AA4BaJaQAAudf/M/8PgAA/vcCnClRi6s55qUJmj9VuKAAAA=="
+  },
+  "products/teapot-silver-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8e8",
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAA8AA4BaJaQAAudfJrJdNAD+82vuSAq8csKj6zAukRn6SAfe3FAA"
+  },
+  "products/tajine-clay-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoMAA8AA4BaJQBOgCHfVg1XYYAA/vcCp3haZXx3wunb7zf5Fe+OoinEdyUUDzFCqWE2HM6/AAA="
+  },
+  "products/tajine-clay-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8d8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoMAA8AA4BaJZACdAEPAASlIL2bAAD+82v/kawMF+/5XGyBmRvmfUPlrQ2X6tyJOe9WoqXRUsH2gAAA"
+  },
+  "products/lantern-brass-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#585878",
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJYgCdAEO/1OrAcAA/sAxBL7aM+NgKU1FhAKrA8Wn+tYRuAIeAAGzlbtF6imZ8qAAAA=="
+  },
+  "products/lantern-brass-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#182848",
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoMAA8AA4BaJZgCdADdHn+DELngAP7ytIVEkO5Qz147RpqGc+QAidClTqkWYxd6CEtjZ9UVm8reLVNoy4g5PgILoPzUqFY/enGFlrZv2WRUAAAA"
+  },
+  "products/perfume-rose-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoMAA8AA4BaJZQAAudQUdGSAAD+9wKm/yC1D5ItLk/Bs+Pk6UAAAA=="
+  },
+  "products/perfume-rose-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoMAA8AA4BaJYwAAt0An8HAyAD+9NwCxLEUMPNYcVQWrw3dXUv40QvaTehp7LZPwAA="
+  },
+  "products/argan-cream-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8f8f8",
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoMAA8AA4BaJYwAAua6CUgAAP73BVuRkZncYoaKfH0TEeWs8bCNWiH05xG8TC61GI64AA=="
+  },
+  "products/argan-cream-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#d8e8e8",
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoMAA8AA4BaJQAAXO0x6ywAAP7zcPCvzOqj2s3tnUChCjfL2xj4Vf0fsj9ybh07l4Ynw15cKqhQ2bb+IW3/KMw2SF0AAA=="
+  },
+  "products/perfume-oud-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAQCdASoMAA8AA4BaJZQCdAEPC23Y6AAA/vYMRD4iOGpXwkOFZ8ppFzMm8Dg4jQAAAA=="
+  },
+  "products/perfume-oud-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8d8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoMAA8AA4BaJYwCdAERH+cSwvY8AAD+83584vObCqssfUzcIwI1GRRWCIAkb7JsBlSZqlBHsI21AAAA"
+  },
+  "products/watch-classic-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoMAA8AA4BaJZQCdAEPAXFG2QAA/vYQ34lRNEYqrS3LZPU3fNAnLfyC+HXVqIqsxDhYoAAA"
+  },
+  "products/watch-classic-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8d8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAA8AA4BaJZQCdADdKJqhK7AAAP7zd01+/e8+JGNax2qRhYzi8DFvoR28gB9QdmclwYGI73rsZh1RQqkEAA=="
+  },
+  "products/sunglasses-aviator-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAA8AA4BaJYwAAubTQgQzAAD+9wVSFpSdZZdMxqYjO6Hl0jWBd6BuZBnZwdr5Q/p9ErbHuyhOwAAA"
+  },
+  "products/sunglasses-aviator-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8f8",
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoMAA8AA4BaJQBOgCHZiDxw7gAA/vNwzLLMuH7X9UQe8wzUf0oweenoYDyw92N7kre53ZXD2uLdNU3oqQL/BTOZAAA="
+  },
+  "products/watch-steel-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoMAA8AA4BaJaQAAp1VHIEgAP73EWrsInvtBKjOVZNbjPZAfzXb6f/D3QQkpNBwaaCgAA=="
+  },
+  "products/watch-steel-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8e8",
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJZwAAp1b0lt7IAAA/vN3Tzr8kRefqxMpqxPXgQLliPO0iiK07+rprqZsQpnaCgAAAA=="
+  },
+  "products/handbag-cognac-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJQBOgCHgAq+hAAD+9wSbNw0vY2NBYowtJ12ZohARsNB7g0t61J5njxLNPa1uqj4jCBRV9AAAAA=="
+  },
+  "products/handbag-cognac-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8d8",
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoMAA8AA4BaJbACdAEQ/Vt4J323AAD+83584vOwQocNiv2ne7h3AV8ye72saw8T+OYWrT0V9OY9ippwP45oRBad/yFYQv8gwh0ZlIuAAAA="
+  },
+  "products/backpack-city-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoMAA8AA4BaJZACdAEPD3mAQdsAAP73DpNPM3k5PvF0+6dfsZM9ZQgeApRgropaPS56X1ndRctkAUa8w6Wm3JAOAAA="
+  },
+  "products/backpack-city-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8f8",
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMAA8AA4BaJbACdADp9pz9fcfQAAD+88lfKuf2eIlMVZTGdEMT3ugVcmkFXs6WueKHBvUDRqPzvZjvQeimmsw+biPaTP0meKevDiJJLEaELgAA"
+  },
+  "products/handbag-noir-1": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#f8f8f8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJZwAAudf/ZX3nAD+9wURbthgq/09lSy7iobduI923x7UJng/J/1sGtHqQsU5/E9pMesF7oUAAA=="
+  },
+  "products/handbag-noir-2": {
+    "w": 960,
+    "h": 1200,
+    "widths": [320, 640, 960],
+    "avif": false,
+    "color": "#e8e8e8",
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AA4BaJZwAAucRi2ICZKIAAP7zfnzi9Aqapfg4hsyQ8/fF5hkwtItWfGqvGV+9Yy/sVvHP3hiQs5TOigyV0f6dp20BqrDyAAAA"
+  },
+  "categories/fashion": {
+    "w": 480,
+    "h": 573,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRjABAABXRUJQVlA4WAoAAAAQAAAACwAADQAAQUxQSI4AAAABgFvbtqltn/s+2zazrzE08vtvxAqVG6FtG2f/aCIiAgJ/p93u+iAQ5Leoys0CxEIP37++3tkDC+UrKqm8LAO9X/tU5eFHHxo6NMfvby72ayPX11r6X2sO5wSe7f8DG2DgP6Yqz9xiBMHr/8sQRBC55+cnr5L/uVeq8qEEIyiPzUxNzY5UIRCnsex2yzgFVlA4IHwAAABQAgCdASoMAA4AA4BaJbACdDKnfYvIiMmTQQAA/tDRFsfN1wMyFtTtjaH9Dp5Ib1mAF7A3YrbX6dCOvGxY1ZSA9Bdbsh3MG9oyAh0e6/wlUiYB1Tp8wXk/n+wnZhfHuAf1c9+B1GFEukbwr2q9WX2le2066uolTD5mNAAA"
+  },
+  "categories/shoes": {
+    "w": 480,
+    "h": 285,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4WAoAAAAQAAAACwAABgAAQUxQSFUAAAAAAAABABiMfAoABAEAADqqtdz//5YAAQEBAcX//P/7/P7EYxEAE+r8+Pr8/Pv+/+dCSf/+/v//////+/+GNrS4ubq6urm4trI5AAIHCwwNDQwKBQEAAFZQOCBQAAAA8AEAnQEqDAAHAAOAWiWwAnQBFoBkU78AAP4vs0RC/5GpY4adp0mum9OIGK7Zd5+DL/23rdwFMLl4Bm8og3mWRNfwwNfuJz4CE/07/zBEAAA="
+  },
+  "categories/electronics": {
+    "w": 480,
+    "h": 499,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRgABAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSIsAAAABcFtr25q8+f50qXAv3d2ld6jTc9giwBiwhNsO9BxW8MrdhoiICQCHeGc2a8dAINQPXUnqHmsgmPciiCDuzUBrCEbEY9QCN18owXFQLefkub5KYAy519MpvV6Vn8Lr1ay8XlXwDMXXq6RZvaJgDKHXWotABn+zQfCCwmy12axmpcCTTG8wmUwmg15GAFZQOCBOAAAAEAIAnQEqDAAMAAOAWiWIAuwGLfdssfeZAAD+9Dh4tthQuQ0vK5K/rgQ5P1h2112hsGqgRjYh2FFIJS5tj+BfDki4Y25D41jMzIA03EAA"
+  },
+  "categories/phones": {
+    "w": 480,
+    "h": 853,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRnYBAABXRUJQVlA4WAoAAAAQAAAACwAAFAAAQUxQSMUAAAANgFvbtmplnffd3V0iHLqgBauCOgiphgY0JPzu7rgcpImICAC3P1Z4aIhyfhz1ub75PPmWrQsUvtkZD3mzKBgGzlBbxppQgS/L0YOxnmf/VXYeVTuZf3A9Kc0cgBAdKdWSqCAUml/UioaCEPuc0kybFcATaDF7j6vAtzXZYrFJqyBfRrZl+uj9A8WaaCMPIJSqSqUsoEKuCbXiF4YBwXelmvIq74veNWqvXu5WGp1XhyBez9VNOl9Kec2j79mTw/r+8fmFCQBWUDggigAAADAEAJ0BKgwAFQA+7WKpTamlo6IwCAEwHYlsAJ0yhHAAIh9F3As2+qV6QAD+q5xsCM02S4c7O5eyIu122HjMPsyqw888a71SXGafF+L3i9ibTXfL0425fNvd1uBIqKG+i62g4f1IpeRaD1urT8HbNKD8m6M1p9kMKW4c0mlovroEfdSszC8gYpNAAA=="
+  },
+  "categories/home": {
+    "w": 480,
+    "h": 449,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRhIBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIUAAAAAAAABABJpBQAAAAIAAAABAAdaAwAAAQUZAAQAHJvNkRIAAExHAQMAYf//+kkATpIDBEqI5vn7+9SLsBcAWWvJ//3//f/LAwEBcDfm//7//f/XDAABNpXy//z9+//VBwABACLJ//z//P+kAAMAAxOw4Nja2OGfFQEAAQ8ZGRsbGxoYCwEAAFZQOCBmAAAAEAIAnQEqDAALAAOAWiUAXYYJeCmZEHYKAAD+t0R33S/RwX5fNS+f5MEp3Dv8PrN9OsJX8GH7mn+nq2EIJlYfhnwpzUXXA/A2Opc/vKQ0LKjlRSi2jBWxgv3Go15rRNV5p4uUcAAA"
+  },
+  "categories/beauty": {
+    "w": 480,
+    "h": 735,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRjIBAABXRUJQVlA4WAoAAAAQAAAACwAAEQAAQUxQSJcAAAANgFtt2/Lkfr4vnjobCC5D6AK0lCxAyQA2h1PSOawQOi8ZIZ73QXeIiAkAeXOZzoUMiuJOwodjGZD5v9A92+KIwhhsblf8SABpb+15wPnC1e6E2Q2ir5ny6uUzxR6q0J8UqmOcsUk4QCYDAQaUwMGfBtAf1hjIMhgZRCTIGghwJSZ8RhNw/qhT7G7X+N1rFEf9p46AKJQFAFZQOCB0AAAA8AMAnQEqDAASAD7tYqlNqaWjojAIATAdiWwAtSFBOAAIEYnBVNeikADyD24LaBOf6cvML3H4WVCP8sjcUwhBag13zFylhZKnMQjb+1gl17Wj/dDEai+qHdnnk3KSCCGtxB4YDFYlZOYb0QDcu/5kXi5oAAA="
+  },
+  "categories/watches": {
+    "w": 480,
+    "h": 882,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRoABAABXRUJQVlA4WAoAAAAQAAAACwAAFQAAQUxQSMAAAAABgFvbtmpl3/dwd4jdQ3eInA6sA3cpgEFoDbi7NQAhHVgZ/PtkIY8eImICZFTQ0tBSob+uRohxKTdimBi7iovoxrId4agey3qEqyp8FhUvGWNmCLjJl5HiTwgI+ayTozVsCJaXBKW+EQD49KrCEv4JeC4s/vrvKC3+FR8I/aBJGiUIweNIjtGyTxjymCsjVwMEbMoxkqNqfJYVrz8NWDYUJ8lVDzF2ItKTx7GcJeS4UkbaBJanzDxXMirqbO2skSRWUDggmgAAALAEAJ0BKgwAFgA+7WKpTamlo6IwCAEwHYlsAJ0yhHcBz+DH/YyrqvuU9rMMGrQA/nK08w1cTNviuM7fa6NbfPBObqPMwBiUP2lS8z9LzHpp7dXduO5nxgijboCAHOBhPGLumU/Pko7xj6T0/GPgXxAfypctTZrvula7URztRSWq9s+vqur3zKtrJEKuDxeilB6NMNhu1d0IAAA="
+  },
+  "categories/bags": {
+    "w": 480,
+    "h": 508,
+    "widths": [160, 320, 480],
+    "avif": false,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4WAoAAAAQAAAACwAADAAAQUxQSIUAAAABcFpt27I8vyZomtx1AQ4ruEuEDtUG+RegEVnDZ4AFHH550B0iYgIAAZ5u1w0BgACH1utpDgiAgn4P6A2gAjLGWSA5gwRMFtvlfL7cLmaQVjRJ0uQetiN1XdcNgwe7/0aLJC2eIjn+Y75B8wcNNkbU+VPn0FusNNvtdrtZKXgBCKIkiQAAAFZQOCBiAAAAMAIAnQEqDAANAAOAWiWwAnRH/4GrH0Z3VgAA/rwNBWqFo38/gueo8pBLKT8e5NWbkp2Y+yIFOLsf1EDD6Vb6B2EM821Sj1j2fi7Ogx/fHfTfqDUFxj43x8dEwy7RHAvmEAA="
+  },
+  "hero/hero-fashion": {
+    "w": 1200,
+    "h": 1026,
+    "widths": [480, 800, 1200],
+    "avif": true,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRhABAABXRUJQVlA4WAoAAAAQAAAACwAACQAAQUxQSHkAAAAAAAAAAAAAWJKSRwABAAAAAwBO//3/+DIAAAABAAC9//n4/58AAAADAFrI2v//zMw9AAECAC8/3f//xkAmAQEAAgAP7v//6jYAAAIMBAAW8v/99uFCDK7uuRAY+P/++/9pDsr//4gIaLjYz+BmADBPTTgAAAYNDgsEAFZQOCBwAAAAcAIAnQEqDAAKAAOAWiWwAnQGLc8p+1FkTUtOAAD+WDZMxkxwN/SEGpSyRtE/yHjDLZloV9M1GHX6GMD6eE8yTDA9DNV3JMTn+dKZOTP0+VL/t+EX8xjF8Ej/F92UYOa+5G78I8O9B2fGmS4sEgAAAA=="
+  },
+  "hero/hero-tech": {
+    "w": 1200,
+    "h": 1094,
+    "widths": [480, 800, 1200],
+    "avif": true,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRiwBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIUAAAAAAAABABZte2EJAAEAAgUACKBwRYWKAAIAAAMAVIUABACeLwACPJuo5MAAABTe3ZAAff/5/8wAABjp/88AWv/694YAAAau//g7PP7/1hQdIhJD//9wHPP/6RwIDwM0/P9OCd7/+TIAAwIAv+cAAKTTnR0AAQMArtgABQwMBAAAAAAAGyEAAFZQOCCAAAAAcAIAnQEqDAALAAOAWiWwAnQwTciHyx1qU6xLAADifZb7JLWjTUgP22xNsJP9PoSpASzVHDfyjzujjRU6o+jmPC9rRg+Ra8FduvzD+K0knk6+2zidlowKfc/9LO9C0LSnE8tkUwcpnzWn9/rOjvz4xsYISJfXTPkuM60h5IsAAAA="
+  },
+  "hero/hero-home": {
+    "w": 1200,
+    "h": 1094,
+    "widths": [480, 800, 1200],
+    "avif": true,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIAAAAABcFpt27I8H+4uyV0H8AQDUCGxAodMZgAyG5Bcqi3hLs3dbYaImABQOPjTmlSB/Mg9MqCQL6rVYyoBBSBA5HF9BMEBBUD0cXsEJF7wZYBm/Rgps21lIgkqqT9a6cejXhooQULxWO1xO+8eZQqFQpBadlbX8yMMQqHQWWyD2+viA1ZQOCB8AAAA8AEAnQEqDAALAAOAWiWwAnQA/oeTPw8YAP7nrjYG6c/j22CmmD9+nlaKww4+wwBntZ4hVDNYaaOvLR+BXHrIZXU80WVh+f4VrG+g61pqcRQoZvicsHHLS393NBUu4/y944opC2w/48uX4fixdkvJv/M/16diBPGGR0AAAA=="
+  },
+  "banners/banner-beauty": {
+    "w": 960,
+    "h": 940,
+    "widths": [400, 640, 960],
+    "avif": true,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSI0AAAANgFtt27Lm+Qx3d63+wwhQU9M6E9DaFrAFpcVdpsjJAOlwl++LDRERQVQuO/igEgCorGbunv4DL7l3SABUnnuzxeV7l0oiYchjrfkfGT0WL9TWxLHFWWrpPigYnHXr2v26Jep85OEGLFATCSHwZTSf2H6nmkcctA44KI73nwQOq/XENjEQosi8MBUnAwUAVlA4IGwAAAAQAgCdASoMAAwAA4BaJZACw7XAAZMyARAAAP62sPKJJLvOfjaR1tDO8RWqA2ehM/No0tcSO3uf9j492U6d5FsyYHvF2e1CIf+enDgb2hnELnmXOtn//CHgOHhZMaqgxoTcPf2jg9LiIxKgAAA="
+  },
+  "banners/banner-bags": {
+    "w": 960,
+    "h": 1000,
+    "widths": [400, 640, 960],
+    "avif": true,
+    "color": "#080808",
+    "blur": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4WAoAAAAQAAAACwAADAAAQUxQSH8AAAABcBrbtuqcz6R+mFmSZS6Fa0psHFMVUehj45k/9xARCtO2YbLbUwiIGTsImJgczIYNs31n5acoVVAAcr/v76m0QAPI/pX/R2makFN0WMOENhiSIPT3x/qOX8yH0ytz6KxHm/9tdXxv3TRJI35SenOlDwAEEiUxVJEMEyQBiQMJAFZQOCB8AAAAEAIAnQEqDAANAAOAWiWwAnQBH6j4AKURwAD+trIIDOxzKWLaogAQE4MPqTWdoCy5PmwreZac6SqjSGGg3awfyVIqTIkj9bQrav4ewc14TFhc5+BpVPuzL/zCse4Zhderj6j0v4k/z4ar/pgz4dCDxAG3zL9oT/qDpwAAAA=="
+  }
+}

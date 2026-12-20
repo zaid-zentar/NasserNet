@@ -1,0 +1,586 @@
+{
+  "meta": {
+    "title": "NasserNet: shop online, pay cash on delivery in Morocco",
+    "description": "Fashion, electronics, home and beauty delivered to every Moroccan city. Pay in cash when your order arrives."
+  },
+  "common": {
+    "store": "NasserNet",
+    "skip": "Skip to content",
+    "home": "Home",
+    "shop": "Shop",
+    "categories": "Categories",
+    "allCategories": "All categories",
+    "deals": "Deals",
+    "newArrivals": "New arrivals",
+    "bestSellers": "Best sellers",
+    "trackOrder": "Track order",
+    "help": "Help",
+    "menu": "Menu",
+    "close": "Close",
+    "cart": "Cart",
+    "search": "Search",
+    "language": "Language",
+    "viewAll": "View all",
+    "seeMore": "See more",
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "free": "Free",
+    "previous": "Previous",
+    "next": "Next",
+    "whatsapp": "WhatsApp",
+    "orderOnWhatsapp": "Order on WhatsApp",
+    "chatOnWhatsapp": "Chat with us on WhatsApp",
+    "mockBanner": "Demo mode: sample data, no real orders are placed."
+  },
+  "lang": { "ar": "العربية", "fr": "Français", "en": "English" },
+  "search": {
+    "placeholder": "Search kaftans, headphones, argan…",
+    "label": "Search products",
+    "products": "Products",
+    "categories": "Categories",
+    "noSuggestions": "No match for “{{q}}”",
+    "seeAll": "See all results for “{{q}}”",
+    "popular": "Popular searches",
+    "popularTerms": ["Kaftan", "Babouches", "Headphones", "Argan", "Watch"]
+  },
+  "trust": {
+    "cod": { "title": "Cash on delivery", "text": "Pay when your order arrives" },
+    "delivery": { "title": "Delivery to every city", "text": "24–72 h across Morocco" },
+    "returns": { "title": "Easy returns", "text": "7 days to change your mind" },
+    "support": { "title": "WhatsApp support", "text": "Answers 7 days a week" }
+  },
+  "home": {
+    "hero": [
+      {
+        "title": "Kaftans for the season of celebrations",
+        "text": "Hand-finished trims, sizes S to XXL. Try it on at home, pay the courier.",
+        "cta": "Shop fashion"
+      },
+      {
+        "title": "Sound and tech up to 35% off",
+        "text": "Headphones, phones and watches with a 12-month warranty.",
+        "cta": "Shop tech"
+      },
+      {
+        "title": "The tea tray, complete",
+        "text": "Engraved berrads, Safi tajines and brass lanterns made in Morocco.",
+        "cta": "Shop home"
+      }
+    ],
+    "heroAside": [
+      { "title": "Babouches from 199 MAD", "cta": "Shop shoes" },
+      { "title": "Argan care, cold-pressed", "cta": "Shop beauty" }
+    ],
+    "slide": "Slide {{n}} of {{total}}",
+    "goToSlide": "Go to slide {{n}}",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "shopByCategory": "Shop by category",
+    "flashDeals": "Flash deals",
+    "flashEnds": "Ends in",
+    "flashHint": "New deals every night at midnight",
+    "bestSellers": "Best sellers this month",
+    "newArrivals": "Just landed",
+    "banners": [
+      {
+        "title": "Beauty from the argan coast",
+        "text": "Creams, oils and perfumes from Essaouira and the Dadès valley.",
+        "cta": "Discover beauty"
+      },
+      {
+        "title": "Bags for the city and the souk",
+        "text": "Leather, canvas and everything to carry it all.",
+        "cta": "Discover bags"
+      }
+    ]
+  },
+  "time": {
+    "h": "h",
+    "m": "min",
+    "s": "s",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "adding": "Adding…",
+    "added": "Added to cart",
+    "quickAdd": "Quick add {{name}}",
+    "buyNow": "Order now",
+    "soldOut": "Sold out",
+    "inStock": "In stock",
+    "onlyLeft_one": "Only {{count}} left",
+    "onlyLeft_other": "Only {{count}} left",
+    "sold": "{{count}} sold",
+    "off": "-{{percent}}%",
+    "save": "You save {{amount}}",
+    "was": "Was {{price}}",
+    "now": "Now {{price}}",
+    "rating": "Rated {{rating}} out of 5",
+    "reviews_one": "{{count}} review",
+    "reviews_other": "{{count}} reviews",
+    "size": "Size",
+    "color": "Colour",
+    "chooseOption": "Choose an option",
+    "selectSize": "Select a size to continue",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "gallery": "Product images",
+    "image": "Image {{n}}",
+    "zoom": "Zoom image",
+    "closeZoom": "Close zoom",
+    "description": "Description",
+    "details": "Delivery & returns",
+    "reviewsTab": "Reviews",
+    "related": "You may also like",
+    "codTitle": "Pay cash on delivery",
+    "codText": "No card needed. Check the parcel, then pay the courier.",
+    "deliveryTitle": "Delivered in 24–72 h",
+    "deliveryText": "To {{fee}} anywhere in Morocco, free from {{threshold}}.",
+    "returnsTitle": "7-day returns",
+    "returnsText": "Unused items in their packaging can be returned.",
+    "detailsText": [
+      "Orders are confirmed by phone before shipping.",
+      "Delivery in 24 h to Casablanca and Rabat, 48–72 h to other cities.",
+      "Pay the courier in cash when the parcel arrives.",
+      "Return unused items within 7 days, see the returns policy."
+    ],
+    "basedOn": "Based on {{count}} reviews",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "noReviews": "No reviews yet. Customers can review after delivery.",
+    "verified": "Verified purchase",
+    "notFound": "This product is no longer available.",
+    "share": "Share",
+    "breadcrumb": "Breadcrumb",
+    "total": "Total"
+  },
+  "shop": {
+    "title": "All products",
+    "searchTitle": "Results for “{{q}}”",
+    "results_one": "{{count}} product",
+    "results_other": "{{count}} products",
+    "filters": "Filters",
+    "filter": "Filter",
+    "sort": "Sort by",
+    "sortOptions": {
+      "newest": "Newest",
+      "best_selling": "Best selling",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low"
+    },
+    "category": "Category",
+    "price": "Price (MAD)",
+    "min": "Min",
+    "max": "Max",
+    "availability": "Availability",
+    "onSale": "On sale",
+    "inStock": "In stock only",
+    "rating": "Customer rating",
+    "ratingUp": "{{n}} stars & up",
+    "clearAll": "Clear all",
+    "removeFilter": "Remove filter {{label}}",
+    "showResults_one": "Show {{count}} product",
+    "showResults_other": "Show {{count}} products",
+    "emptyTitle": "No products match these filters",
+    "emptyText": "Remove a filter or search for something else.",
+    "page": "Page {{n}}",
+    "pagination": "Pagination"
+  },
+  "cart": {
+    "title": "Your cart",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Browse the deals or search for something you need.",
+    "startShopping": "Start shopping",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery",
+    "total": "Total",
+    "freeLeft": "Add {{amount}} more for free delivery",
+    "freeUnlocked": "You get free delivery",
+    "checkout": "Checkout",
+    "viewCart": "View cart",
+    "continue": "Continue shopping",
+    "remove": "Remove {{name}}",
+    "removed": "Removed from cart",
+    "undo": "Undo",
+    "maxStock": "Only {{count}} available",
+    "codNote": "You pay in cash when the order arrives."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "secure": "Your details are only used to deliver this order.",
+    "delivery": "Delivery details",
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "phoneHint": "We call this number to confirm the order. Format: 06 or 07.",
+    "city": "City",
+    "cityPlaceholder": "Choose your city",
+    "address": "Address",
+    "addressPlaceholder": "Street, building, apartment, neighbourhood",
+    "notes": "Notes for the courier (optional)",
+    "payment": "Payment",
+    "codTitle": "Cash on delivery",
+    "codText": "Pay the courier when the parcel arrives. No card, no online payment.",
+    "summary": "Order summary",
+    "confirm": "Confirm order",
+    "confirming": "Placing order…",
+    "payLater": "Pay when your order arrives",
+    "terms": "By confirming you accept the <terms>terms of sale</terms>.",
+    "emptyTitle": "Nothing to check out",
+    "emptyText": "Add products to your cart first.",
+    "errors": {
+      "fullName": "Enter your first and last name",
+      "phone": "Enter a Moroccan mobile number, e.g. 0612345678",
+      "city": "Choose a city",
+      "address": "Enter the delivery address (at least 8 characters)",
+      "failed": "The order was not placed. Check your connection and try again.",
+      "stock": "One of the products is no longer in stock. Update your cart and try again."
+    }
+  },
+  "success": {
+    "title": "Order received",
+    "text": "Thank you {{name}}. We will call {{phone}} to confirm before shipping.",
+    "code": "Order number",
+    "copy": "Copy",
+    "copied": "Copied",
+    "next": "What happens next",
+    "steps": [
+      "We call you within a few hours to confirm.",
+      "Your parcel ships, delivery in 24–72 h.",
+      "Pay the courier in cash when it arrives."
+    ],
+    "track": "Track this order",
+    "continue": "Continue shopping",
+    "missing": "This confirmation page has expired. Use order tracking to check your order."
+  },
+  "track": {
+    "title": "Track your order",
+    "text": "Enter the order number from your confirmation and the phone number used to order.",
+    "code": "Order number",
+    "codePlaceholder": "NN-2026-000123",
+    "phone": "Phone number",
+    "submit": "Track order",
+    "notFound": "No order matches this number and phone. Check both and try again.",
+    "placed": "Placed on {{date}}",
+    "status": {
+      "new": "Received",
+      "confirmed": "Confirmed",
+      "shipped": "On its way",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "no_answer": "We could not reach you"
+    },
+    "statusHelp": {
+      "no_answer": "Call or message us on WhatsApp so we can confirm your order.",
+      "cancelled": "This order was cancelled. Contact us if this is a mistake."
+    },
+    "items": "Items"
+  },
+  "about": {
+    "title": "About NasserNet",
+    "lead": "An online store built for Morocco: you only pay when the parcel is in your hands.",
+    "body": [
+      "NasserNet started with a simple idea: shopping online should not require a bank card or blind trust. Every order is confirmed by phone, shipped to any city in the kingdom and paid in cash at the door.",
+      "We work with Moroccan artisans for babouches, tajines, lanterns and kaftans, and with trusted distributors for electronics, so every device ships with its warranty."
+    ],
+    "stats": [
+      { "value": "120+", "label": "cities delivered" },
+      { "value": "24–72 h", "label": "delivery time" },
+      { "value": "7 days", "label": "to return an item" }
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "lead": "The fastest way to reach us is WhatsApp. We answer every day from 9:00 to 21:00.",
+    "hours": "Every day, 9:00–21:00",
+    "email": "Email",
+    "formTitle": "Send us a message",
+    "name": "Your name",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Message sent. We will reply within the day.",
+    "errors": {
+      "name": "Enter your name",
+      "phone": "Enter a valid phone number",
+      "message": "Write at least 10 characters"
+    }
+  },
+  "legal": {
+    "updated": "Last updated {{date}}",
+    "toc": "On this page",
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": "To deliver an order we collect your name, phone number, city, address and optional notes. We do not ask for card details because payment happens in cash on delivery."
+        },
+        {
+          "h": "Why we use it",
+          "p": "Your details are used to confirm the order by phone, hand the parcel to the courier and handle returns. We do not sell or rent your data."
+        },
+        {
+          "h": "Cookies and analytics",
+          "p": "Essential cookies keep your cart and language. Analytics cookies, which help us see which products are viewed, are only set if you accept them in the cookie settings."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "Order data is kept for as long as accounting and consumer law require, then deleted."
+        },
+        {
+          "h": "Your rights",
+          "p": "In line with Moroccan law 09-08, you can ask to access, correct or delete your data by contacting us on WhatsApp or by email."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of sale",
+      "sections": [
+        {
+          "h": "Orders",
+          "p": "An order is final once we confirm it with you by phone. Prices are shown in Moroccan dirhams, taxes included."
+        },
+        {
+          "h": "Payment",
+          "p": "Payment is made in cash to the courier on delivery. No online payment is required."
+        },
+        {
+          "h": "Delivery",
+          "p": "We deliver to every city in Morocco, usually within 24 to 72 hours after confirmation. The delivery fee is shown before you confirm and is free above the threshold shown in the cart."
+        },
+        {
+          "h": "Warranty",
+          "p": "Electronics carry the manufacturer's warranty stated on the product page. Keep the packaging and the delivery slip."
+        },
+        {
+          "h": "Disputes",
+          "p": "Contact us first; we answer every message. These terms are governed by Moroccan law."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Returns and exchanges",
+      "sections": [
+        {
+          "h": "7 days to return",
+          "p": "You can return an unused item in its original packaging within 7 days of delivery."
+        },
+        {
+          "h": "How to return",
+          "p": "Send us your order number on WhatsApp. We arrange a pickup or tell you the nearest drop-off point."
+        },
+        {
+          "h": "Refunds and exchanges",
+          "p": "Once we receive the item we offer an exchange or a refund by bank transfer or cash transfer within 5 working days."
+        },
+        {
+          "h": "Items that cannot be returned",
+          "p": "Opened beauty products and perfumes, for hygiene reasons, and items damaged after delivery."
+        }
+      ]
+    }
+  },
+  "cookies": {
+    "title": "Cookies on NasserNet",
+    "text": "We use essential cookies for your cart and language. With your consent, we also measure which products are viewed to improve the store.",
+    "accept": "Accept all",
+    "reject": "Essential only",
+    "settings": "Cookie settings",
+    "save": "Save choices",
+    "essential": "Essential",
+    "essentialText": "Cart, language and security. Always on.",
+    "analytics": "Analytics",
+    "analyticsText": "Anonymous product views and clicks.",
+    "always": "Always on",
+    "saved": "Cookie choices saved"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The link may be old or mistyped. Search the store or go back to the home page.",
+    "home": "Back to home"
+  },
+  "errors": {
+    "title": "Something did not load",
+    "text": "Check your connection and try again.",
+    "unavailable": "The store is temporarily unavailable. Try again in a moment.",
+    "boundary": "This page hit an error. Reload to try again.",
+    "reload": "Reload page"
+  },
+  "footer": {
+    "tagline": "Online shopping across Morocco, paid in cash on delivery.",
+    "shop": "Shop",
+    "help": "Help",
+    "company": "Company",
+    "about": "About us",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms of sale",
+    "returns": "Returns",
+    "cookies": "Cookie settings",
+    "follow": "Follow us",
+    "newsletter": "Deals on WhatsApp",
+    "newsletterText": "Get the flash deals before everyone else.",
+    "rights": "© {{year}} NasserNet. All rights reserved.",
+    "payment": "Payment: cash on delivery"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Categories",
+    "search": "Search",
+    "cart": "Cart",
+    "track": "Track"
+  },
+  "admin": {
+    "title": "Admin",
+    "login": {
+      "title": "Sign in to the dashboard",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "error": "Email or password is incorrect.",
+      "mockHint": "Demo mode: any email and a password of 6+ characters works."
+    },
+    "logout": "Sign out",
+    "nav": {
+      "dashboard": "Dashboard",
+      "orders": "Orders",
+      "products": "Products",
+      "categories": "Categories",
+      "reviews": "Reviews",
+      "settings": "Settings",
+      "viewStore": "View store"
+    },
+    "dashboard": {
+      "revenue": "Delivered revenue",
+      "orders": "Orders",
+      "newOrders": "To confirm",
+      "avgBasket": "Average basket",
+      "chart": "Orders, last 14 days",
+      "top": "Top products",
+      "byStatus": "Orders by status",
+      "recent": "Latest orders"
+    },
+    "orders": {
+      "search": "Search code, name, phone or city",
+      "all": "All",
+      "code": "Order",
+      "customer": "Customer",
+      "city": "City",
+      "total": "Total",
+      "status": "Status",
+      "date": "Date",
+      "empty": "No orders match this filter.",
+      "detail": "Order {{code}}",
+      "items": "Items",
+      "notes": "Customer notes",
+      "adminNotes": "Internal notes",
+      "changeStatus": "Change status",
+      "updated": "Order updated",
+      "call": "Call",
+      "open": "Open order {{code}}"
+    },
+    "products": {
+      "new": "New product",
+      "search": "Search products",
+      "product": "Product",
+      "price": "Price",
+      "stock": "Stock",
+      "status": "Status",
+      "active": "Active",
+      "hidden": "Hidden",
+      "featured": "Featured",
+      "empty": "No products yet.",
+      "deleted": "Product deleted",
+      "confirmDelete": "Delete “{{name}}”? This cannot be undone.",
+      "lowStock": "Low stock"
+    },
+    "form": {
+      "newTitle": "New product",
+      "editTitle": "Edit product",
+      "general": "General",
+      "titleField": "Title",
+      "descriptionField": "Description",
+      "slug": "URL slug",
+      "slugHint": "Lowercase letters, numbers and dashes.",
+      "category": "Category",
+      "pricing": "Price and stock",
+      "priceBefore": "Original price (MAD)",
+      "priceAfter": "Selling price (MAD)",
+      "stock": "Stock",
+      "images": "Images",
+      "imagesHint": "JPG, PNG or WebP, up to 5 MB. The first image is the cover.",
+      "upload": "Upload images",
+      "uploading": "Uploading…",
+      "removeImage": "Remove image {{n}}",
+      "makeCover": "Make cover",
+      "variants": "Sizes",
+      "variantsHint": "Comma separated, e.g. S, M, L",
+      "visibility": "Visibility",
+      "isActive": "Visible in the store",
+      "isFeatured": "Featured on the home page",
+      "saved": "Product saved",
+      "errors": {
+        "required": "Required",
+        "slug": "Use lowercase letters, numbers and dashes",
+        "priceAfter": "Must be lower than or equal to the original price",
+        "number": "Enter a whole number",
+        "fileType": "Only JPG, PNG or WebP",
+        "fileSize": "Image larger than 5 MB"
+      }
+    },
+    "categories": {
+      "new": "New category",
+      "name": "Name",
+      "slug": "Slug",
+      "order": "Order",
+      "image": "Image URL",
+      "products": "Products",
+      "saved": "Category saved",
+      "deleted": "Category deleted",
+      "inUse": "Move its products to another category first."
+    },
+    "reviews": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "approve": "Approve",
+      "reject": "Reject",
+      "empty": "No reviews in this list.",
+      "updated": "Review updated"
+    },
+    "settings": {
+      "store": "Store",
+      "storeName": "Store name",
+      "whatsapp": "WhatsApp number",
+      "delivery": "Delivery",
+      "deliveryFee": "Delivery fee (MAD)",
+      "threshold": "Free delivery from (MAD)",
+      "announcement": "Announcement bar",
+      "announcementHint": "Leave empty to hide the bar in that language.",
+      "social": "Social links",
+      "saved": "Settings saved"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "You are all caught up.",
+      "markRead": "Mark all as read",
+      "order": "New order {{title}}",
+      "review": "Review from {{title}} to moderate",
+      "stock": "Low stock: {{title}}",
+      "open": "Notifications, {{count}} unread"
+    }
+  }
+}
