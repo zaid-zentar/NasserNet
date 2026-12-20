@@ -1,0 +1,5711 @@
+[
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "category-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 360,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "category-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "mega-menu",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700",
+   "Cairo 800"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Bricolage Grotesque 800",
+   "Cairo 400",
+   "Cairo 600",
+   "Cairo 700"
+  ],
+  "dir": "rtl",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "category-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 360,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "category-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 768,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "mega-menu",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "fr",
+  "width": 1440,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "category-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "category-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "home",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "shop",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "category",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "search",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "shop-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "shop-filters",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "product",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "product-tech",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "product-missing",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "cart-drawer",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "cart",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "cart-empty",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "checkout",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "checkout-errors",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "order-success",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "track",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "about",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "contact",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "privacy",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "terms",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "returns",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "cookie-banner",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "cookie-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "not-found",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "search-suggest",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "mega-menu",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-login",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 600",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-dashboard",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-orders",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-order-detail",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-products",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-product-form",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-product-new",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-categories",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-reviews",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-settings",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "admin-notifications",
+  "overflow": 0,
+  "offenders": [],
+  "broken": [],
+  "fonts": [
+   "Inter 400",
+   "Inter 500",
+   "Inter 600",
+   "Inter 700",
+   "Bricolage Grotesque 700",
+   "Bricolage Grotesque 800"
+  ],
+  "dir": "ltr",
+  "errors": []
+ }
+]
