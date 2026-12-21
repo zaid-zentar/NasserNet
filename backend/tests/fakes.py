@@ -14,7 +14,7 @@ from typing import Any, TypeVar
 
 from app.repositories import InvalidCursorError, OrderFilters, ProductQuery, ProductSort
 from app.repositories.orders import counter_id
-from app.schemas import Category, Order, Product, Settings
+from app.schemas import Category, Order, Product, Review, Settings
 
 T = TypeVar("T")
 
@@ -227,6 +227,77 @@ class FakeOrderRepository:
 
     def has_orders_for_product(self, product_id: str) -> bool:
         return any(product_id in doc.get("productIds", []) for doc in self.docs.values())
+
+
+class _FakeReviewTransaction:
+    def __init__(self, repo: FakeReviewRepository) -> None:
+        self._repo = repo
+        self._writes: list[Callable[[], None]] = []
+
+    def get_review(self, review_id: str) -> Review | None:
+        assert not self._writes, "read after write inside a transaction"
+        return self._repo.get(review_id)
+
+    def get_product(self, product_id: str) -> Product | None:
+        assert not self._writes, "read after write inside a transaction"
+        return self._repo.products.get(product_id)
+
+    def update_review(self, review_id: str, changes: dict[str, Any]) -> None:
+        self._writes.append(lambda: self._repo.docs[review_id].update(deepcopy(changes)))
+
+    def delete_review(self, review_id: str) -> None:
+        self._writes.append(lambda: self._repo.docs.pop(review_id))
+
+    def update_product(self, product_id: str, changes: dict[str, Any]) -> None:
+        self._writes.append(lambda: self._repo.products.docs[product_id].update(deepcopy(changes)))
+
+
+class FakeReviewRepository:
+    def __init__(self, products: FakeProductRepository) -> None:
+        self.products = products
+        self.docs: dict[str, dict[str, Any]] = {}
+        self._ids = itertools.count(1)
+
+    def create(self, data: dict[str, Any]) -> Review:
+        review_id = f"rev_{next(self._ids)}"
+        self.docs[review_id] = deepcopy(data)
+        return Review.model_validate({**data, "id": review_id})
+
+    def get(self, review_id: str) -> Review | None:
+        if review_id not in self.docs:
+            return None
+        return Review.model_validate({**self.docs[review_id], "id": review_id})
+
+    def _iter(
+        self, keep: Callable[[dict[str, Any]], bool], after_id: str | None
+    ) -> Iterator[Review]:
+        if after_id is not None and after_id not in self.docs:
+            raise InvalidCursorError(after_id)
+        ids = sorted(self.docs, key=lambda i: (self.docs[i]["createdAt"], i), reverse=True)
+        if after_id is not None:
+            ids = ids[ids.index(after_id) + 1 :]
+        for review_id in ids:
+            if keep(self.docs[review_id]):
+                yield Review.model_validate({**self.docs[review_id], "id": review_id})
+
+    def iter_by_status(
+        self, status: str | None, *, after_id: str | None = None
+    ) -> Iterator[Review]:
+        return self._iter(lambda d: status is None or d["status"] == status, after_id)
+
+    def iter_approved_for_product(
+        self, product_id: str, *, after_id: str | None = None
+    ) -> Iterator[Review]:
+        return self._iter(
+            lambda d: d["productId"] == product_id and d["status"] == "approved", after_id
+        )
+
+    def run_transaction(self, work: Callable[[Any], T]) -> T:
+        tx = _FakeReviewTransaction(self)
+        result = work(tx)
+        for apply in tx._writes:
+            apply()
+        return result
 
 
 class FakeSettingsRepository:

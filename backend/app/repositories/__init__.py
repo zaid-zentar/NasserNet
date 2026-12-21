@@ -12,6 +12,11 @@ from app.repositories.products import (
     ProductRepository,
     ProductSort,
 )
+from app.repositories.reviews import (
+    FirestoreReviewRepository,
+    ReviewRepository,
+    ReviewTransaction,
+)
 from app.repositories.settings import FirestoreSettingsRepository, SettingsRepository
 
 __all__ = [
@@ -19,6 +24,7 @@ __all__ = [
     "FirestoreCategoryRepository",
     "FirestoreOrderRepository",
     "FirestoreProductRepository",
+    "FirestoreReviewRepository",
     "FirestoreSettingsRepository",
     "InvalidCursorError",
     "OrderFilters",
@@ -27,5 +33,7 @@ __all__ = [
     "ProductQuery",
     "ProductRepository",
     "ProductSort",
+    "ReviewRepository",
+    "ReviewTransaction",
     "SettingsRepository",
 ]

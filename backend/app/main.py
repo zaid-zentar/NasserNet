@@ -18,7 +18,7 @@ from app.core.config import Settings, get_settings
 from app.core.logging import RequestLoggingMiddleware, configure_logging
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import general_rate_limit, limiter, retry_after_seconds
-from app.routers import categories, orders, products, uploads
+from app.routers import categories, orders, products, reviews, uploads
 from app.routers import settings as settings_routes
 from app.services.errors import ServiceError
 
@@ -223,7 +223,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # Every API route lives under /api (set VITE_API_URL to <backend>/api);
     # /health and the docs stay at the root.
-    for router_module in (products, categories, orders):
+    for router_module in (products, categories, orders, reviews):
         application.include_router(router_module.router, prefix=API_PREFIX)
         application.include_router(router_module.admin_router, prefix=API_PREFIX)
     application.include_router(settings_routes.router, prefix=API_PREFIX)

@@ -67,6 +67,10 @@ class Product(PublicProduct):
 
     views: int = Field(ge=0, description="Internal: product-view count.")
     clicks: int = Field(ge=0, description="Internal: product-click count.")
+    rating_counts: dict[str, int] = Field(
+        default_factory=dict,
+        description='Internal: approved reviews per star, {"1": n, ..., "5": n}.',
+    )
     deleted_at: datetime | None = Field(
         default=None,
         description="Internal: set when a product used by past orders is deleted (soft delete).",

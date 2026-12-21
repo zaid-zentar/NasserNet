@@ -141,6 +141,21 @@ Admin (`require_admin`; responses are `Cache-Control: no-store`):
 `search` runs over the orders that match the Firestore filters, so narrow it with `from` /
 `status` once the store has many thousands of orders.
 
+## Reviews API
+
+| Method | Path | Auth | Notes |
+| --- | --- | --- | --- |
+| GET | `/api/products/{id}/reviews` | public | Approved reviews only, newest first, `limit` (1–50, default 10) and `cursor`, plus `summary { average, count, distribution }` |
+| POST | `/api/products/{id}/reviews` | public, 3 per IP per hour | `{ authorName (2–60), rating (1–5), comment (≤ 1000), website }`; text is HTML-stripped, `website` is a honeypot (400 if filled). Saves `pending` and answers `201 { status: "pending", messageKey: "reviews.submitted.pending" }` |
+| GET | `/api/admin/reviews?status=` | admin | `pending`, `approved` or `rejected` (all when omitted), cursor pages |
+| PATCH | `/api/admin/reviews/{id}` | admin | `{ status: "approved" \| "rejected" }` |
+| DELETE | `/api/admin/reviews/{id}` | admin | 204 |
+
+Approving, rejecting an approved review, or deleting an approved one updates the
+product's `ratingCounts` (per star), `ratingCount` and `ratingAvg` in the same Firestore
+transaction as the review change. A new review triggers the optional Telegram
+notification.
+
 ## Tests and lint
 
 ```powershell

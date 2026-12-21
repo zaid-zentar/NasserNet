@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 
 from app.core import security
 from app.routers.deps import (
-    get_order_notifier,
+    get_notifier,
     get_order_service,
     get_product_repository,
     get_settings_repository,
@@ -56,6 +56,9 @@ class RecordingNotifier:
 
     def notify_new_order(self, order: Order) -> None:
         self.orders.append(order)
+
+    def notify_new_review(self, review: Any, product_title: str) -> None:
+        raise AssertionError("no reviews in order tests")
 
 
 @pytest.fixture
@@ -112,7 +115,7 @@ def app(
     application.dependency_overrides[get_order_service] = lambda: OrderService(
         orders, settings, clock=clock
     )
-    application.dependency_overrides[get_order_notifier] = lambda: notifier
+    application.dependency_overrides[get_notifier] = lambda: notifier
     return application
 
 
@@ -512,12 +515,12 @@ def test_telegram_failure_is_logged_without_the_token(
 
     (record,) = caplog.records
     assert record.getMessage() == "Telegram notification failed"
-    assert record.public_code == "NN-2026-000123"
+    assert record.ref == "NN-2026-000123"
     assert "secret" not in str(record.__dict__)
 
 
 def test_telegram_failure_does_not_fail_the_checkout(app: FastAPI) -> None:
-    app.dependency_overrides[get_order_notifier] = lambda: TelegramNotifier(
+    app.dependency_overrides[get_notifier] = lambda: TelegramNotifier(
         "t", "c", transport=httpx.MockTransport(lambda request: httpx.Response(502))
     )
 

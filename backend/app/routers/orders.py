@@ -10,7 +10,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, Respons
 from app.core.rate_limit import order_create_limit
 from app.core.security import require_admin
 from app.repositories import OrderFilters
-from app.routers.deps import OrderNotifierDep, OrderServiceDep, no_store
+from app.routers.deps import NotifierDep, OrderServiceDep, no_store
 from app.schemas import Order, OrderCreate, OrderPlaced, OrderStatus, OrderUpdate, Page
 from app.services.order_export import orders_to_csv
 from app.services.orders import DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE
@@ -69,7 +69,7 @@ def create_order(
     payload: OrderCreate,
     background_tasks: BackgroundTasks,
     service: OrderServiceDep,
-    notifier: OrderNotifierDep,
+    notifier: NotifierDep,
 ) -> OrderPlaced:
     """Prices come from the catalog; any price, subtotal or total in the body is ignored.
 

@@ -16,17 +16,20 @@ from app.repositories import (
     FirestoreCategoryRepository,
     FirestoreOrderRepository,
     FirestoreProductRepository,
+    FirestoreReviewRepository,
     FirestoreSettingsRepository,
     OrderRepository,
     ProductRepository,
+    ReviewRepository,
     SettingsRepository,
 )
 from app.services import (
     CatalogService,
     CategoryService,
-    OrderNotifier,
+    Notifier,
     OrderService,
     ProductService,
+    ReviewService,
     SettingsService,
     build_notifier,
 )
@@ -64,7 +67,7 @@ def get_order_repository() -> OrderRepository:
     return FirestoreOrderRepository(get_db())
 
 
-def get_order_notifier() -> OrderNotifier:
+def get_notifier() -> Notifier:
     return build_notifier(get_settings())
 
 
@@ -73,6 +76,17 @@ def get_order_service(
     settings: Annotated[SettingsRepository, Depends(get_settings_repository)],
 ) -> OrderService:
     return OrderService(orders, settings)
+
+
+def get_review_repository() -> ReviewRepository:
+    return FirestoreReviewRepository(get_db())
+
+
+def get_review_service(
+    reviews: Annotated[ReviewRepository, Depends(get_review_repository)],
+    products: Annotated[ProductRepository, Depends(get_product_repository)],
+) -> ReviewService:
+    return ReviewService(reviews, products)
 
 
 def get_settings_repository() -> SettingsRepository:
@@ -117,5 +131,6 @@ CategoryServiceDep = Annotated[CategoryService, Depends(get_category_service)]
 CatalogServiceDep = Annotated[CatalogService, Depends(get_catalog_service)]
 SettingsServiceDep = Annotated[SettingsService, Depends(get_settings_service)]
 OrderServiceDep = Annotated[OrderService, Depends(get_order_service)]
-OrderNotifierDep = Annotated[OrderNotifier, Depends(get_order_notifier)]
+NotifierDep = Annotated[Notifier, Depends(get_notifier)]
 UploadSignerDep = Annotated[CloudinarySigner, Depends(get_upload_signer)]
+ReviewServiceDep = Annotated[ReviewService, Depends(get_review_service)]

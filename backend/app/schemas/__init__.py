@@ -34,10 +34,29 @@ from app.schemas.product import (
     ProductUpdate,
     PublicProduct,
 )
-from app.schemas.review import Review, ReviewStatus
+from app.schemas.review import (
+    REVIEW_PENDING_MESSAGE_KEY,
+    ModerationStatus,
+    ProductReviews,
+    PublicReview,
+    RatingSummary,
+    Review,
+    ReviewCreate,
+    ReviewModeration,
+    ReviewStatus,
+    ReviewSubmitted,
+)
 from app.schemas.settings import PublicSettings, Settings, SettingsUpdate, SocialLinks
 
 __all__ = [
+    "REVIEW_PENDING_MESSAGE_KEY",
+    "ModerationStatus",
+    "ProductReviews",
+    "PublicReview",
+    "RatingSummary",
+    "ReviewCreate",
+    "ReviewModeration",
+    "ReviewSubmitted",
     "MAX_LINE_QTY",
     "MAX_ORDER_LINES",
     "PUBLIC_CODE_PATTERN",

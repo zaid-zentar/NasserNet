@@ -93,8 +93,8 @@ def test_product_round_trips_camel_case_and_defaults_variants() -> None:
     assert product.category_id == "cat_electronics"
     assert product.variants == []
     dumped = product.model_dump()
-    # deletedAt is internal and defaults to null.
-    assert set(dumped) == set(_product_payload()) | {"deletedAt"}
+    # deletedAt and ratingCounts are internal and default to null / {}.
+    assert set(dumped) == set(_product_payload()) | {"deletedAt", "ratingCounts"}
     assert dumped["deletedAt"] is None
     assert dumped["categoryId"] == "cat_electronics"
     assert dumped["priceBefore"] == 299

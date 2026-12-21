@@ -13,6 +13,7 @@ from app.repositories import (
     FirestoreCategoryRepository,
     FirestoreOrderRepository,
     FirestoreProductRepository,
+    FirestoreReviewRepository,
     FirestoreSettingsRepository,
     InvalidCursorError,
     OrderFilters,
@@ -20,6 +21,7 @@ from app.repositories import (
     ProductSort,
 )
 from app.repositories import orders as orders_module
+from app.repositories import reviews as reviews_module
 from tests.fakes import category_data, product_data, settings_data
 
 
@@ -256,6 +258,7 @@ class _OrdersDb:
 def run_transactions_inline(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace Firestore's @transactional (which needs a server) with a direct call."""
     monkeypatch.setattr(orders_module, "transactional", lambda fn: fn)
+    monkeypatch.setattr(reviews_module, "transactional", lambda fn: fn)
 
 
 def test_order_transaction_reads_in_the_transaction_and_writes_at_the_end(
@@ -325,3 +328,62 @@ def test_iter_orders_builds_the_indexed_query() -> None:
     ]
     with pytest.raises(InvalidCursorError):
         list(repo.iter_orders(OrderFilters(), after_id="ghost"))
+
+
+# --- Reviews --------------------------------------------------------------------
+
+
+def test_review_queries_use_the_indexed_shapes() -> None:
+    collection = FakeCollection([], {"rev_9": {"x": 1}})
+    repo = FirestoreReviewRepository(_db_with(collection))
+
+    list(repo.iter_approved_for_product("p1", after_id="rev_9"))
+    assert collection.calls == [
+        ("where", ("productId", "==", "p1")),
+        ("where", ("status", "==", "approved")),
+        ("order_by", ("createdAt", Query.DESCENDING)),
+        ("start_after", "rev_9"),
+    ]
+
+    collection.calls.clear()
+    list(repo.iter_by_status("pending"))
+    assert collection.calls == [
+        ("where", ("status", "==", "pending")),
+        ("order_by", ("createdAt", Query.DESCENDING)),
+    ]
+    with pytest.raises(InvalidCursorError):
+        list(repo.iter_by_status(None, after_id="ghost"))
+
+
+def test_review_transaction_buffers_writes(run_transactions_inline: None) -> None:
+    review = {
+        "productId": "prod_1",
+        "authorName": "A",
+        "rating": 5,
+        "comment": "",
+        "status": "pending",
+        "createdAt": datetime(2026, 12, 1, tzinfo=UTC),
+    }
+    db = _OrdersDb(
+        {
+            "reviews": FakeCollection([], {"rev_1": review}),
+            "products": FakeCollection([], {"prod_1": product_data()}),
+        }
+    )
+    repo = FirestoreReviewRepository(db)  # type: ignore[arg-type]
+    txn = db.transaction_obj
+
+    def work(tx: Any) -> tuple[Any, Any]:
+        found = tx.get_review("rev_1"), tx.get_product("prod_1")
+        tx.update_product("prod_1", {"ratingCount": 1})
+        tx.update_review("rev_1", {"status": "approved"})
+        assert not txn.update.called
+        return found
+
+    found_review, found_product = repo.run_transaction(work)
+
+    assert (found_review.id, found_product.id) == ("rev_1", "prod_1")
+    assert [c.args[1] for c in txn.update.call_args_list] == [
+        {"ratingCount": 1},
+        {"status": "approved"},
+    ]

@@ -9,7 +9,7 @@ from app.services.errors import (
     ServiceError,
     ServiceUnavailableError,
 )
-from app.services.notifications import OrderNotifier, build_notifier
+from app.services.notifications import Notifier, build_notifier
 from app.services.orders import (
     DuplicateOrderError,
     OrderService,
@@ -18,6 +18,7 @@ from app.services.orders import (
     SpamRejectedError,
 )
 from app.services.products import ProductService, compute_discount_percent
+from app.services.reviews import ReviewService
 from app.services.settings import SettingsService
 
 __all__ = [
@@ -31,11 +32,12 @@ __all__ = [
     "InvalidReferenceError",
     "InvalidRequestError",
     "NotFoundError",
-    "OrderNotifier",
+    "Notifier",
     "OrderService",
     "OutOfStockError",
     "ProductService",
     "ProductUnavailableError",
+    "ReviewService",
     "ServiceError",
     "ServiceUnavailableError",
     "SettingsService",
