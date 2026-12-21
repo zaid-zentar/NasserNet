@@ -1,16 +1,13 @@
 /**
- * In-browser implementation of the Api interface used when VITE_USE_MOCK=true.
+ * Dev-only in-browser implementation of the Api interface (`npm run dev:mock`).
  * Data lives in memory (seeded from ./data) and admin edits persist for the
- * tab's lifetime. Latency is simulated so loading states are visible.
+ * tab's lifetime. Latency is simulated so loading states are visible. Builds
+ * never include this file: see src/lib/api/index.ts.
  */
-import {
-  ApiError,
-  type Api,
-  type AdminNotification,
-  type ProductPage,
-  type ProductQuery,
-} from '@/lib/api/types'
-import type { Order, OrderStatus, Product } from '@/lib/types'
+import { ApiError, type Api } from '@/lib/api/types'
+import { queryCatalog, relatedProducts, suggest, matchesQuery } from '@/lib/catalog'
+import { lineTotal } from '@/lib/offers'
+import type { Order, Product, Review } from '@/lib/types'
 import { normalizeMoroccanPhone } from '@/lib/formatters'
 import { sleep } from '@/lib/utils'
 
@@ -22,55 +19,11 @@ const db = {
   products: structuredClone(seed.products),
   reviews: structuredClone(seed.reviews),
   orders: structuredClone(seed.orders),
-  readNotifications: false,
+  blacklist: structuredClone(seed.blacklist),
 }
 
 const latency = (min = 180, max = 420) =>
   import.meta.env.MODE === 'test' ? Promise.resolve() : sleep(min + Math.random() * (max - min))
-
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-
-function matches(p: Product, q: string): boolean {
-  const needle = norm(q.trim())
-  if (!needle) return true
-  const hay = norm([p.title.fr, p.title.en, p.title.ar, p.slug].join(' '))
-  return needle.split(/\s+/).every((w) => hay.includes(w))
-}
-
-function filterProducts(q: ProductQuery, withPrice: boolean): Product[] {
-  let list = db.products.filter((p) => p.isActive)
-  if (q.category) {
-    const cat = db.categories.find((c) => c.slug === q.category)
-    list = list.filter((p) => p.categoryId === cat?.id)
-  }
-  if (q.q) list = list.filter((p) => matches(p, q.q!))
-  if (q.onSale) list = list.filter((p) => p.discountPercent > 0)
-  if (q.inStock) list = list.filter((p) => p.stock > 0)
-  if (q.minRating) list = list.filter((p) => p.ratingAvg >= q.minRating!)
-  if (withPrice) {
-    if (q.minPrice != null) list = list.filter((p) => p.priceAfter >= q.minPrice!)
-    if (q.maxPrice != null) list = list.filter((p) => p.priceAfter <= q.maxPrice!)
-  }
-  return list
-}
-
-function sortProducts(list: Product[], sort: ProductQuery['sort']): Product[] {
-  const out = [...list]
-  switch (sort) {
-    case 'price_asc':
-      return out.sort((a, b) => a.priceAfter - b.priceAfter)
-    case 'price_desc':
-      return out.sort((a, b) => b.priceAfter - a.priceAfter)
-    case 'best_selling':
-      return out.sort((a, b) => b.soldCount - a.soldCount)
-    default:
-      return out.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  }
-}
 
 const SESSION_KEY = 'nn-mock-admin'
 
@@ -85,23 +38,7 @@ export const mockApi: Api = {
   },
   async getProducts(q) {
     await latency()
-    const base = filterProducts(q, false)
-    const prices = base.map((p) => p.priceAfter)
-    const priceRange: [number, number] = prices.length
-      ? [Math.min(...prices), Math.max(...prices)]
-      : [0, 0]
-    const list = sortProducts(filterProducts(q, true), q.sort)
-    const pageSize = q.pageSize ?? 12
-    const pageCount = Math.max(1, Math.ceil(list.length / pageSize))
-    const page = Math.min(Math.max(1, q.page ?? 1), pageCount)
-    const result: ProductPage = {
-      items: list.slice((page - 1) * pageSize, page * pageSize),
-      total: list.length,
-      page,
-      pageCount,
-      priceRange,
-    }
-    return result
+    return queryCatalog(db.products, db.categories, q)
   },
   async getProduct(slug) {
     await latency()
@@ -116,13 +53,7 @@ export const mockApi: Api = {
   },
   async getRelated(product, limit = 8) {
     await latency()
-    const same = db.products.filter(
-      (p) => p.categoryId === product.categoryId && p.id !== product.id,
-    )
-    const others = db.products
-      .filter((p) => p.categoryId !== product.categoryId)
-      .sort((a, b) => b.soldCount - a.soldCount)
-    return [...same, ...others].slice(0, limit)
+    return relatedProducts(db.products, product, limit)
   },
   async getReviews(productId) {
     await latency()
@@ -130,16 +61,35 @@ export const mockApi: Api = {
       .filter((r) => r.productId === productId && r.status === 'approved')
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   },
+  async submitReview(input) {
+    await latency(400, 700)
+    const phone = normalizeMoroccanPhone(input.phone)
+    const review: Review = {
+      id: `r-${Date.now()}`,
+      productId: input.productId,
+      authorName: input.authorName,
+      rating: input.rating,
+      comment: input.comment,
+      photos: input.photos,
+      verifiedBuyer: db.orders.some(
+        (o) =>
+          o.status === 'delivered' &&
+          normalizeMoroccanPhone(o.customer.phone) === phone &&
+          o.items.some((it) => it.productId === input.productId),
+      ),
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    }
+    db.reviews.unshift(review)
+    return structuredClone(review)
+  },
+  async uploadReviewPhoto(file) {
+    await latency(500, 900)
+    return URL.createObjectURL(file)
+  },
   async searchSuggestions(q) {
     await latency(60, 140)
-    const needle = norm(q.trim())
-    if (!needle) return { products: [], categories: [] }
-    return {
-      products: db.products.filter((p) => p.isActive && matches(p, q)).slice(0, 5),
-      categories: db.categories
-        .filter((c) => norm([c.name.fr, c.name.en, c.name.ar].join(' ')).includes(needle))
-        .slice(0, 3),
-    }
+    return suggest(db.products, db.categories, q)
   },
   async placeOrder(input) {
     await latency(500, 900)
@@ -152,9 +102,10 @@ export const mockApi: Api = {
         price: p.priceAfter,
         qty: it.qty,
         variant: it.variant,
+        lineTotal: lineTotal(it.qty, p.priceAfter, p.quantityOffers),
       }
     })
-    const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0)
+    const subtotal = items.reduce((s, it) => s + it.lineTotal, 0)
     const deliveryFee = subtotal >= db.settings.freeDeliveryThreshold ? 0 : db.settings.deliveryFee
     const now = new Date().toISOString()
     const order: Order = {
@@ -169,6 +120,10 @@ export const mockApi: Api = {
       status: 'new',
       adminNotes: '',
       lang: input.lang,
+      callAttempts: 0,
+      lastCallAt: null,
+      nextCallAt: null,
+      attribution: input.attribution,
       createdAt: now,
       updatedAt: now,
     }
@@ -178,7 +133,6 @@ export const mockApi: Api = {
       p.soldCount += it.qty
     }
     db.orders.unshift(order)
-    db.readNotifications = false
     return structuredClone(order)
   },
   async trackOrder(code, phone) {
@@ -210,44 +164,6 @@ export const mockApi: Api = {
       const email = sessionStorage.getItem(SESSION_KEY)
       return email ? { email } : null
     },
-    async stats() {
-      await latency()
-      const live = db.orders.filter((o) => o.status !== 'cancelled')
-      const revenue = live.filter((o) => o.status === 'delivered').reduce((s, o) => s + o.total, 0)
-      const daily = Array.from({ length: 14 }, (_, i) => {
-        const d = new Date()
-        d.setDate(d.getDate() - (13 - i))
-        const key = d.toISOString().slice(0, 10)
-        const dayOrders = db.orders.filter((o) => o.createdAt.slice(0, 10) === key)
-        // Demo traffic on top of the seeded orders so the chart has a realistic shape.
-        const synthetic = 4 + Math.round(3 * Math.sin(i / 2) + (i % 3))
-        const count = dayOrders.length + synthetic
-        return {
-          date: key,
-          orders: count,
-          revenue: dayOrders.reduce((s, o) => s + o.total, 0) + synthetic * 410,
-        }
-      })
-      const byStatus = Object.fromEntries(
-        (
-          ['new', 'confirmed', 'shipped', 'delivered', 'cancelled', 'no_answer'] as OrderStatus[]
-        ).map((s) => [s, db.orders.filter((o) => o.status === s).length]),
-      ) as Record<OrderStatus, number>
-      const views = db.products.reduce((s, p) => s + p.views, 0)
-      return {
-        revenue,
-        orders: db.orders.length,
-        newOrders: byStatus.new,
-        conversionRate: views ? (db.orders.length / views) * 100 * 40 : 0,
-        avgBasket: Math.round(live.reduce((s, o) => s + o.total, 0) / Math.max(1, live.length)),
-        daily,
-        topProducts: [...db.products]
-          .sort((a, b) => b.soldCount - a.soldCount)
-          .slice(0, 5)
-          .map((product) => ({ product, sold: product.soldCount })),
-        byStatus,
-      }
-    },
     async orders({ status, search }) {
       await latency()
       return db.orders.filter((o) => {
@@ -268,10 +184,48 @@ export const mockApi: Api = {
       Object.assign(o, patch, { updatedAt: new Date().toISOString() })
       return structuredClone(o)
     },
+    async logCall(id, input) {
+      await latency(200, 400)
+      const o = db.orders.find((x) => x.id === id)
+      if (!o) throw new ApiError('not_found')
+      const now = new Date().toISOString()
+      o.callAttempts = (o.callAttempts ?? 0) + 1
+      o.lastCallAt = now
+      o.status = input.outcome
+      o.nextCallAt =
+        input.outcome === 'no_answer' || input.outcome === 'postponed'
+          ? (input.nextCallAt ?? null)
+          : null
+      if (input.note) o.adminNotes = [o.adminNotes, input.note].filter(Boolean).join('\n')
+      o.updatedAt = now
+      return structuredClone(o)
+    },
+    async blacklist() {
+      await latency(100, 200)
+      return structuredClone(db.blacklist)
+    },
+    async addToBlacklist({ phone, reason }) {
+      await latency(200, 400)
+      const normalized = normalizeMoroccanPhone(phone) ?? phone
+      if (db.blacklist.some((b) => b.phone === normalized))
+        throw new ApiError('invalid', 'already_blacklisted')
+      const entry = {
+        id: `bl-${Date.now()}`,
+        phone: normalized,
+        reason,
+        createdAt: new Date().toISOString(),
+      }
+      db.blacklist.unshift(entry)
+      return structuredClone(entry)
+    },
+    async removeFromBlacklist(id) {
+      await latency(150, 300)
+      db.blacklist = db.blacklist.filter((b) => b.id !== id)
+    },
     async products({ search, categoryId }) {
       await latency()
       return db.products.filter(
-        (p) => (!categoryId || p.categoryId === categoryId) && (!search || matches(p, search)),
+        (p) => (!categoryId || p.categoryId === categoryId) && (!search || matchesQuery(p, search)),
       )
     },
     async product(id) {
@@ -357,48 +311,6 @@ export const mockApi: Api = {
       await latency(300, 500)
       db.settings = structuredClone(body)
       return structuredClone(db.settings)
-    },
-    async notifications() {
-      await latency(80, 160)
-      const list: AdminNotification[] = [
-        ...db.orders
-          .filter((o) => o.status === 'new')
-          .slice(0, 4)
-          .map((o) => ({
-            id: `n-${o.id}`,
-            kind: 'order' as const,
-            refId: o.id,
-            title: o.publicCode,
-            createdAt: o.createdAt,
-            read: db.readNotifications,
-          })),
-        ...db.reviews
-          .filter((r) => r.status === 'pending')
-          .slice(0, 2)
-          .map((r) => ({
-            id: `n-${r.id}`,
-            kind: 'review' as const,
-            refId: r.id,
-            title: r.authorName,
-            createdAt: r.createdAt,
-            read: db.readNotifications,
-          })),
-        ...db.products
-          .filter((p) => p.stock <= 3)
-          .slice(0, 2)
-          .map((p) => ({
-            id: `n-${p.id}`,
-            kind: 'stock' as const,
-            refId: p.id,
-            title: p.title.fr,
-            createdAt: p.updatedAt,
-            read: db.readNotifications,
-          })),
-      ]
-      return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    },
-    async markNotificationsRead() {
-      db.readNotifications = true
     },
   },
 }

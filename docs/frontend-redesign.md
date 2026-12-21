@@ -10,7 +10,7 @@ npm install
 npm run dev:mock        # http://localhost:5173, VITE_USE_MOCK=true via .env.mock
 ```
 
-`dev:mock`, `build:mock` and `preview:mock` load `frontend/.env.mock` (`VITE_USE_MOCK=true`), which works the same on Windows PowerShell and macOS/Linux. Plain `npm run dev` stays wired for the real backend; until the API client is built, every call there fails with the "store unavailable" error state.
+`dev:mock` loads `frontend/.env.mock` (`VITE_USE_MOCK=true`) and runs the whole store on in-browser sample data. Only the dev server honours it: `npm run build` always uses the real API and never bundles the mock layer. Plain `npm run dev` calls the backend at `VITE_API_URL`; see [api-contract.md](api-contract.md) for which routes exist today and which screens wait for the backend.
 
 Admin: open `/admin`. In mock mode any email and a password of 6+ characters signs in.
 
@@ -85,7 +85,7 @@ Why Bricolage Grotesque rather than Plus Jakarta Sans or Poppins: those two are 
 
 ## Lighthouse (mobile, simulated throttling)
 
-Run against `npm run build:mock && npm run preview:mock`.
+Run against `npm run dev:mock`.
 
 **Before**: the scaffold had a single blank page (`<h1>NasserNet</h1>` and Google Fonts). Every route served that same page, so Shop, Product and Checkout did not exist yet.
 

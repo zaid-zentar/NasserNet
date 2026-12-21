@@ -38,7 +38,11 @@
     "chatOnWhatsapp": "Chat with us on WhatsApp",
     "mockBanner": "Demo mode: sample data, no real orders are placed."
   },
-  "lang": { "ar": "العربية", "fr": "Français", "en": "English" },
+  "lang": {
+    "ar": "العربية",
+    "fr": "Français",
+    "en": "English"
+  },
   "search": {
     "placeholder": "Search kaftans, headphones, argan…",
     "label": "Search products",
@@ -50,10 +54,22 @@
     "popularTerms": ["Kaftan", "Babouches", "Headphones", "Argan", "Watch"]
   },
   "trust": {
-    "cod": { "title": "Cash on delivery", "text": "Pay when your order arrives" },
-    "delivery": { "title": "Delivery to every city", "text": "24–72 h across Morocco" },
-    "returns": { "title": "Easy returns", "text": "7 days to change your mind" },
-    "support": { "title": "WhatsApp support", "text": "Answers 7 days a week" }
+    "cod": {
+      "title": "Cash on delivery",
+      "text": "Pay when your order arrives"
+    },
+    "delivery": {
+      "title": "Delivery to every city",
+      "text": "24–72 h across Morocco"
+    },
+    "returns": {
+      "title": "Easy returns",
+      "text": "7 days to change your mind"
+    },
+    "support": {
+      "title": "WhatsApp support",
+      "text": "Answers 7 days a week"
+    }
   },
   "home": {
     "hero": [
@@ -74,8 +90,14 @@
       }
     ],
     "heroAside": [
-      { "title": "Babouches from 199 MAD", "cta": "Shop shoes" },
-      { "title": "Argan care, cold-pressed", "cta": "Shop beauty" }
+      {
+        "title": "Babouches from 199 MAD",
+        "cta": "Shop shoes"
+      },
+      {
+        "title": "Argan care, cold-pressed",
+        "cta": "Shop beauty"
+      }
     ],
     "slide": "Slide {{n}} of {{total}}",
     "goToSlide": "Go to slide {{n}}",
@@ -98,7 +120,14 @@
         "text": "Leather, canvas and everything to carry it all.",
         "cta": "Discover bags"
       }
-    ]
+    ],
+    "lead": {
+      "title": "Good things, delivered across Morocco",
+      "text": "Fashion, tech, home and beauty. You pay the courier when it arrives.",
+      "cta": "Browse the shop",
+      "secondary": "Today's deals",
+      "caption": "Lanterns in Souk Haddadine, Marrakech"
+    }
   },
   "time": {
     "h": "h",
@@ -214,7 +243,8 @@
     "removed": "Removed from cart",
     "undo": "Undo",
     "maxStock": "Only {{count}} available",
-    "codNote": "You pay in cash when the order arrives."
+    "codNote": "You pay in cash when the order arrives.",
+    "offerApplied": "Quantity offer applied"
   },
   "checkout": {
     "title": "Checkout",
@@ -278,11 +308,16 @@
       "shipped": "On its way",
       "delivered": "Delivered",
       "cancelled": "Cancelled",
-      "no_answer": "We could not reach you"
+      "no_answer": "We could not reach you",
+      "postponed": "Delivery postponed",
+      "out_for_delivery": "Out for delivery",
+      "returned": "Returned"
     },
     "statusHelp": {
       "no_answer": "Call or message us on WhatsApp so we can confirm your order.",
-      "cancelled": "This order was cancelled. Contact us if this is a mistake."
+      "cancelled": "This order was cancelled. Contact us if this is a mistake.",
+      "postponed": "We will call you on the day you chose to deliver your order.",
+      "returned": "This parcel came back to us. Contact us if you still want it."
     },
     "items": "Items"
   },
@@ -294,9 +329,18 @@
       "We work with Moroccan artisans for babouches, tajines, lanterns and kaftans, and with trusted distributors for electronics, so every device ships with its warranty."
     ],
     "stats": [
-      { "value": "120+", "label": "cities delivered" },
-      { "value": "24–72 h", "label": "delivery time" },
-      { "value": "7 days", "label": "to return an item" }
+      {
+        "value": "120+",
+        "label": "cities delivered"
+      },
+      {
+        "value": "24–72 h",
+        "label": "delivery time"
+      },
+      {
+        "value": "7 days",
+        "label": "to return an item"
+      }
     ]
   },
   "contact": {
@@ -433,7 +477,8 @@
     "newsletter": "Deals on WhatsApp",
     "newsletterText": "Get the flash deals before everyone else.",
     "rights": "© {{year}} NasserNet. All rights reserved.",
-    "payment": "Payment: cash on delivery"
+    "payment": "Payment: cash on delivery",
+    "photos": "Photographs"
   },
   "nav": {
     "home": "Home",
@@ -451,7 +496,9 @@
       "submit": "Sign in",
       "submitting": "Signing in…",
       "error": "Email or password is incorrect.",
-      "mockHint": "Demo mode: any email and a password of 6+ characters works."
+      "mockHint": "Demo mode: any email and a password of 6+ characters works.",
+      "notAdmin": "This account does not have admin access.",
+      "unavailable": "Sign-in is not available. Check the Firebase settings."
     },
     "logout": "Sign out",
     "nav": {
@@ -461,7 +508,9 @@
       "categories": "Categories",
       "reviews": "Reviews",
       "settings": "Settings",
-      "viewStore": "View store"
+      "viewStore": "View store",
+      "calls": "Call queue",
+      "blacklist": "Blacklist"
     },
     "dashboard": {
       "revenue": "Delivered revenue",
@@ -490,7 +539,9 @@
       "changeStatus": "Change status",
       "updated": "Order updated",
       "call": "Call",
-      "open": "Open order {{code}}"
+      "open": "Open order {{code}}",
+      "source": "Source",
+      "flaggedOnly": "Flagged only"
     },
     "products": {
       "new": "New product",
@@ -559,7 +610,8 @@
       "approve": "Approve",
       "reject": "Reject",
       "empty": "No reviews in this list.",
-      "updated": "Review updated"
+      "updated": "Review updated",
+      "unverified": "Not verified"
     },
     "settings": {
       "store": "Store",
@@ -580,7 +632,174 @@
       "order": "New order {{title}}",
       "review": "Review from {{title}} to moderate",
       "stock": "Low stock: {{title}}",
-      "open": "Notifications, {{count}} unread"
+      "open": "Notifications, {{count}} unread",
+      "unread": "Unread"
+    },
+    "risk": {
+      "duplicate": "Repeat phone",
+      "refuser": "Refused before",
+      "blacklisted": "Blacklisted"
+    },
+    "history": {
+      "title": "Phone history",
+      "orders": "Orders",
+      "open": "Phone history"
+    },
+    "blacklist": {
+      "text": "Orders from these numbers are flagged in the orders list and the call queue.",
+      "empty": "No blocked numbers.",
+      "add": "Blacklist",
+      "addTitle": "Block a number",
+      "remove": "Unblock",
+      "reason": "Reason",
+      "defaultReason_one": "Refused {{count}} parcel",
+      "defaultReason_other": "Refused {{count}} parcels",
+      "added": "Number blacklisted",
+      "removed": "Number removed from the blacklist",
+      "failed": "The blacklist could not be updated.",
+      "exists": "This number is already blacklisted.",
+      "unavailable": "The blacklist is not available on the server yet.",
+      "record": "{{orders}} orders, {{returned}} refused",
+      "suggested": "Suggested",
+      "suggestedText_one": "Numbers that refused {{count}} parcel or more and are not blocked yet.",
+      "suggestedText_other": "Numbers that refused {{count}} parcels or more and are not blocked yet.",
+      "noSuggestions": "No number has refused that many parcels."
+    },
+    "calls": {
+      "due": "To call now",
+      "later": "Scheduled",
+      "empty": "No calls waiting. Well done.",
+      "notCalled": "Not called yet",
+      "attempts_one": "{{count}} call",
+      "attempts_other": "{{count}} calls",
+      "nextCall": "Call back {{date}}",
+      "outcome": "Call result",
+      "confirm": "Confirmed",
+      "noAnswer": "No answer",
+      "postpone": "Postpone",
+      "cancel": "Cancel order",
+      "confirmCancel": "Cancel order {{code}}?",
+      "retryIn": "Call again in",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "callBackOn": "Deliver or call on",
+      "note": "Note",
+      "failed": "The call result was not saved.",
+      "logged": {
+        "confirmed": "Order {{code}} confirmed",
+        "no_answer": "No answer logged for {{code}}",
+        "postponed": "Order {{code}} postponed",
+        "cancelled": "Order {{code}} cancelled"
+      },
+      "tipsTitle": "Before you call",
+      "tips": [
+        "Call the oldest orders first: they cool down fastest.",
+        "Repeat the items, size, total and address with the customer.",
+        "After no answer, send the WhatsApp message, then call again later.",
+        "Check the phone history for refused parcels before confirming."
+      ],
+      "whatsappText": "Hello {{name}}, this is NasserNet about your order {{code}} ({{total}} MAD, cash on delivery). Can you confirm it so we can ship it today?"
+    },
+    "cod": {
+      "collected": "Collected revenue",
+      "orderedValue": "Ordered: {{value}}",
+      "confirmationRate": "Confirmation rate",
+      "confirmationHint": "Confirmed out of called orders",
+      "deliveryRate": "Delivery rate",
+      "inTransit_one": "{{count}} parcel on the way",
+      "inTransit_other": "{{count}} parcels on the way",
+      "refusalRate": "Refusal rate",
+      "refusalHint": "Returned out of finished parcels",
+      "openQueue": "Open the call queue",
+      "sources": "Ad sources",
+      "sourcesHint": "From utm_source tags",
+      "bySource": "Orders by advertising source",
+      "source": "Source / campaign",
+      "noSources": "No orders yet.",
+      "direct": "Direct or untagged",
+      "byCity": "Refusals by city",
+      "byProduct": "Refusals by product",
+      "orders": "Orders"
+    },
+    "offers": {
+      "title": "Quantity offers",
+      "hint": "Total price for several units, e.g. 2 for 349. Shown on the product page.",
+      "qty": "Units",
+      "price": "Total (MAD)",
+      "add": "Add offer",
+      "remove": "Remove offer {{n}}",
+      "invalid": "Needs 2+ units and a total below {{full}}.",
+      "saving": "Customer saves {{amount}}"
+    },
+    "bundle": {
+      "title": "Frequently bought together",
+      "hint": "Up to 3 products suggested with this one. Empty: related products are used.",
+      "choose": "Choose a product",
+      "remove": "Remove {{name}}"
     }
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "text": "Saved on this device. Tap the heart on any product to add it.",
+    "count_one": "{{count}} saved",
+    "count_other": "{{count}} saved",
+    "add": "Save {{name}} to wishlist",
+    "remove": "Remove {{name}} from wishlist",
+    "added": "Saved to your wishlist",
+    "removed": "Removed from your wishlist",
+    "save": "Save",
+    "saved": "Saved",
+    "clear": "Clear list",
+    "emptyTitle": "Nothing saved yet",
+    "emptyText": "Tap the heart on a product to keep it here for later."
+  },
+  "recent": {
+    "title": "Recently viewed"
+  },
+  "offers": {
+    "title": "Buy more, pay less",
+    "units_one": "{{count}} unit",
+    "units_other": "{{count}} units",
+    "best": "Best price",
+    "save": "You save {{amount}}"
+  },
+  "bundle": {
+    "title": "Frequently bought together",
+    "thisItem": "This item: {{name}}",
+    "total_one": "Price for {{count}} item",
+    "total_other": "Price for {{count}} items",
+    "addAll_one": "Add {{count}} item to cart",
+    "addAll_other": "Add all {{count}} to cart",
+    "added_one": "{{count}} item added to cart",
+    "added_other": "{{count}} items added to cart"
+  },
+  "reviewForm": {
+    "title": "Write a review",
+    "rating": "Your rating",
+    "name": "Your name",
+    "phoneHint": "Only used to show the verified buyer badge. Never published.",
+    "comment": "Your review",
+    "photos": "Photos (optional)",
+    "photosHint": "Up to 3 photos, JPG, PNG or WebP, 5 MB each.",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo {{n}}",
+    "photoAlt": "Photo {{n}} from {{name}}",
+    "submit": "Send review",
+    "thanks": "Thank you for your review",
+    "moderation": "It will appear here once we have checked it.",
+    "errors": {
+      "photo": "Use JPG, PNG or WebP images up to 5 MB.",
+      "upload": "The photo could not be uploaded. Try again.",
+      "name": "Enter your name",
+      "rating": "Choose a rating",
+      "comment": "Write at least 10 characters",
+      "failed": "The review was not sent. Try again in a moment."
+    }
+  },
+  "landing": {
+    "help": "Questions? WhatsApp us",
+    "orderTitle": "Order now, pay on delivery",
+    "confirm": "Confirm my order",
+    "orderNow": "Order now"
   }
 }

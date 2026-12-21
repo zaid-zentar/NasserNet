@@ -9,7 +9,7 @@ import { Logo } from '@/components/layout/Logo'
 import { Button } from '@/components/ui/Button'
 import { Field, Input } from '@/components/ui/Field'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
-import { api } from '@/lib/api'
+import { api, ApiError } from '@/lib/api'
 import { USE_MOCK } from '@/lib/env'
 
 export default function LoginPage() {
@@ -44,7 +44,7 @@ export default function LoginPage() {
         >
           <div className="mb-1 flex items-center gap-2">
             <Lock className="size-5 text-brand-600" aria-hidden />
-            <h1 className="font-display text-h3 font-bold">{t('admin.login.title')}</h1>
+            <h1 className="font-display text-h3">{t('admin.login.title')}</h1>
           </div>
           <Field label={t('admin.login.email')}>
             {(p) => (
@@ -74,7 +74,11 @@ export default function LoginPage() {
           </Field>
           {login.isError && (
             <p role="alert" className="rounded-xl bg-sale-50 p-3 text-sm font-medium text-danger">
-              {t('admin.login.error')}
+              {login.error instanceof ApiError && login.error.message === 'not_admin'
+                ? t('admin.login.notAdmin')
+                : login.error instanceof ApiError && login.error.code === 'unavailable'
+                  ? t('admin.login.unavailable')
+                  : t('admin.login.error')}
             </p>
           )}
           <Button type="submit" size="lg" block loading={login.isPending}>

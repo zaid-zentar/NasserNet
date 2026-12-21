@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  Ban,
   ExternalLink,
   FolderTree,
   LayoutDashboard,
@@ -7,6 +8,7 @@ import {
   Menu,
   MessageSquare,
   Package,
+  PhoneCall,
   Settings,
   ShoppingCart,
 } from 'lucide-react'
@@ -27,6 +29,8 @@ import { cn } from '@/lib/utils'
 const NAV: { to: string; key: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/admin', key: 'dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/orders', key: 'orders', icon: ShoppingCart },
+  { to: '/admin/calls', key: 'calls', icon: PhoneCall },
+  { to: '/admin/blacklist', key: 'blacklist', icon: Ban },
   { to: '/admin/products', key: 'products', icon: Package },
   { to: '/admin/categories', key: 'categories', icon: FolderTree },
   { to: '/admin/reviews', key: 'reviews', icon: MessageSquare },
@@ -138,7 +142,7 @@ export default function AdminLayout() {
           >
             <Menu className="size-6" aria-hidden />
           </IconButton>
-          <h1 className="font-display text-h3 font-bold">
+          <h1 className="font-display text-h3">
             {current ? t(`admin.nav.${current.key}`) : t('admin.title')}
           </h1>
           <div className="ms-auto flex items-center gap-1">

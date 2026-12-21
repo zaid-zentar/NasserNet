@@ -10,37 +10,40 @@ const items = [
   { key: 'support', icon: MessageCircle },
 ] as const
 
+/** The store's four promises, set as plain facts between hairlines. */
 export function TrustBar({ className, compact }: { className?: string; compact?: boolean }) {
   const { t } = useTranslation()
   return (
     <ul
       className={cn(
-        'grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:grid-cols-4',
+        'grid grid-cols-2 border-y border-line lg:grid-cols-4',
+        compact && 'rounded-2xl border bg-surface',
         className,
       )}
     >
-      {items.map(({ key, icon: Icon }) => (
+      {items.map(({ key, icon: Icon }, i) => (
         <li
           key={key}
-          className={cn('flex items-center gap-3 bg-surface', compact ? 'p-3' : 'p-4 sm:p-5')}
+          className={cn(
+            'flex min-w-0 flex-col gap-1',
+            compact ? 'p-4' : 'px-1 py-6 sm:px-6 sm:py-8',
+            i % 2 === 1 && 'border-s border-line',
+            i === 2 && 'max-lg:border-t lg:border-s',
+            i === 3 && 'max-lg:border-t',
+          )}
         >
-          <span
-            className={cn(
-              'grid shrink-0 place-items-center rounded-2xl',
-              key === 'cod' ? 'bg-mint-50 text-mint-600' : 'bg-brand-50 text-brand-600',
-              compact ? 'size-10' : 'size-12',
-            )}
-          >
-            <Icon className={compact ? 'size-5' : 'size-6'} aria-hidden />
+          <span className="flex items-center gap-2 text-sm font-medium text-ink sm:text-base">
+            <Icon
+              className={cn(
+                'size-[1.125rem] shrink-0',
+                key === 'cod' ? 'text-mint-600' : 'text-muted',
+              )}
+              strokeWidth={1.5}
+              aria-hidden
+            />
+            {t(`trust.${key}.title`)}
           </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold leading-snug sm:text-base">
-              {t(`trust.${key}.title`)}
-            </span>
-            <span className="block text-caption text-muted sm:text-sm">
-              {t(`trust.${key}.text`)}
-            </span>
-          </span>
+          <span className="text-caption text-muted sm:text-sm">{t(`trust.${key}.text`)}</span>
         </li>
       ))}
     </ul>

@@ -71,8 +71,7 @@ export function CategoryDrawer() {
                     src={c.image}
                     alt=""
                     sizes="44px"
-                    fit="contain"
-                    wrapperClassName="size-11 shrink-0 rounded-xl bg-brand-50 p-1.5"
+                    wrapperClassName="photo size-11 shrink-0 rounded-xl"
                   />
                   <span className="flex-1 font-medium">{pick(c.name, lang)}</span>
                   <ChevronRight className="size-4 text-subtle flip-rtl" aria-hidden />

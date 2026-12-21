@@ -1,67 +1,155 @@
 {
+  "photos/hero-souk-lanterns": {
+    "w": 1440,
+    "h": 2017,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#381808",
+    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoMABEAPu1iqU2ppaOiMAgBMB2JYgCdMoR2WCGCbZwdwAVwAAD+5EEiJpJVo0s6TZPo+n71IpXtHsQB6TGVbEUGYZrJjLRuMlzwye50uyw+C8CKLCuFU1mb6RhjLWjq5JBbVKsK1gRgtfpPCJWOJoAA"
+  },
+  "photos/category-fashion": {
+    "w": 1440,
+    "h": 960,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#480808",
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoMAAgAA4BaJbACdAEf/xHYDGAA/ulXyJ9qlYJoV7Do/ciZ7igi8rgLKZovC4WaeGRt4ImJnPGOzfRzRCNcDSLtqDLzDgAA"
+  },
+  "photos/category-shoes": {
+    "w": 1440,
+    "h": 1080,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#281818",
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoMAAkAA4BaJaACdAELfs05l/AA/qk4v7oTU5YVjupX6WBiC6PK5B1QVQ8dkLN6s5T8/wDQUSimkA7e9KlwzsjVls/zzNy1WgAAAA=="
+  },
+  "photos/category-electronics": {
+    "w": 1440,
+    "h": 1920,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#b8b8b8",
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoMABAAA4BaJQAAYA+B0TmDNP76AOJJDXdBfQt/b9X2K0+JYey9tS/ExZunqu6IRmJQiZgTdlslmNq+4ifD5HqGXjsrmUuzbjjmuQp0mwKEJm3WnIwdGEcNPkd8UfCgAAA="
+  },
+  "photos/category-phones": {
+    "w": 1440,
+    "h": 1072,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#a87838",
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoMAAkAA4BaJagCdADHSaO3nAD1ZhYy5NOrdWHKXteIK0TUC/zGJPs5ofLoefvTAAA="
+  },
+  "photos/category-home": {
+    "w": 1440,
+    "h": 914,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#685848",
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoMAAgAA4BaJYwCdACxceUwAMxQSwm2+xPqcX5vz5Pnu5OarfEDDgrfjxj+q3m0loe8fsbwAAA="
+  },
+  "photos/category-beauty": {
+    "w": 1440,
+    "h": 1080,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#b8b8b8",
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoMAAkAA4BaJZQC7ADZiaKgAP7hNzM2PypW43vsWfaIStP20TXEdRBCQmfHikgAAAA="
+  },
+  "photos/category-watches": {
+    "w": 1440,
+    "h": 960,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#d8d8d8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAAgAA4BaJYwCdAELYxASkarkAP60LyeynQ/s3t7TJPeKCTP98KOUZrW8ipxsZm++NEbOTr1ujRb0TeIgAA=="
+  },
+  "photos/category-bags": {
+    "w": 1440,
+    "h": 960,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#080818",
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoMAAgAA4BaJZQC7AYs3Yla/AAA/qwGZ45tAg9bx702usijzGAqG97VkvkobiBV/vsRoj89+0vrj6ccy+4llPo7uKgAAA=="
+  },
+  "photos/banner-beauty": {
+    "w": 1440,
+    "h": 960,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#181818",
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoMAAgAA4BaJbACdADcfmyEeAD+uAIdPqZD9gHVyfMdnAfc+2qSso1wVazUw/At7CFNdGA/1wYg84gJgj/xF2cr6/DxZ0g2pX1QAA=="
+  },
+  "photos/banner-bags": {
+    "w": 1440,
+    "h": 1590,
+    "widths": [480, 960, 1440],
+    "avif": true,
+    "color": "#c8c8c8",
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoMAA0AA4BaJZQC7AD7K+3XWYAPAAD+t6k2L6CWChi315P1ilxdxSqlsgvJl/7zWHq/3pwMIXqPsnKAb55X6FV4gFlregAA"
+  },
   "products/kaftan-zellige-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoMAA8AA4BaJYgCw7ERH8hWuZoAAP73DpMsaM81yecy/W72QDzr7SkggPaFV2nPRQ/Xd1GfZaRwFCDoz2pGoAAA"
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoMAA8AA4BaJQBYdiIj/T4dbXqAAP701ExY0aCig4rZ7RsvyAWQHFS3Yd250valxQZ2maXal/6Vhq4GFmT5CAAA"
   },
   "products/kaftan-zellige-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8f8",
-    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoMAA8AA4BaJbACdAEfohSphRdgAP7yNWE00vtZBiIV2Cyw5KqE3vzwbd3EXKsxDdp4L5rAJ4+jpkxEM/4WlWjaPDzs2zvLg+83Ff+3cwwAvH9TwAA="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoMAA8AA4BaJbACw7EQaHyAjbVAAP7yNWE0vUtna2SQfDkqoMdf2J1Myym1WWVV/5Yh2neSQjRLE6dXBPbhTZ7YgWQ654jmNTG9OnJevHfuGT2AAAA="
   },
   "products/kaftan-emerald-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8f8f8",
-    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAA8AA4BaJQAAXa/389zIMAAA/vcOkyxo0EFPEVhY+O+cLEk+waZUVLeZ8EIn5m5y2+UV7gr5cAAA"
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAA8AA4BaJYwCdAERH67F80DgAP701ExY0ZUR5nQWSv7bUm/Y/XIACxQ7M+592PrqoznjMAaGaBAA"
   },
   "products/kaftan-emerald-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#d8e8e8",
-    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoMAA8AA4BaJaAAAvaf7qfKQAD+8jVckIYguywF8Xa75ZCABxaBG8G1lpJKOw6TQu96/r7NLq2eVGNofT/uYH1J/tbBp0FIAAA="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoMAA8AA4BaJZACdAEQaHyAjZAAAP7yNVyQhjTzgo6vUkzLnn44tAjeDU9194w+WqjMWBY9PQbcfMYwo2T/uYH5pwN8Er1Tk3/NsYOAAAA="
   },
   "products/djellaba-sand-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8e8",
-    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAgCdASoMAA8AA4BaJYwCdAEVz0SNHngAAP73DAiG2NA4NeBWjN03JAGl7nSizVW0Kj6WnRVIIAAA"
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAgCdASoMAA8AA4BaJYwCdAEUVFKKOa/MAAD+9NiMsf6CHJ1/eAWMGaCTiTuBz0BWAdehOwAwAA=="
   },
   "products/djellaba-sand-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8d8",
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJQBOgBuzQorteAAA/vOIb+57Sa1qXFy1LU8nsqlrZVFWC/Rnu2wq8HUDQWmbAwIAAA=="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAA8AA4BaJQBOgBrbiH3rAAD+8ed3NV4kYc2Y5v/1Vss8ikUAmD6DGs3Wurgo4oZRdA1T4AA="
   },
   "products/sneaker-urban-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8f8",
-    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoMAA8AA4BaJZwAAueFEDwAAP72DN0rTtturtTyqjbzDyAA"
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoMAA8AA4BaJZwC7AFAAAD+8Yfnjw5Jjodo+iu5/xJst0alAAA="
   },
   "products/sneaker-urban-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#d8e8e8",
-    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoMAA8AA4BaJZwCsAFAAAD+8KxJkPPNWbdGW4ZnYg9ZnNDAAAA="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoMAA8AA4BaJZQC7AGIQAD+8MBiobHLg9ihIA1lnCzvdoANYAA="
   },
   "products/sneaker-runner-1": {
     "w": 960,
@@ -69,143 +157,143 @@
     "widths": [320, 640, 960],
     "avif": false,
     "color": "#f8e8e8",
-    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAA8AA4BaJYgCdAEPAAPiS2AAAP73BJs3DWp3r2/kV1dmx0Eoh/nnwQm7PRPS6SrllZAC9xXScBgA"
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAA8AA4BaJQBOgCHgPjWyfgAA/vTWx4dNt1Fz0bNwmjFC8U+kqjMEcu4DI5V2g6p+Z6uy9QC4gwAA"
   },
   "products/sneaker-runner-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8e8d8",
-    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoMAA8AA4BaJZgCdAEO4mMoUgAA/vNw8xJubnEUdzAGZ2M6QonNSOrYtXyCfh5alBlcysv9uuCSryYxV6L8GnO6TSRnDbEPixgkgAAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoMAA8AA4BaJZACdAEO+nR4AAD+82+37gFMj4p/E/+t4M2dlK8vt/zTipJeg7Ov7ONnX9JhT0XFOLwYTHyakLy1zYk+ZY8HPwkgAA=="
   },
   "products/babouche-saffron-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8e8",
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJZgCdAEPAAPiGoAA/vcC6ajKHjZ4QJ7MGscopec7lPcAPALQW2tDJ8h3l31SBIAAAA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJYgCdAEPAfGtfkAA/vTWwqBdtu1J8CGpGDg1hxPNHpmn8hzsnbCTJf05LGMjptQAAA=="
   },
   "products/babouche-saffron-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8e8d8",
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAA8AA4BaJbACdAEPAANw6gAA/vTO4LnqborI1/PJKf/ARkBnt8G5IWfTZWLfdC7zJHg3+H4Y2Nk/ELgAAA=="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJbACdAEPAANwq6AA/vNu/LsksURxqNYlZKnKfHhSW+3W4xcmEUUnbCTKHVW3vGgwgAfdAAA="
   },
   "products/headphones-studio-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJaQAAuXoGXZyWAAA/vcFR18ZczR5CLznhTbmWuPIVr5HpoHWcC3bYHBD8zUAsJL3mmdi5AA="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AA4BaJZwAAuXoGXZy1AAA/vTWyXojz9o1lOXvRujs5TTxtrTDc603PrGmXKiin5NhYE7JLPk0BvVIcAAA"
   },
   "products/headphones-studio-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8e8",
-    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoMAA8AA4BaJZwAAl3PkyPYkAD+84ikvci9tVGM6I1jUAAPltaaUbsBzj5H/xKOZNISYuN3b4u0KHe7pvW9xb0H/nYNWoRIw8gAAA=="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AA4BaJZQCsADdrtMBobAAAP7x57X/nL10Oq/6zOPy7N91q9GL+aEUy7vWIZmX6cjfGFdDkkvFm+W/GoWauvkFG+Tz4n6ZOoAA"
   },
   "products/headphones-sky-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8f8f8",
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoMAA8AA4BaJQBOgCHfL51J25AAAP73BT6xx6auWptV0QNBmNbsatOyCvRbncTxJhJ6eRTHsclAAA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJZQAAueG5zdtc1AA/vTWyO3mPNoV6IcapnnXhWKisZ6rdiut0AwAZyU9WhG4ckAAAA=="
   },
   "products/headphones-sky-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#d8e8f8",
-    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoMAA8AA4BaJZACdADdh14ZRWwA/vOCsksFczOPQrvY5cfmyeULjrxqoDD8V0w9WNlIsihUNe6W6XInqVgAo49IHqTAFjeCgAA="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAQCdASoMAA8AA4BaJQAASwoPU+AA/vOCskpWcM16E7s0mCBKmU1yGL3AwVRGQRVk8K9iYLfBNuSiWb9uVGAL/2dwID7KsczfwNS0IMAAAA=="
   },
   "products/speaker-mini-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8f8f8",
-    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAA8AA4BaJQAAXOun7ngAAP73BRFOPTV2TaKnzxJ8UjJ7m2kODXY609DoIeFSqvpyH7eRl3JoVXgA"
+    "color": "#e8e8e8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJQBOgCHhhaaLAAD+9NbI7eY9NXZFM/o0rbEybljb6YmEgxMA9uyRe9gZpaLjOaXElfzutYAAAA=="
   },
   "products/speaker-mini-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#d8e8e8",
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoMAA8AA4BaJZgAAt0NeOGZWWAA/vOBC6VPAI/gJkZLuC/tm1QiNju4WQirakXoXkbxnB7XQ7f8B/a4bnMc//cggIAAAA=="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoMAA8AA4BaJZACdADcQ9favAAA/vHgw9/FdBy44u59t4GFMwRFB9yEjl5tJnMHyZXigGbtqiApxn39w3V0K0R2rDSWgTY/1WgAAA=="
   },
   "products/phone-pro-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJQBYdiFsDMqkqQAA/vYSjgTujoa4yry0r+avUC/lV/r2F/z5IujlgchMGkGBkdJ56t0QAAA="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJQBOgCFr/6e4AvAA/vTeQs0MT+B0ERCrhmBlKU4+1bhnWSApRcTbrZuXyD2jYFkXGTcAAAA="
   },
   "products/phone-pro-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8e8",
-    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AA4BaJZgCdAEUVCZp+mhwAP7uPVha8kI72wkTEtOR4srnhQVlU5PpEmWI3i0M1HpZF9IfitGboutSHEqQ9N2uTnG/c+AQygAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoMAA8AA4BaJYgCdAEUVCp+LCEgwAD+7j1YWvQw05inuth2wIUP98nnQgI1dtnKi1R9tkkOXlhirgiCmdGMok/hEpJshFDc8kSNdPQJyAggAA=="
   },
   "products/earbuds-air-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8f8",
-    "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoMAA8AA4BaJZwABAAAAP7yB7DWsggODReGTpIYAAA="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoMAA8AA4BaJZwABDOAAP7xwRqup8gODReGT16pDgA="
   },
   "products/earbuds-air-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#d8d8e8",
-    "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoMAA8AA4BaJZwABAAAAP7wpschps63nVJeAAAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADwAQCdASoMAA8AA4BaJZQC7AEPAqoKMdAA/vNu9kp5zwi4dD52oAAA"
   },
   "products/smartwatch-sport-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8e8",
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AA4BaJYwCdAEO/1TOaAAA/vcOvAlQpAYemQt7T1vN3bxlNLWX3zr4bO0FrAylu62O81mSWCPKZksSAAAA"
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAA8AA4BaJYwCdAERHwpM5oAAAP703DiKSj0EdjXx17A59Uflis9H/OlrAxZjWaTri/tnXKFzneSl7gAAAA=="
   },
   "products/smartwatch-sport-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8e8d8",
-    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoMAA8AA4BaJYgCdAED/6LnPgvtAAD+9N8ZAC1uUV5m9rfA0Wfv/4QxbXSVWbnLAGrPTtVeYhtsft/kYofkGcuxGsaT7gC1xOwXSuAWXKlnfxlPSmWgAAAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoMAA8AA4BaJQBOgBu16QGRdYgA/vOB+g8nukp8aLXaTHXR2fRj0zhEFKJUup3F1iRpX00Zu4/b/H/CoX0ZyHssTnPUtYJx4eYzNhlP1fqlLgi0AAA="
   },
   "products/teapot-silver-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8f8f8",
-    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoMAA8AA4BaJaQAAudf/M/8PgAA/vcCnClRi6s55qUJmj9VuKAAAA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAA8AA4BaJZwAAudflPNiAAD+9NbETor8XBMTWK3CnT6m2071SHAA"
   },
   "products/teapot-silver-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8e8",
-    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAA8AA4BaJaQAAudfJrJdNAD+82vuSAq8csKj6zAukRn6SAfe3FAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoMAA8AA4BaJZwC7AEO+nzdaWAA/vNr7kgKuZIhe0HZ8pvUt5X+GxQ4AAA="
   },
   "products/tajine-clay-1": {
     "w": 960,
@@ -213,63 +301,63 @@
     "widths": [320, 640, 960],
     "avif": false,
     "color": "#f8e8e8",
-    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoMAA8AA4BaJQBOgCHfVg1XYYAA/vcCp3haZXx3wunb7zf5Fe+OoinEdyUUDzFCqWE2HM6/AAA="
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAA8AA4BaJQBOgCHf60opcAD+9NbElJnTK+O9+7MJXNFAra50BGwPN6eZ1+zlG0qEPSeWAAA="
   },
   "products/tajine-clay-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8d8",
-    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoMAA8AA4BaJZACdAEPAASlIL2bAAD+82v/kawMF+/5XGyBmRvmfUPlrQ2X6tyJOe9WoqXRUsH2gAAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoMAA8AA4BaJYgCdAEPAASlIL2bAAD+82v/pX5r3N/U4nABmRvkFzwMFpmSdXKcqO2oqXRUsH4dYAAA"
   },
   "products/lantern-brass-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#585878",
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJYgCdAEO/1OrAcAA/sAxBL7aM+NgKU1FhAKrA8Wn+tYRuAIeAAGzlbtF6imZ8qAAAA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoMAA8AA4BaJQBOgDEIAP7xQlNqcTxWzRMxZkXlO/DA5k5cyutAAA=="
   },
   "products/lantern-brass-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#182848",
-    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoMAA8AA4BaJZgCdADdHn+DELngAP7ytIVEkO5Qz147RpqGc+QAidClTqkWYxd6CEtjZ9UVm8reLVNoy4g5PgILoPzUqFY/enGFlrZv2WRUAAAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoMAA8AA4BaJYgCdAELXbXMDfUAAP7zgQfiZG6IDI0NUoO2joAXrD/WoW14SHdhpxDUAA=="
   },
   "products/perfume-rose-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoMAA8AA4BaJZQAAudQUdGSAAD+9wKm/yC1D5ItLk/Bs+Pk6UAAAA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoMAA8AA4BaJZQCdAEO9rtaaAAA/vTWxJBOm4Qozunh2zcvQxLFgAAA"
   },
   "products/perfume-rose-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8e8e8",
-    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoMAA8AA4BaJYwAAt0An8HAyAD+9NwCxLEUMPNYcVQWrw3dXUv40QvaTehp7LZPwAA="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoMAA8AA4BaJYwCdAELYLo44IAA/vN+fY1grG6XMZ6swbXkyrqX55nFHubhIIn4AAA="
   },
   "products/argan-cream-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8f8f8",
-    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoMAA8AA4BaJYwAAua6CUgAAP73BVuRkZncYoaKfH0TEeWs8bCNWiH05xG8TC61GI64AA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAA8AA4BaJZQCdAEPADbMuAD+9NbCntAV1dzyyC3RG+L2eOLNChdtu7HBqowb7nYSVzf/AAA="
   },
   "products/argan-cream-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#d8e8e8",
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoMAA8AA4BaJQAAXO0x6ywAAP7zcPCvzOqj2s3tnUChCjfL2xj4Vf0fsj9ybh07l4Ynw15cKqhQ2bb+IW3/KMw2SF0AAA=="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoMAA8AA4BaJYwCdAEPBJ7p8AAA/vNv/hci75xxGCvI4/uiGHZlivytN7ne7htrYDCqPr+0wJO5DJAGoeNwBSwYaETVeEAA"
   },
   "products/perfume-oud-1": {
     "w": 960,
@@ -277,15 +365,15 @@
     "widths": [320, 640, 960],
     "avif": false,
     "color": "#f8e8e8",
-    "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAQCdASoMAA8AA4BaJZQCdAEPC23Y6AAA/vYMRD4iOGpXwkOFZ8ppFzMm8Dg4jQAAAA=="
+    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoMAA8AA4BaJZQCdAEO+Thp5AAA/vTWxJa2rhf5cONujXrV57aE9usLFAA="
   },
   "products/perfume-oud-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8d8",
-    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoMAA8AA4BaJYwCdAERH+cSwvY8AAD+83584vObCqssfUzcIwI1GRRWCIAkb7JsBlSZqlBHsI21AAAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAA8AA4BaJYwCdAELX/OJdWAAAP7zfn2NG+rYVHB67r1KEgwSHQF9/gEUGvzTSVKMLrAmzE8G3IE81bwAAA=="
   },
   "products/watch-classic-1": {
     "w": 960,
@@ -293,47 +381,47 @@
     "widths": [320, 640, 960],
     "avif": false,
     "color": "#f8e8e8",
-    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoMAA8AA4BaJZQCdAEPAXFG2QAA/vYQ34lRNEYqrS3LZPU3fNAnLfyC+HXVqIqsxDhYoAAA"
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoMAA8AA4BaJZQCdAEPAXFG2QAA/vTcOWU433juW2gaXqbvmgT2y9Yvh2YxQE8CNRJEQAAA"
   },
   "products/watch-classic-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8d8",
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAA8AA4BaJZQCdADdKJqhK7AAAP7zd01+/e8+JGNax2qRhYzi8DFvoR28gB9QdmclwYGI73rsZh1RQqkEAA=="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAA8AA4BaJYwCdADdKL40UUWAAP7zd01+/e892SORAbAD7kdqt7y/ZxjIEmsQozkuCJx4OIISe6v5c40AAA=="
   },
   "products/sunglasses-aviator-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAA8AA4BaJYwAAubTQgQzAAD+9wVSFpSdZZdMxqYjO6Hl0jWBd6BuZBnZwdr5Q/p9ErbHuyhOwAAA"
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoMAA8AA4BaJYwAAubTR4EQwAD+9NbJmGrh7NMmifuPeyLWnYyZV9OyG85o1IqKQR/jrZKOIKQmgR4AAAA="
   },
   "products/sunglasses-aviator-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8f8",
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoMAA8AA4BaJQBOgCHZiDxw7gAA/vNwzLLMuH7X9UQe8wzUf0oweenoYDyw92N7kre53ZXD2uLdNU3oqQL/BTOZAAA="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoMAA8AA4BaJQBOgCHXS9mAAP7zbJoDIx8BONF8cqdm/gTOCGYmEwnMPbFPBnF8lj9Knh74tHfq7OgG0MHyGk5vDTRIAA=="
   },
   "products/watch-steel-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoMAA8AA4BaJaQAAp1VHIEgAP73EWrsInvtBKjOVZNbjPZAfzXb6f/D3QQkpNBwaaCgAA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAA8AA4BaJZwAAudg5mD9AAD+9NxBG/TSh4BM6QDkup1FOTeItLrF8PdQel/SnbpDTcRQAAA="
   },
   "products/watch-steel-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8e8",
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AA4BaJZwAAp1b0lt7IAAA/vN3Tzr8kRefqxMpqxPXgQLliPO0iiK07+rprqZsQpnaCgAAAA=="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAA8AA4BaJZQAAlxX6CzH0AD+83dPOvyRF5+rYoUPasT14EC5YUsBsFbTtDXHznWx5zQs96pDgAAA"
   },
   "products/handbag-cognac-1": {
     "w": 960,
@@ -341,47 +429,47 @@
     "widths": [320, 640, 960],
     "avif": false,
     "color": "#f8e8e8",
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJQBOgCHgAq+hAAD+9wSbNw0vY2NBYowtJ12ZohARsNB7g0t61J5njxLNPa1uqj4jCBRV9AAAAA=="
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJQBOgCHgAGiP00AA/vTWwqzcNLEPiDzhDLBINfjTVycRpXX8zmXJW4ZxhlvJsWPwmFJ7oAA="
   },
   "products/handbag-cognac-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8d8",
-    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoMAA8AA4BaJbACdAEQ/Vt4J323AAD+83584vOwQocNiv2ne7h3AV8ye72saw8T+OYWrT0V9OY9ippwP45oRBad/yFYQv8gwh0ZlIuAAAA="
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AA4BaJbACdAEVz+PVLZwAAP7zdg95fEY/Aay5U/qKAmfhBkon3n7C5zVHoPQ0+Zfp247AggPFcoW0sr0Sv3/9d6XVWKhFwBgA"
   },
   "products/backpack-city-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoMAA8AA4BaJZACdAEPD3mAQdsAAP73DpNPM3k5PvF0+6dfsZM9ZQgeApRgropaPS56X1ndRctkAUa8w6Wm3JAOAAA="
+    "color": "#e8e8e8",
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoMAA8AA4BaJYgCdAEPD3mAQ37qAP701EyeZvMHhgHCfdOv2MmesoQDMK9KF9/8sFKnGaSwfQF4p3B3iiL4MSbQgiawAA=="
   },
   "products/backpack-city-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8f8",
-    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMAA8AA4BaJbACdADp9pz9fcfQAAD+88lfKuf2eIlMVZTGdEMT3ugVcmkFXs6WueKHBvUDRqPzvZjvQeimmsw+biPaTP0meKevDiJJLEaELgAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoMAA8AA4BaJbACw+iAAOs8dYBQAAD+8jVYai6ld1hpaJ23G3/v51QJw3f3vTppmBhVVq8shUQQXoK+VJqe5sAPdDxHMZzJ7nM7pclvkK/L9/gAAAA="
   },
   "products/handbag-noir-1": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#f8f8f8",
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJZwAAudf/ZX3nAD+9wURbthgq/09lSy7iobduI923x7UJng/J/1sGtHqQsU5/E9pMesF7oUAAA=="
+    "color": "#f8e8e8",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAA8AA4BaJZwAAudfKFPXh6AA/vTWx8ZM2IYTb27IUY5AJf7QYMA5h7U9liuHkX0pdd0lC52L1j7uaGQAAA=="
   },
   "products/handbag-noir-2": {
     "w": 960,
     "h": 1200,
     "widths": [320, 640, 960],
     "avif": false,
-    "color": "#e8e8e8",
-    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AA4BaJZwAAucRi2ICZKIAAP7zfnzi9Aqapfg4hsyQ8/fF5hkwtItWfGqvGV+9Yy/sVvHP3hiQs5TOigyV0f6dp20BqrDyAAAA"
+    "color": "#e8d8d8",
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoMAA8AA4BaJZQC7AEO5D+dCepQAAD+83584vQKmqX4OIbMkPP3xeYZMLSLVnLC2ahZyKTiP4nqyGOE75QFTO16y6UMvAvPPmIjqAAA"
   },
   "categories/fashion": {
     "w": 480,
@@ -389,7 +477,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRjABAABXRUJQVlA4WAoAAAAQAAAACwAADQAAQUxQSI4AAAABgFvbtqltn/s+2zazrzE08vtvxAqVG6FtG2f/aCIiAgJ/p93u+iAQ5Leoys0CxEIP37++3tkDC+UrKqm8LAO9X/tU5eFHHxo6NMfvby72ayPX11r6X2sO5wSe7f8DG2DgP6Yqz9xiBMHr/8sQRBC55+cnr5L/uVeq8qEEIyiPzUxNzY5UIRCnsex2yzgFVlA4IHwAAABQAgCdASoMAA4AA4BaJbACdDKnfYvIiMmTQQAA/tDRFsfN1wMyFtTtjaH9Dp5Ib1mAF7A3YrbX6dCOvGxY1ZSA9Bdbsh3MG9oyAh0e6/wlUiYB1Tp8wXk/n+wnZhfHuAf1c9+B1GFEukbwr2q9WX2le2066uolTD5mNAAA"
+    "blur": "data:image/webp;base64,UklGRjIBAABXRUJQVlA4WAoAAAAQAAAACwAADQAAQUxQSI0AAAABgFvbtqltn/vZtp19hamR73cjRqrcCG3bOPtHExEREPg6rXbXB4Egt0VVbuYhFvT4/vX1zh4sKF1RSeVVCej72qcqDz/6UdehOX5/c3FA67mB5tL/WmMkK3Bv/x9YAQPfMVV55hIjCFz/XwYhgvA9Pz95lfjPvlKVD0UYQWlsdmZ6drQKgTjEWK3GOAQAVlA4IH4AAACwAgCdASoMAA4AA4BaJbACdDKnfYvIhwt7YwTXuQAA/tDRFqfs0dRS9mB9BdR2yNR/fO1ncXqWmLbOR42jDbuSskJXkQOxIoWv8eiQVE5xgp5XPA5o4f8wuuGf9hOzC+PcA/q578DqMKJdI3hXtV6svtK9tp11dRKmHzMaAAA="
   },
   "categories/shoes": {
     "w": 480,
@@ -397,7 +485,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4WAoAAAAQAAAACwAABgAAQUxQSFUAAAAAAAABABiMfAoABAEAADqqtdz//5YAAQEBAcX//P/7/P7EYxEAE+r8+Pr8/Pv+/+dCSf/+/v//////+/+GNrS4ubq6urm4trI5AAIHCwwNDQwKBQEAAFZQOCBQAAAA8AEAnQEqDAAHAAOAWiWwAnQBFoBkU78AAP4vs0RC/5GpY4adp0mum9OIGK7Zd5+DL/23rdwFMLl4Bm8og3mWRNfwwNfuJz4CE/07/zBEAAA="
+    "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4WAoAAAAQAAAACwAABgAAQUxQSFUAAAAAAAABABiMfQoABAEAADuqtd3//5YAAQEBAcX//P/7/P7EYhEAE+r8+Pr8/Pv+/+dDSv/+/v//////+/+GN7S2uLm5ubm4trE5AAIHCwwNDQwKBQEAAFZQOCBQAAAA8AEAnQEqDAAHAAOAWiWwAnQA+xSjx6oAAP4vs0RC/5GpY4V0Cl9BYssCtl3n4Mv/bet10UdE4Gs3lEHEB3ql/vmA6fjNs0jNfvifmCIAAAA="
   },
   "categories/electronics": {
     "w": 480,
@@ -405,7 +493,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRgABAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSIsAAAABcFtr25q8+f50qXAv3d2ld6jTc9giwBiwhNsO9BxW8MrdhoiICQCHeGc2a8dAINQPXUnqHmsgmPciiCDuzUBrCEbEY9QCN18owXFQLefkub5KYAy519MpvV6Vn8Lr1ay8XlXwDMXXq6RZvaJgDKHXWotABn+zQfCCwmy12axmpcCTTG8wmUwmg15GAFZQOCBOAAAAEAIAnQEqDAAMAAOAWiWIAuwGLfdssfeZAAD+9Dh4tthQuQ0vK5K/rgQ5P1h2112hsGqgRjYh2FFIJS5tj+BfDki4Y25D41jMzIA03EAA"
+    "blur": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSIsAAAABcFtr25q8+f50qXCnc3ep0uPU6TlsoVtkClx2gJrDCl65JcgQETEB4JCT53M5CwKhceo1m71zHQT3UQIRpKMb6A7BiHiMu6DlSg+Og2G9oPBdKYMx5JV3oKko1Z+iorQrilIDz1BSlLJpo2TAGJLK1oy4iL9iHLygd3l8Po9LL/CksdocTqfdZtUQAFZQOCBQAAAA8AEAnQEqDAAMAAOAWiWIAuwBH9nR7zkAAP70OHkm4KAfcTq+78+2HJEPTRCKP/seKi4lm7VJVoeM8VM46C9xKOYfulU9VPwRMe0APPtFQAA="
   },
   "categories/phones": {
     "w": 480,
@@ -413,7 +501,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRnYBAABXRUJQVlA4WAoAAAAQAAAACwAAFAAAQUxQSMUAAAANgFvbtmplnffd3V0iHLqgBauCOgiphgY0JPzu7rgcpImICAC3P1Z4aIhyfhz1ub75PPmWrQsUvtkZD3mzKBgGzlBbxppQgS/L0YOxnmf/VXYeVTuZf3A9Kc0cgBAdKdWSqCAUml/UioaCEPuc0kybFcATaDF7j6vAtzXZYrFJqyBfRrZl+uj9A8WaaCMPIJSqSqUsoEKuCbXiF4YBwXelmvIq74veNWqvXu5WGp1XhyBez9VNOl9Kec2j79mTw/r+8fmFCQBWUDggigAAADAEAJ0BKgwAFQA+7WKpTamlo6IwCAEwHYlsAJ0yhHAAIh9F3As2+qV6QAD+q5xsCM02S4c7O5eyIu122HjMPsyqw888a71SXGafF+L3i9ibTXfL0425fNvd1uBIqKG+i62g4f1IpeRaD1urT8HbNKD8m6M1p9kMKW4c0mlovroEfdSszC8gYpNAAA=="
+    "blur": "data:image/webp;base64,UklGRnYBAABXRUJQVlA4WAoAAAAQAAAACwAAFAAAQUxQSMUAAAANgFvbtmpl7fvd3f2TOXRBC1oFdRBSDQ14Rubu7vbeQZqIiABIZiu99X0Zc5OVTMLHm/I1OI+Bz9D1BR8hA+eIFw91ZTUTeKGJDfd01/43DW+aHbf+IfFiHHQARPnS2BmQCdE78NjtOwNR+b7hoBk0gFTukNvPqgn8cP2Q++emCXmufRj4Ov0H+ruy/S6AGNgxdgYEJjoHsDPg4RzkP42dZsr4vD9bwqK7CyNb+8fvUUnp5OJyszvQSIUu/NuXWOTz+8tTAABWUDggigAAAHAEAJ0BKgwAFQA+7WKpTamlo6IwCAEwHYlsAJ0yhHx4Ih9jHWkv9qseFGsAAP6rnGwIzTOAh7Tvs554FlcRjjAhnrnnnjVR2mL62rtzL+zEteYzQRUn8qTIRgXqihvouublU+epeLudewWftuNN9p8ynPZ6kjGluOnBql3OhZJuHdLxmGhZ8gAAAA=="
   },
   "categories/home": {
     "w": 480,
@@ -421,7 +509,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRhIBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIUAAAAAAAABABJpBQAAAAIAAAABAAdaAwAAAQUZAAQAHJvNkRIAAExHAQMAYf//+kkATpIDBEqI5vn7+9SLsBcAWWvJ//3//f/LAwEBcDfm//7//f/XDAABNpXy//z9+//VBwABACLJ//z//P+kAAMAAxOw4Nja2OGfFQEAAQ8ZGRsbGxoYCwEAAFZQOCBmAAAAEAIAnQEqDAALAAOAWiUAXYYJeCmZEHYKAAD+t0R33S/RwX5fNS+f5MEp3Dv8PrN9OsJX8GH7mn+nq2EIJlYfhnwpzUXXA/A2Opc/vKQ0LKjlRSi2jBWxgv3Go15rRNV5p4uUcAAA"
+    "blur": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIQAAAABgGJt27LoeXF3d9iDLcHJlogOy9AE0bXDMjQylnymT0PfbUREAIChKAYgAECQ5oUAie0QwT049gxAMkpCFJgvMaR7QlGi+Xu+Xk/djRWZ8o7vfOeDkKgR+eMH3/lZBQr2//l2v/JJCkJgyze+8QpCCE3r95e3l4+pmUBau8PpcjpsKgJWUDggYgAAADACAJ0BKgwACwADgFolAF2GCMApo7hlg+gAAP7YNSo66eOipfIC9U+bdgOtooshjumPAtVFbGmu9M2oL/DOOQh6qg4Gy1ckTzHNwW/7rpe2iZAF+4v9eHQGao8bPFhOkAAA"
   },
   "categories/beauty": {
     "w": 480,
@@ -429,7 +517,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRjIBAABXRUJQVlA4WAoAAAAQAAAACwAAEQAAQUxQSJcAAAANgFtt2/Lkfr4vnjobCC5D6AK0lCxAyQA2h1PSOawQOi8ZIZ73QXeIiAkAeXOZzoUMiuJOwodjGZD5v9A92+KIwhhsblf8SABpb+15wPnC1e6E2Q2ir5ny6uUzxR6q0J8UqmOcsUk4QCYDAQaUwMGfBtAf1hjIMhgZRCTIGghwJSZ8RhNw/qhT7G7X+N1rFEf9p46AKJQFAFZQOCB0AAAA8AMAnQEqDAASAD7tYqlNqaWjojAIATAdiWwAtSFBOAAIEYnBVNeikADyD24LaBOf6cvML3H4WVCP8sjcUwhBag13zFylhZKnMQjb+1gl17Wj/dDEai+qHdnnk3KSCCGtxB4YDFYlZOYb0QDcu/5kXi5oAAA="
+    "blur": "data:image/webp;base64,UklGRjIBAABXRUJQVlA4WAoAAAAQAAAACwAAEQAAQUxQSJYAAAANgJNt27Lluj/5df4TuGAdrAEzIwHYaAA5nJnJqeAyMZLg9/99b7RDREwAyJsr3J/JoJjvJHh/LgMy/2fD4y0OyOZgc73qOyKQ7K29TzhdvNgN9DaIE3WKa+dv5GNUZBKyYoAEmwSb3yk46g8hsPnbiD9NBKcCjAwiClJNBLjowGeoA04/quSD7TLCGtXy2fj+UUYhKwpWUDggdgAAAJADAJ0BKgwAEgA+7WKpTamlpCIwCAEwHYlsAKj0Fryq37iaKQAAytpV8dWnDGeQdui4/CyoSAF5ybL7XTFcVY0OAr53BiNjMiLiYfN/awS9ZIDf72unYbWtqSomkAZv9vWXKNuE2GnKUSmLOcz8h8Fhd/iwAAA="
   },
   "categories/watches": {
     "w": 480,
@@ -437,7 +525,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRoABAABXRUJQVlA4WAoAAAAQAAAACwAAFQAAQUxQSMAAAAABgFvbtmpl3/dwd4jdQ3eInA6sA3cpgEFoDbi7NQAhHVgZ/PtkIY8eImICZFTQ0tBSob+uRohxKTdimBi7iovoxrId4agey3qEqyp8FhUvGWNmCLjJl5HiTwgI+ayTozVsCJaXBKW+EQD49KrCEv4JeC4s/vrvKC3+FR8I/aBJGiUIweNIjtGyTxjymCsjVwMEbMoxkqNqfJYVrz8NWDYUJ8lVDzF2ItKTx7GcJeS4UkbaBJanzDxXMirqbO2skSRWUDggmgAAALAEAJ0BKgwAFgA+7WKpTamlo6IwCAEwHYlsAJ0yhHcBz+DH/YyrqvuU9rMMGrQA/nK08w1cTNviuM7fa6NbfPBObqPMwBiUP2lS8z9LzHpp7dXduO5nxgijboCAHOBhPGLumU/Pko7xj6T0/GPgXxAfypctTZrvula7URztRSWq9s+vqur3zKtrJEKuDxeilB6NMNhu1d0IAAA="
+    "blur": "data:image/webp;base64,UklGRn4BAABXRUJQVlA4WAoAAAAQAAAACwAAFQAAQUxQSMAAAAABgFvbtmpl32f/4y65a+gOmXdgJbhDAQxSaYDILfoNMAipwMrg3ScLefQQERMgo/rh/uF2/XW1SMi93IwFQi7kZUxiOctw1IvlOMNVBzG78iVjzCYJT/UyUnBNQspnjxwdYVOwvORU8kYCEDOtdkv6J+G5oenrv8sS/5UYSON0UFomSSHiSo7RQUKaUqiRkas5Ek7lGMlRJzH78vWnD8uJPEmupgg5zygrWsFyE9S4UkXpKpZCRa0nGTWOD493SRJWUDggmAAAAJAEAJ0BKgwAFgA+7WKpTamlo6IwCAEwHYlsAJ0yhHx5z+CxRO55jh3hx/0KAAD+crOOcZ/zKPT4yaBgpskaqDJinm+cQ6G1l3C18MJcchM0RSuZlzhrA/l3JXswGapFvYwDHpkoD9ssOmV5APX+uySNfgpL7jFP0kt1ptyBjQcl8e0LE8s3xJ60ewkF7Ep2fHEjbTNYmgAA"
   },
   "categories/bags": {
     "w": 480,
@@ -445,7 +533,7 @@
     "widths": [160, 320, 480],
     "avif": false,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4WAoAAAAQAAAACwAADAAAQUxQSIUAAAABcFpt27I8vyZomtx1AQ4ruEuEDtUG+RegEVnDZ4AFHH550B0iYgIAAZ5u1w0BgACH1utpDgiAgn4P6A2gAjLGWSA5gwRMFtvlfL7cLmaQVjRJ0uQetiN1XdcNgwe7/0aLJC2eIjn+Y75B8wcNNkbU+VPn0FusNNvtdrtZKXgBCKIkiQAAAFZQOCBiAAAAMAIAnQEqDAANAAOAWiWwAnRH/4GrH0Z3VgAA/rwNBWqFo38/gueo8pBLKT8e5NWbkp2Y+yIFOLsf1EDD6Vb6B2EM821Sj1j2fi7Ogx/fHfTfqDUFxj43x8dEwy7RHAvmEAA="
+    "blur": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4WAoAAAAQAAAACwAADAAAQUxQSIUAAAABcFpt27I8v5GgaXLXBTis4G6RDtUGYQASRFjDZ4AFHH550B0iYgIAAY5W2wkBgADrpNOeWCEACrptoN2FCZAxSAGxMSRgMNssp9PFZj6CtKJOkjr3MB+pqqqqaTxYPDcaJGnwFEzzHzNV6j+osdqnyp8qe65csdZoNBq1YtYFQBAlSQQAAFZQOCBiAAAA8AEAnQEqDAANAAOAWiWwAnRH/4EFWvoAAP68DQWyMX4fn8F1sa8fPjZ6/HuTVm3oXFl7IFOLsf1EDD6Vb6B2EM821RstTQvi7M8dgOa961BmHEDx1/WF71yp0kxVKHOAAAA="
   },
   "hero/hero-fashion": {
     "w": 1200,
@@ -453,15 +541,15 @@
     "widths": [480, 800, 1200],
     "avif": true,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRhABAABXRUJQVlA4WAoAAAAQAAAACwAACQAAQUxQSHkAAAAAAAAAAAAAWJKSRwABAAAAAwBO//3/+DIAAAABAAC9//n4/58AAAADAFrI2v//zMw9AAECAC8/3f//xkAmAQEAAgAP7v//6jYAAAIMBAAW8v/99uFCDK7uuRAY+P/++/9pDsr//4gIaLjYz+BmADBPTTgAAAYNDgsEAFZQOCBwAAAAcAIAnQEqDAAKAAOAWiWwAnQGLc8p+1FkTUtOAAD+WDZMxkxwN/SEGpSyRtE/yHjDLZloV9M1GHX6GMD6eE8yTDA9DNV3JMTn+dKZOTP0+VL/t+EX8xjF8Ej/F92UYOa+5G78I8O9B2fGmS4sEgAAAA=="
+    "blur": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4WAoAAAAQAAAACwAACQAAQUxQSHkAAAAAAAAAAAAAV5OSRwABAAAAAwBO//3/+DIAAAABAAC9//n4/58AAAADAFrI2v//zMw9AAECAC8/3f//xkAmAQEAAgAP7v//6jcAAAIMBAAW8v/99uFCDK7vuRAY+P/++/9pDsr//4kJaLjYz+BmADBPTTgAAAcODgsEAFZQOCB0AAAA0AIAnQEqDAAKAAOAWiWwAnQwTsiKzEqjj/Bq5EpOAAD+WDb+OmuQQ3BvhxwKkjRZTIKv8tmVz/pzSaRtXn1QNYeJBA8b5Qz+/T9i7fxzvLRn/Hy7sh7/t+FXEKgoF/71U5jH9zdV9ZkF39yMgyebb8RgAAA="
   },
   "hero/hero-tech": {
     "w": 1200,
-    "h": 1094,
+    "h": 1093,
     "widths": [480, 800, 1200],
     "avif": true,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRiwBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIUAAAAAAAABABZte2EJAAEAAgUACKBwRYWKAAIAAAMAVIUABACeLwACPJuo5MAAABTe3ZAAff/5/8wAABjp/88AWv/694YAAAau//g7PP7/1hQdIhJD//9wHPP/6RwIDwM0/P9OCd7/+TIAAwIAv+cAAKTTnR0AAQMArtgABQwMBAAAAAAAGyEAAFZQOCCAAAAAcAIAnQEqDAALAAOAWiWwAnQwTciHyx1qU6xLAADifZb7JLWjTUgP22xNsJP9PoSpASzVHDfyjzujjRU6o+jmPC9rRg+Ra8FduvzD+K0knk6+2zidlowKfc/9LO9C0LSnE8tkUwcpnzWn9/rOjvz4xsYISJfXTPkuM60h5IsAAAA="
+    "blur": "data:image/webp;base64,UklGRiwBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIUAAAAAAAABABRqeV4IAAAAAgUACJ9xR4WJAAIAAAMAU4YABACeLgACOpil4sAAABTd240Aev/5/8wAABjo/80AWP/694cAAAau//c6Of3/1xMdIxJC//9uGvL/6R0IEAM0/f9OCdv/+DMAAwIAweYAAKLTnB0AAQMAsNUABAwLBAAAAAAAHCIAAFZQOCCAAAAAMAIAnQEqDAALAAOAWiWwAnQGLS2pYLb8OAAA4n2W+yS4I01ID9tsTbDX/SR7JthxUYhdjvZxAW4JLs4jmY1pCGDfFln0DHJmZ+D1v0dYrLhUrFsDuHAPU6pZ5fNn9aAeyIw+j8g7Zb/bfybvPLxqqsp4/XxFyrdiwmuBvhaQAAA="
   },
   "hero/hero-home": {
     "w": 1200,
@@ -469,22 +557,22 @@
     "widths": [480, 800, 1200],
     "avif": true,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIAAAAABcFpt27I8H+4uyV0H8AQDUCGxAodMZgAyG5Bcqi3hLs3dbYaImABQOPjTmlSB/Mg9MqCQL6rVYyoBBSBA5HF9BMEBBUD0cXsEJF7wZYBm/Rgps21lIgkqqT9a6cejXhooQULxWO1xO+8eZQqFQpBadlbX8yMMQqHQWWyD2+viA1ZQOCB8AAAA8AEAnQEqDAALAAOAWiWwAnQA/oeTPw8YAP7nrjYG6c/j22CmmD9+nlaKww4+wwBntZ4hVDNYaaOvLR+BXHrIZXU80WVh+f4VrG+g61pqcRQoZvicsHHLS393NBUu4/y944opC2w/48uX4fixdkvJv/M/16diBPGGR0AAAA=="
+    "blur": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4WAoAAAAQAAAACwAACgAAQUxQSIMAAAABgFvbtqpqX9zd3bUAd82JIKIFjQmpgAbIPYPQvvXg/jN3w3uIiAkAhUOw29HQg+wYLtqgkC3ax8WdDBSAAIXF7yIHDigAiou/RVwSBl8G6B8X1+rOqbreABWTxVFrsdgfXapBUuXSePH3/bYYUygUgub98cPP5yIPQqHQmWyLz+/lAQBWUDggeAAAABACAJ0BKgwACwADgFolsAJ0AP6VYHmbuYAA/uhNhQzGFU1yE7u31doeVorDIf7TreBJiJ9nqapgHKhWIzs/lsmWXz/CtY30HWSEjbSZNLcbrKLj4+nickPb7DKHSikLbD/j1bSKpsyo3F/aBn9z/XqNTCuFBqAAAA=="
   },
   "banners/banner-beauty": {
     "w": 960,
-    "h": 940,
+    "h": 938,
     "widths": [400, 640, 960],
     "avif": true,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSI0AAAANgFtt27Lm+Qx3d63+wwhQU9M6E9DaFrAFpcVdpsjJAOlwl++LDRERQVQuO/igEgCorGbunv4DL7l3SABUnnuzxeV7l0oiYchjrfkfGT0WL9TWxLHFWWrpPigYnHXr2v26Jep85OEGLFATCSHwZTSf2H6nmkcctA44KI73nwQOq/XENjEQosi8MBUnAwUAVlA4IGwAAAAQAgCdASoMAAwAA4BaJZACw7XAAZMyARAAAP62sPKJJLvOfjaR1tDO8RWqA2ehM/No0tcSO3uf9j492U6d5FsyYHvF2e1CIf+enDgb2hnELnmXOtn//CHgOHhZMaqgxoTcPf2jg9LiIxKgAAA="
+    "blur": "data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSIsAAAANcFpt27I8n+DukDhEGQEynaor0HwI2IME0Z0ZbAF3tw8dIiKCvHz+4oAKAKAi6i3X/4GmvwsBgIpnbrcr9fNUkCfkARw9tiqjj1DxdZUzXCCeHlcBFByGmPpkap7I63XjjjjUEEvx4lJM5Ko7v11fiStu7iw4CB7VMYFeqXmyk/NF6IvsgkvJXUYBAFZQOCBuAAAAcAIAnQEqDAAMAAOAWiWQAsO2LQci5WVtgaHsgAD+trEz+T3F/Prt2cV3WHixLgzLIxT9KY+w1xsMqnpQRahor81/sj9vHZFP/Hnz1o4K67MaTI06eIBLdCLFypdMLmcDv34srJ3DK6ZiUl4AAAA="
   },
   "banners/banner-bags": {
     "w": 960,
-    "h": 1000,
+    "h": 999,
     "widths": [400, 640, 960],
     "avif": true,
     "color": "#080808",
-    "blur": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4WAoAAAAQAAAACwAADAAAQUxQSH8AAAABcBrbtuqcz6R+mFmSZS6Fa0psHFMVUehj45k/9xARCtO2YbLbUwiIGTsImJgczIYNs31n5acoVVAAcr/v76m0QAPI/pX/R2makFN0WMOENhiSIPT3x/qOX8yH0ytz6KxHm/9tdXxv3TRJI35SenOlDwAEEiUxVJEMEyQBiQMJAFZQOCB8AAAAEAIAnQEqDAANAAOAWiWwAnQBH6j4AKURwAD+trIIDOxzKWLaogAQE4MPqTWdoCy5PmwreZac6SqjSGGg3awfyVIqTIkj9bQrav4ewc14TFhc5+BpVPuzL/zCse4Zhderj6j0v4k/z4ar/pgz4dCDxAG3zL9oT/qDpwAAAA=="
+    "blur": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSH0AAAABcFpt27I83y84NNcNXNIf0QVokDS6bUBnBieTGYFIYgIOA/z64jBCREwAQ3ZYwXu2uF2uBzcYgJhGhko1CABymqHJ1HhnkKFS8x866Qp1YBEFltbJUKgOAYDlSIpGq/p43vPywbzUJdqd6WQGA/jZMlrdSwDjOMaJLpsAAABWUDggcAAAAPABAJ0BKgwADAADgFolsAJ0MEdBqM37ZAD+sivCfSSSqOOnfQfaspfvRwndTMjjUaDZ7rnrXy31NTSkaXUvv00Ws+zGYyu4dOadh5AZzW6nnpdv/5SsiJwNcjF2G1m/8GrL+HrxTxPWYTrsG9L4AAA="
   }
 }

@@ -16,6 +16,8 @@ const AboutPage = lazy(() => import('@/pages/shop/AboutPage'))
 const ContactPage = lazy(() => import('@/pages/shop/ContactPage'))
 const LegalPage = lazy(() => import('@/pages/shop/LegalPage'))
 const NotFoundPage = lazy(() => import('@/pages/shop/NotFoundPage'))
+const WishlistPage = lazy(() => import('@/pages/shop/WishlistPage'))
+const LandingPage = lazy(() => import('@/pages/shop/LandingPage'))
 
 const AdminLayout = lazy(() => import('@/layouts/AdminLayout'))
 const LoginPage = lazy(() => import('@/pages/admin/LoginPage'))
@@ -26,6 +28,8 @@ const ProductFormPage = lazy(() => import('@/pages/admin/ProductFormPage'))
 const CategoriesPage = lazy(() => import('@/pages/admin/CategoriesPage'))
 const ReviewsPage = lazy(() => import('@/pages/admin/ReviewsPage'))
 const SettingsPage = lazy(() => import('@/pages/admin/SettingsPage'))
+const CallQueuePage = lazy(() => import('@/pages/admin/CallQueuePage'))
+const BlacklistPage = lazy(() => import('@/pages/admin/BlacklistPage'))
 
 const routes: RouteObject[] = [
   {
@@ -40,6 +44,7 @@ const routes: RouteObject[] = [
       { path: 'checkout', element: <CheckoutPage /> },
       { path: 'order/success/:code', element: <OrderSuccessPage /> },
       { path: 'track', element: <TrackPage /> },
+      { path: 'wishlist', element: <WishlistPage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'privacy', element: <LegalPage doc="privacy" /> },
@@ -48,6 +53,8 @@ const routes: RouteObject[] = [
       { path: '*', element: <NotFoundPage /> },
     ],
   },
+  // Ad-campaign landing pages: one product, no navigation, the order form on the page.
+  { path: 'lp/:slug', element: <LandingPage />, errorElement: <RouteError /> },
   { path: 'admin/login', element: <LoginPage />, errorElement: <RouteError /> },
   {
     path: 'admin',
@@ -56,6 +63,8 @@ const routes: RouteObject[] = [
     children: [
       { index: true, element: <DashboardPage /> },
       { path: 'orders', element: <OrdersPage /> },
+      { path: 'calls', element: <CallQueuePage /> },
+      { path: 'blacklist', element: <BlacklistPage /> },
       { path: 'products', element: <ProductsPage /> },
       { path: 'products/new', element: <ProductFormPage /> },
       { path: 'products/:id', element: <ProductFormPage /> },

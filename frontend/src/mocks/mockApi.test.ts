@@ -28,6 +28,7 @@ describe('mock api', () => {
         notes: '',
       },
       lang: 'fr',
+      attribution: null,
     })
     expect(order.deliveryFee).toBe(0)
     expect(order.publicCode).toMatch(/^NN-2026-\d{6}$/)

@@ -84,7 +84,7 @@ function Filters({
     update({ min: min || undefined, max: max || undefined })
   }
   const group = 'border-b border-line pb-5'
-  const heading = 'mb-3 text-sm font-bold'
+  const heading = 'mb-3 text-sm font-semibold'
 
   return (
     <div className="flex flex-col gap-5">
@@ -96,7 +96,7 @@ function Filters({
               to={{ pathname: '/shop', search: query.q ? `?q=${encodeURIComponent(query.q)}` : '' }}
               className={cn(
                 'block rounded-lg px-2 py-1.5 text-sm hover:bg-mist',
-                !query.category && 'bg-brand-50 font-semibold text-brand-700',
+                !query.category && 'bg-paper-2 font-semibold text-ink',
               )}
             >
               {t('common.allCategories')}
@@ -112,7 +112,7 @@ function Filters({
                 aria-current={query.category === c.slug ? 'page' : undefined}
                 className={cn(
                   'block rounded-lg px-2 py-1.5 text-sm hover:bg-mist',
-                  query.category === c.slug && 'bg-brand-50 font-semibold text-brand-700',
+                  query.category === c.slug && 'bg-paper-2 font-semibold text-ink',
                 )}
               >
                 {pick(c.name, lang)}
@@ -321,7 +321,7 @@ export default function ShopPage() {
       />
       <div className="mt-3 mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-h1 font-bold tracking-tight">{title}</h1>
+          <h1 className="font-display text-h1">{title}</h1>
           <p className="mt-1 text-sm text-muted" aria-live="polite">
             {data ? (
               t('shop.results', { count: data.total })
@@ -350,7 +350,7 @@ export default function ShopPage() {
             >
               {t('shop.filters')}
               {chips.length > 0 && (
-                <span className="tabular grid size-5 place-items-center rounded-full bg-brand-600 text-[0.7rem] text-white">
+                <span className="tabular grid size-5 place-items-center rounded-full bg-ink text-[0.7rem] text-paper">
                   {chips.length}
                 </span>
               )}
@@ -386,7 +386,7 @@ export default function ShopPage() {
                     type="button"
                     onClick={() => update(c.clear)}
                     aria-label={t('shop.removeFilter', { label: c.label })}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-50 ps-3.5 pe-2 text-sm font-medium text-brand-800 hover:bg-brand-100"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-paper-2 ps-3.5 pe-2 text-sm font-medium text-ink hover:bg-paper-3"
                   >
                     {c.label}
                     <X className="size-4" aria-hidden />

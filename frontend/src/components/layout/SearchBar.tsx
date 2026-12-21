@@ -123,7 +123,7 @@ export function SearchBar({
       <label htmlFor={`${listId}-input`} className="sr-only">
         {t('search.label')}
       </label>
-      <div className="group relative flex h-12 items-center rounded-full border-2 border-ink bg-surface transition-shadow focus-within:shadow-[0_0_0_4px_var(--color-brand-100)] focus-within:border-brand-600">
+      <div className="group relative flex h-12 items-center rounded-full border border-line-strong bg-surface shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-ink/40 focus-within:border-ink focus-within:shadow-[0_0_0_4px_var(--color-paper-3)]">
         <Search className="pointer-events-none ms-4 size-5 shrink-0 text-muted" aria-hidden />
         <input
           ref={input}
@@ -163,7 +163,7 @@ export function SearchBar({
         )}
         <button
           type="submit"
-          className="me-1 hidden h-9 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700 sm:inline-flex"
+          className="me-1 hidden h-9 items-center rounded-full bg-ink px-5 text-sm font-medium text-paper hover:bg-ink-2 sm:inline-flex"
         >
           {t('common.search')}
         </button>
@@ -215,11 +215,8 @@ export function SearchBar({
                       src={o.image}
                       alt=""
                       sizes="48px"
-                      fit={o.kind === 'category' ? 'contain' : 'cover'}
-                      wrapperClassName={cn(
-                        'size-12 shrink-0 rounded-lg',
-                        o.kind === 'category' && 'bg-brand-50 p-1.5',
-                      )}
+                      fit="cover"
+                      wrapperClassName={cn('size-12 shrink-0 rounded-lg')}
                     />
                   )}
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">{o.label}</span>
@@ -236,7 +233,7 @@ export function SearchBar({
           {debounced && (
             <button
               type="submit"
-              className="flex w-full items-center gap-2 border-t border-line px-5 py-3 text-start text-sm font-semibold text-brand-700 hover:bg-brand-50"
+              className="flex w-full items-center gap-2 border-t border-line px-5 py-3 text-start text-sm font-semibold text-ink hover:bg-paper-2"
             >
               <Search className="size-4" aria-hidden />
               {t('search.seeAll', { q: debounced })}

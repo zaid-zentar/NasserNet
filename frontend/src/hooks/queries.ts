@@ -18,6 +18,15 @@ export const useProducts = (q: ProductQuery) =>
 export const useProduct = (slug: string) =>
   useQuery({ queryKey: ['product', slug], queryFn: () => api.getProduct(slug), retry: false })
 
+/** Products by ID in the given order; unknown or removed IDs are skipped. */
+export const useProductsByIds = (ids: string[]) =>
+  useQuery({
+    queryKey: ['products-by-ids', ids],
+    queryFn: () => api.getProductsByIds(ids),
+    enabled: ids.length > 0,
+    placeholderData: keepPreviousData,
+  })
+
 export const useReviews = (productId: string | undefined) =>
   useQuery({
     queryKey: ['reviews', productId],

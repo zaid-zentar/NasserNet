@@ -7,23 +7,23 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'dark' | 'whatsapp' | 'danger
 type Size = 'sm' | 'md' | 'lg' | 'xl'
 
 const base =
-  'inline-flex shrink-0 select-none items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2'
+  'inline-flex shrink-0 select-none items-center justify-center gap-2 rounded-full font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-out-soft)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:transition-none'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:outline-brand-600',
+  primary: 'bg-ink text-paper hover:bg-ink-2 focus-visible:outline-brand-500',
   secondary:
-    'border border-line-strong bg-surface text-ink hover:border-ink hover:bg-mist focus-visible:outline-brand-600',
-  ghost: 'text-ink hover:bg-mist focus-visible:outline-brand-600',
-  dark: 'bg-ink text-white hover:bg-ink-2 focus-visible:outline-ink',
-  whatsapp: 'bg-mint-600 text-white hover:bg-mint-700 focus-visible:outline-mint-600',
-  danger: 'bg-danger text-white hover:bg-sale-700 focus-visible:outline-danger',
+    'border border-ink/70 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-brand-500',
+  ghost: 'text-ink hover:bg-paper-2 focus-visible:outline-brand-500',
+  dark: 'bg-ink text-paper hover:bg-ink-2 focus-visible:outline-brand-500',
+  whatsapp: 'bg-mint-600 text-paper hover:bg-mint-700 focus-visible:outline-mint-600',
+  danger: 'bg-danger text-paper hover:bg-sale-700 focus-visible:outline-danger',
 }
 
 const sizes: Record<Size, string> = {
   sm: 'h-9 px-3.5 text-sm',
   md: 'h-11 px-5 text-sm',
-  lg: 'h-12 px-6 text-base',
-  xl: 'h-14 px-7 text-base',
+  lg: 'h-12 px-7 text-base',
+  xl: 'h-14 px-8 text-base',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -107,7 +107,7 @@ export const IconButton = forwardRef<
       aria-label={label}
       title={label}
       className={cn(
-        'relative inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-mist active:scale-95',
+        'relative inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-paper-2 active:scale-95',
         className,
       )}
       {...rest}

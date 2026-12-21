@@ -19,7 +19,7 @@ describe('App', () => {
     expect(
       await screen.findByRole(
         'heading',
-        { level: 1, name: /kaftans for the season/i },
+        { level: 1, name: /good things, delivered across morocco/i },
         { timeout: 4000 },
       ),
     ).toBeTruthy()

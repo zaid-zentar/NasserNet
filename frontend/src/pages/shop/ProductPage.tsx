@@ -1,22 +1,19 @@
 import { useQuery } from '@tanstack/react-query'
 import { m, useReducedMotion } from 'framer-motion'
-import {
-  Banknote,
-  BadgeCheck,
-  MessageCircle,
-  PackageX,
-  RotateCcw,
-  ShoppingBag,
-  Truck,
-} from 'lucide-react'
+import { Banknote, MessageCircle, PackageX, RotateCcw, ShoppingBag, Truck } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { whatsappLink } from '@/lib/whatsapp'
+import { BoughtTogether } from '@/components/product/BoughtTogether'
 import { Gallery } from '@/components/product/Gallery'
 import { ProductRail } from '@/components/product/ProductRail'
+import { QuantityOffers } from '@/components/product/QuantityOffers'
+import { RecentlyViewed } from '@/components/product/RecentlyViewed'
+import { Reviews } from '@/components/product/Reviews'
+import { WishlistButton } from '@/components/product/WishlistButton'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Container, SectionHeader } from '@/components/ui/Container'
 import { DiscountBadge, Price } from '@/components/ui/Price'
@@ -24,14 +21,15 @@ import { Quantity } from '@/components/ui/Quantity'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Stars } from '@/components/ui/Stars'
 import { EmptyState, ErrorState } from '@/components/ui/States'
-import { useCategories, useProduct, useReviews, useSettings } from '@/hooks/queries'
+import { useCategories, useProduct, useSettings } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api, ApiError } from '@/lib/api'
-import { formatDate, formatNumber, formatPrice, pick } from '@/lib/formatters'
+import { formatNumber, formatPrice, pick } from '@/lib/formatters'
 import type { Product, ProductVariant } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { cart } from '@/store/cartStore'
+import { recentlyViewed } from '@/store/listStore'
 import { ui } from '@/store/uiStore'
 
 import { Breadcrumbs } from './Breadcrumbs'
@@ -51,80 +49,6 @@ function ProductSkeleton() {
         </div>
       </div>
     </Container>
-  )
-}
-
-function ReviewsBlock({ product }: { product: Product }) {
-  const { t } = useTranslation()
-  const lang = useLang()
-  const { data: reviews, isLoading } = useReviews(product.id)
-  const dist = [5, 4, 3, 2, 1].map((star) => {
-    // Distribution from the approved reviews, scaled to the product's total count.
-    const n = reviews?.filter((r) => r.rating === star).length ?? 0
-    const share = reviews?.length ? n / reviews.length : 0
-    return { star, share }
-  })
-  return (
-    <div className="grid gap-8 md:grid-cols-[18rem_1fr]">
-      <div>
-        <p className="tabular font-display text-[3.5rem] leading-none font-bold">
-          {product.ratingAvg.toFixed(1)}
-        </p>
-        <Stars value={product.ratingAvg} size={20} className="mt-2" />
-        <p className="mt-1 text-sm text-muted">
-          {t('product.basedOn', { count: product.ratingCount })}
-        </p>
-        <ul className="mt-5 flex flex-col gap-2">
-          {dist.map(({ star, share }) => (
-            <li key={star} className="flex items-center gap-3 text-sm">
-              <span className="tabular w-16 shrink-0 text-muted">
-                {t('product.stars', { count: star })}
-              </span>
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
-                <span
-                  className="block h-full rounded-full bg-saffron-400"
-                  style={{ width: `${share * 100}%` }}
-                />
-              </span>
-              <span className="tabular w-10 shrink-0 text-end text-muted">
-                {Math.round(share * 100)}%
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <ul className="flex flex-col divide-y divide-line">
-        {isLoading &&
-          Array.from({ length: 3 }, (_, i) => (
-            <li key={i} className="py-4">
-              <Skeleton className="h-16 w-full" />
-            </li>
-          ))}
-        {reviews?.length === 0 && <li className="py-4 text-muted">{t('product.noReviews')}</li>}
-        {reviews?.map((r) => (
-          <li key={r.id} className="py-5 first:pt-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span
-                className="grid size-9 place-items-center rounded-full bg-brand-50 text-sm font-bold text-brand-700"
-                aria-hidden
-              >
-                {r.authorName.charAt(0)}
-              </span>
-              <span className="font-semibold">{r.authorName}</span>
-              <Stars value={r.rating} />
-              <span className="text-caption text-muted">{formatDate(r.createdAt, lang)}</span>
-            </div>
-            <p className="mt-2 max-w-prose" dir="auto">
-              {r.comment}
-            </p>
-            <p className="mt-1.5 inline-flex items-center gap-1 text-caption font-medium text-mint-700">
-              <BadgeCheck className="size-3.5" aria-hidden />
-              {t('product.verified')}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 
@@ -203,7 +127,7 @@ function Tabs({ product }: { product: Product }) {
             ))}
           </ul>
         )}
-        {tab === 2 && <ReviewsBlock product={product} />}
+        {tab === 2 && <Reviews product={product} />}
       </div>
     </section>
   )
@@ -231,6 +155,10 @@ export default function ProductPage() {
 
   const name = product ? pick(product.title, lang) : undefined
   useDocumentMeta(name, product ? pick(product.description, lang) : undefined)
+
+  useEffect(() => {
+    if (product?.id) recentlyViewed.add(product.id)
+  }, [product?.id])
 
   const [shownSlug, setShownSlug] = useState(slug)
   if (shownSlug !== slug) {
@@ -271,15 +199,21 @@ export default function ProductPage() {
   const colors = [...new Set(product.variants.map((v) => v.color).filter(Boolean))] as string[]
   const needsVariant = product.variants.length > 0
 
-  const add = (thenCheckout: boolean) => {
+  /** Adds the product with the chosen size and quantity; false while a size is missing. */
+  const addMain = () => {
     if (needsVariant && !variant) {
       setVariantError(true)
       document
         .getElementById('variant-group')
         ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-      return
+      return false
     }
     cart.add(product, qty, variant)
+    return true
+  }
+
+  const add = (thenCheckout: boolean) => {
+    if (!addMain()) return
     if (thenCheckout) navigate('/checkout')
     else {
       toast.success(t('product.added'), { id: 'cart-add' })
@@ -322,9 +256,7 @@ export default function ProductPage() {
                 </span>
               )}
             </div>
-            <h1 className="mt-3 font-display text-h1 font-bold tracking-tight text-balance">
-              {name}
-            </h1>
+            <h1 className="mt-3 font-display text-h1 text-balance">{name}</h1>
             {product.ratingCount > 0 && (
               <a
                 href="#details"
@@ -367,7 +299,7 @@ export default function ProductPage() {
               <div id="variant-group" className="mt-6 flex flex-col gap-4">
                 {sizes.length > 0 && (
                   <fieldset>
-                    <legend className="mb-2 text-sm font-bold">
+                    <legend className="mb-2 text-sm font-semibold">
                       {t('product.size')}
                       {variant?.size && (
                         <span className="ms-2 font-medium text-muted">{variant.size}</span>
@@ -393,7 +325,7 @@ export default function ProductPage() {
                 )}
                 {colors.length > 0 && sizes.length === 0 && (
                   <fieldset>
-                    <legend className="mb-2 text-sm font-bold">{t('product.color')}</legend>
+                    <legend className="mb-2 text-sm font-semibold">{t('product.color')}</legend>
                     <div className="flex flex-wrap gap-2">
                       {colors.map((c) => {
                         const v = product.variants.find((x) => x.color === c)!
@@ -420,6 +352,10 @@ export default function ProductPage() {
               </div>
             )}
 
+            {!soldOut && (
+              <QuantityOffers product={product} qty={qty} onChange={setQty} className="mt-6" />
+            )}
+
             <div ref={buyBox} className="mt-6 flex flex-col gap-3">
               <div className="flex items-stretch gap-3">
                 <Quantity value={qty} max={Math.max(1, product.stock)} onChange={setQty} />
@@ -437,32 +373,35 @@ export default function ProductPage() {
               <Button size="xl" block disabled={soldOut} onClick={() => add(true)}>
                 {t('product.buyNow')}
               </Button>
-              <a
-                href={whatsappLink(
-                  settings?.whatsappNumber,
-                  `${name} (${formatPrice(product.priceAfter, lang)}) ${window.location.href}`,
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold text-mint-700 hover:bg-mint-50"
-              >
-                <MessageCircle className="size-5" aria-hidden />
-                {t('common.orderOnWhatsapp')}
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <WishlistButton productId={product.id} name={name!} variant="pill" />
+                <a
+                  href={whatsappLink(
+                    settings?.whatsappNumber,
+                    `${name} (${formatPrice(product.priceAfter, lang)}) ${window.location.href}`,
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-mint-700 hover:bg-mint-50"
+                >
+                  <MessageCircle className="size-5" aria-hidden />
+                  {t('common.orderOnWhatsapp')}
+                </a>
+              </div>
             </div>
 
             <ul className="mt-6 flex flex-col divide-y divide-line rounded-2xl border border-line">
               <li className="flex gap-3 p-4">
                 <Banknote className="mt-0.5 size-6 shrink-0 text-mint-600" aria-hidden />
                 <div>
-                  <p className="font-bold">{t('product.codTitle')}</p>
+                  <p className="font-semibold">{t('product.codTitle')}</p>
                   <p className="text-sm text-muted">{t('product.codText')}</p>
                 </div>
               </li>
               <li className="flex gap-3 p-4">
                 <Truck className="mt-0.5 size-6 shrink-0 text-brand-600" aria-hidden />
                 <div>
-                  <p className="font-bold">{t('product.deliveryTitle')}</p>
+                  <p className="font-semibold">{t('product.deliveryTitle')}</p>
                   <p className="text-sm text-muted">
                     {t('product.deliveryText', {
                       fee: formatPrice(settings?.deliveryFee ?? 35, lang),
@@ -474,13 +413,15 @@ export default function ProductPage() {
               <li className="flex gap-3 p-4">
                 <RotateCcw className="mt-0.5 size-6 shrink-0 text-brand-600" aria-hidden />
                 <div>
-                  <p className="font-bold">{t('product.returnsTitle')}</p>
+                  <p className="font-semibold">{t('product.returnsTitle')}</p>
                   <p className="text-sm text-muted">{t('product.returnsText')}</p>
                 </div>
               </li>
             </ul>
           </div>
         </div>
+
+        <BoughtTogether product={product} onAddMain={addMain} className="mt-12 lg:mt-16" />
 
         <div className="mt-12 lg:mt-16">
           <Tabs product={product} />
@@ -490,6 +431,8 @@ export default function ProductPage() {
           <SectionHeader id="related-title" title={t('product.related')} />
           <ProductRail products={related} loading={relatedLoading} label={t('product.related')} />
         </section>
+
+        <RecentlyViewed excludeId={product.id} className="mt-16" />
       </Container>
 
       {/* Mobile sticky action bar */}

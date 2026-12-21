@@ -34,7 +34,7 @@ export default function CartPage() {
 
   return (
     <Container className="pt-6 pb-8">
-      <h1 className="font-display text-h1 font-bold tracking-tight">
+      <h1 className="font-display text-h1">
         {t('cart.title')}{' '}
         <span className="text-h3 font-medium text-muted">({t('cart.count', { count })})</span>
       </h1>

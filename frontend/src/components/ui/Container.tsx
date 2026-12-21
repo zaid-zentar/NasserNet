@@ -31,7 +31,7 @@ export function SectionHeader({
       )}
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 id={id} className="font-display text-h2 font-bold tracking-tight">
+        <h2 id={id} className="font-display text-h2">
           {title}
         </h2>
         {children}

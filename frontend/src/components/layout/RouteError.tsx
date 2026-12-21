@@ -12,7 +12,7 @@ export function RouteError() {
         <div className="mx-auto mb-5 grid size-20 place-items-center rounded-full bg-sale-50 text-sale-600">
           <AlertTriangle className="size-9" aria-hidden />
         </div>
-        <h1 className="font-display text-h2 font-bold">{t('errors.title')}</h1>
+        <h1 className="font-display text-h2">{t('errors.title')}</h1>
         <p className="mt-2 text-muted">{t('errors.boundary')}</p>
         <Button className="mt-6" onClick={() => window.location.reload()}>
           {t('errors.reload')}

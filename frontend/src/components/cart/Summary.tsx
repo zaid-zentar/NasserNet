@@ -39,7 +39,7 @@ export function FreeDeliveryProgress({
         <div
           className={cn(
             'h-full rounded-full transition-[width] duration-500',
-            left === 0 ? 'bg-mint-600' : 'bg-brand-600',
+            left === 0 ? 'bg-mint-600' : 'bg-ink',
           )}
           style={{ width: `${pct}%` }}
         />
@@ -65,8 +65,8 @@ export function TotalsTable({ subtotal, className }: { subtotal: number; classNa
         </dd>
       </div>
       <div className="mt-1 flex items-baseline justify-between border-t border-line pt-3">
-        <dt className="text-base font-bold">{t('cart.total')}</dt>
-        <dd className="tabular text-price-lg font-bold">{formatPrice(total, lang)}</dd>
+        <dt className="text-base font-semibold">{t('cart.total')}</dt>
+        <dd className="tabular text-price-lg font-semibold">{formatPrice(total, lang)}</dd>
       </div>
     </dl>
   )

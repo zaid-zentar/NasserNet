@@ -11,7 +11,7 @@ import { useLang } from '@/hooks/useLang'
 import { formatPrice, pick } from '@/lib/formatters'
 import type { Order } from '@/lib/types'
 
-import { LAST_ORDER_KEY } from './CheckoutPage'
+import { LAST_ORDER_KEY } from '@/lib/orders'
 
 function readOrder(code: string | undefined): Order | null {
   try {
@@ -45,11 +45,11 @@ export default function OrderSuccessPage() {
           initial={reduce ? false : { scale: 0.4, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 16 }}
-          className="khatam mx-auto grid size-24 place-items-center bg-mint-600 text-white"
+          className="mx-auto grid size-24 place-items-center rounded-full bg-mint-600 text-paper"
         >
-          <Check className="size-10" strokeWidth={3} aria-hidden />
+          <Check className="size-10" strokeWidth={2} aria-hidden />
         </m.div>
-        <h1 className="mt-6 font-display text-h1 font-bold tracking-tight">{t('success.title')}</h1>
+        <h1 className="mt-6 font-display text-h1">{t('success.title')}</h1>
         {order ? (
           <p className="mx-auto mt-3 max-w-md text-lg text-ink-2">
             {t('success.text', {
@@ -65,7 +65,7 @@ export default function OrderSuccessPage() {
       <div className="mt-8 flex items-center justify-between gap-4 rounded-3xl border-2 border-dashed border-line-strong p-5">
         <div>
           <p className="text-sm text-muted">{t('success.code')}</p>
-          <p className="tabular font-display text-h3 font-bold" dir="ltr">
+          <p className="tabular font-display text-h3" dir="ltr">
             {code}
           </p>
         </div>
@@ -91,11 +91,13 @@ export default function OrderSuccessPage() {
                 <span>
                   {it.qty} × {pick(it.title, lang)}
                 </span>
-                <span className="tabular font-medium">{formatPrice(it.price * it.qty, lang)}</span>
+                <span className="tabular font-medium">
+                  {formatPrice(it.lineTotal ?? it.price * it.qty, lang)}
+                </span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 flex justify-between border-t border-line-strong/60 pt-3 font-bold">
+          <p className="mt-3 flex justify-between border-t border-line-strong/60 pt-3 font-semibold">
             <span>{t('cart.total')}</span>
             <span className="tabular">{formatPrice(order.total, lang)}</span>
           </p>
@@ -103,13 +105,13 @@ export default function OrderSuccessPage() {
       )}
 
       <section aria-labelledby="next-title" className="mt-8">
-        <h2 id="next-title" className="font-display text-h3 font-bold">
+        <h2 id="next-title" className="font-display text-h3">
           {t('success.next')}
         </h2>
         <ol className="mt-4 flex flex-col gap-4">
           {steps.map((s, i) => (
             <li key={s} className="flex items-start gap-4">
-              <span className="tabular grid size-8 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">
+              <span className="tabular grid size-8 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-paper">
                 {i + 1}
               </span>
               <span className="pt-1">{s}</span>

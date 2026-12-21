@@ -2,13 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, ImagePlus, Star, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { z } from 'zod'
 
 import { FilterTabs, Panel } from '@/components/admin/Panel'
+import { BoughtTogetherPicker, QuantityOffersEditor } from '@/components/admin/ProductExtras'
 import { Button, Spinner } from '@/components/ui/Button'
 import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/Field'
 import { Img } from '@/components/ui/Img'
@@ -19,7 +20,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api } from '@/lib/api'
 import { pick } from '@/lib/formatters'
-import type { Language, Product, ProductCreate } from '@/lib/types'
+import type { Language, Product, ProductCreate, QuantityOffer } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const int = z.coerce.number<number>().int('number').min(0, 'number')
@@ -109,7 +110,7 @@ function ImagesField({
               )}
             />
             {i === 0 && (
-              <span className="absolute start-1.5 top-1.5 rounded-full bg-brand-600 px-2 py-0.5 text-[0.65rem] font-bold text-white">
+              <span className="absolute start-1.5 top-1.5 rounded-full bg-brand-600 px-2 py-0.5 text-[0.65rem] font-semibold text-white">
                 1
               </span>
             )}
@@ -193,16 +194,24 @@ export default function ProductFormPage() {
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors, isDirty },
   } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: toValues() })
   useEffect(() => {
     if (existing.data) reset(toValues(existing.data))
   }, [existing.data, reset])
+  const [offers, setOffers] = useState<QuantityOffer[]>([])
+  const [paired, setPaired] = useState<string[]>([])
   const [loadedFrom, setLoadedFrom] = useState(existing.data)
   if (existing.data !== loadedFrom) {
     setLoadedFrom(existing.data)
-    if (existing.data) setImages(existing.data.images)
+    if (existing.data) {
+      setImages(existing.data.images)
+      setOffers(existing.data.quantityOffers ?? [])
+      setPaired(existing.data.boughtTogether ?? [])
+    }
   }
+  const priceAfter = Number(useWatch({ control, name: 'priceAfter' })) || 0
 
   const save = useMutation({
     mutationFn: (v: Values) => {
@@ -222,6 +231,11 @@ export default function ProductFormPage() {
           .map((size) => ({ size, color: null })),
         isActive: v.isActive,
         isFeatured: v.isFeatured,
+        // Sent only once used, so saving still works on a backend without these fields.
+        ...(offers.length || existing.data?.quantityOffers
+          ? { quantityOffers: offers.filter((o) => o.qty >= 2 && o.price > 0) }
+          : {}),
+        ...(paired.length || existing.data?.boughtTogether ? { boughtTogether: paired } : {}),
       }
       return isNew ? api.admin.createProduct(body) : api.admin.updateProduct(id!, body)
     },
@@ -259,7 +273,7 @@ export default function ProductFormPage() {
           >
             <ArrowLeft className="size-5 flip-rtl" aria-hidden />
           </Link>
-          <h2 className="font-display text-h3 font-bold">
+          <h2 className="font-display text-h3">
             {isNew ? t('admin.form.newTitle') : t('admin.form.editTitle')}
           </h2>
         </div>
@@ -350,6 +364,12 @@ export default function ProductFormPage() {
                 )}
               </Field>
             </div>
+          </Panel>
+          <Panel title={t('admin.offers.title')}>
+            <QuantityOffersEditor value={offers} onChange={setOffers} unitPrice={priceAfter} />
+          </Panel>
+          <Panel title={t('admin.bundle.title')}>
+            <BoughtTogetherPicker value={paired} onChange={setPaired} productId={id} />
           </Panel>
           <Panel title={t('admin.form.category')}>
             <div className="flex flex-col gap-4">

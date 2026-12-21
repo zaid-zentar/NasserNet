@@ -66,8 +66,8 @@ export default defineConfig({
       [/^\/checkout/, 'CheckoutPage'],
     ]),
     preloadFonts([
-      /inter-latin-400-normal.*\.woff2$/,
-      /bricolage-grotesque-latin-800-normal.*\.woff2$/,
+      /hanken-grotesk-latin-400-normal.*\.woff2$/,
+      /fraunces-latin-300-normal.*\.woff2$/,
     ]),
   ],
   resolve: {
