@@ -6,15 +6,18 @@ from contextlib import asynccontextmanager
 from http import HTTPStatus
 from typing import Any, Literal
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from slowapi.errors import RateLimitExceeded
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import Settings, get_settings
 from app.core.logging import RequestLoggingMiddleware, configure_logging
+from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
+from app.core.rate_limit import general_rate_limit, limiter, retry_after_seconds
 from app.routers import categories, products
 from app.services.errors import ServiceError
 
@@ -31,6 +34,7 @@ _ERROR_CODES: dict[int, str] = {
     404: "not_found",
     405: "method_not_allowed",
     409: "conflict",
+    413: "payload_too_large",
     422: "validation_error",
     429: "too_many_requests",
     503: "service_unavailable",
@@ -107,6 +111,27 @@ async def validation_exception_handler(
     )
 
 
+async def rate_limit_exceeded_handler(request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, RateLimitExceeded)
+    retry_after = retry_after_seconds(request)
+    logger.warning(
+        "Rate limit exceeded",
+        extra={
+            "event": "rate_limited",
+            "method": request.method,
+            "path": request.url.path,
+            "limit": str(exc.limit.limit) if exc.limit else None,
+        },
+    )
+    return _error_response(
+        request,
+        status_code=429,
+        code="too_many_requests",
+        message=exc.detail if isinstance(exc.detail, str) else "Too many requests.",
+        headers={"Retry-After": str(retry_after)} if retry_after is not None else None,
+    )
+
+
 async def service_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, ServiceError)
     return _error_response(
@@ -156,10 +181,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=APP_VERSION,
         description=API_DESCRIPTION,
         lifespan=lifespan,
+        # Runs before each route's own dependencies, so a rate-limited caller is
+        # turned away before any token check or database work.
+        dependencies=[Depends(general_rate_limit)],
+    )
+    application.state.limiter = limiter
+    application.state.trust_proxy_headers = app_settings.trust_proxy_headers
+
+    # Middleware runs outermost-last-added. Request order, outside in:
+    #   RequestLogging -> SecurityHeaders -> CORS -> BodySizeLimit -> routes
+    # Logging is outermost so every line (and every error body) carries the
+    # request ID; CORS wraps the 413/429 rejections so browsers can read them.
+    # Rate limits are checked in dependencies (see app.core.rate_limit).
+    application.add_middleware(
+        BodySizeLimitMiddleware, max_bytes=app_settings.max_request_body_bytes
     )
 
-    # CORS is driven entirely by ALLOWED_ORIGINS. Wildcard mode disables
-    # credentialed CORS because browsers reject "*" with credentials.
+    # CORS is driven entirely by ALLOWED_ORIGINS (no "*" in production, see
+    # Settings). Wildcard mode disables credentialed CORS because browsers
+    # reject "*" with credentials.
     application.add_middleware(
         CORSMiddleware,
         allow_origins=app_settings.allowed_origins,
@@ -169,11 +209,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         expose_headers=["X-Request-ID"],
         max_age=600,
     )
+    application.add_middleware(SecurityHeadersMiddleware)
     application.add_middleware(RequestLoggingMiddleware)
 
     application.add_exception_handler(StarletteHTTPException, http_exception_handler)
     application.add_exception_handler(RequestValidationError, validation_exception_handler)
     application.add_exception_handler(ServiceError, service_exception_handler)
+    application.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
     application.add_exception_handler(Exception, unhandled_exception_handler)
 
     for router_module in (products, categories):

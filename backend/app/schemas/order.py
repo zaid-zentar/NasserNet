@@ -6,6 +6,7 @@ from typing import Literal, Self
 from pydantic import Field, model_validator
 
 from app.schemas.common import ApiModel, Language, LocalizedText, ProductVariant
+from app.utils.sanitize import CleanMultilineStr, CleanStr
 
 PaymentMethod = Literal["cod"]
 OrderStatus = Literal[
@@ -34,13 +35,17 @@ class OrderItem(ApiModel):
 
 
 class Customer(ApiModel):
-    """Delivery details captured with the order."""
+    """Delivery details captured with the order.
 
-    full_name: str = Field(min_length=1)
-    phone: str = Field(min_length=1)
-    city: str = Field(min_length=1)
-    address: str = Field(min_length=1)
-    notes: str = ""
+    Every field is shopper-typed, so HTML is stripped and whitespace trimmed before
+    the length checks run (``"<b></b>"`` is rejected as empty).
+    """
+
+    full_name: CleanStr = Field(min_length=1)
+    phone: CleanStr = Field(min_length=1)
+    city: CleanStr = Field(min_length=1)
+    address: CleanStr = Field(min_length=1)
+    notes: CleanMultilineStr = ""
 
 
 class Order(ApiModel):

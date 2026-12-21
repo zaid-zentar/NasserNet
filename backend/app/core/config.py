@@ -3,10 +3,10 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, Self
 from urllib.parse import urlsplit
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -38,6 +38,18 @@ class Settings(BaseSettings):
 
     telegram_bot_token: str | None = Field(default=None, repr=False)
     telegram_chat_id: str | None = None
+
+    # Largest request body accepted, in bytes (413 above it). 1 MiB fits any JSON
+    # order or review many times over; images go to Cloudinary, not through here.
+    max_request_body_bytes: int = Field(default=1_048_576, gt=0)
+
+    # Rate limiting (slowapi). "memory://" counts per process; point this at a
+    # shared store such as "redis://host:6379" when running several instances.
+    rate_limit_enabled: bool = True
+    rate_limit_storage_uri: str = "memory://"
+    # Read the client IP from X-Forwarded-For. Enable only behind a proxy that
+    # sets that header itself (Vercel does), or clients can spoof their IP.
+    trust_proxy_headers: bool = False
 
     @property
     def is_production(self) -> bool:
@@ -114,6 +126,12 @@ class Settings(BaseSettings):
                 origins.append(normalized)
 
         return origins
+
+    @model_validator(mode="after")
+    def forbid_wildcard_origin_in_production(self) -> Self:
+        if self.is_production and "*" in self.allowed_origins:
+            raise ValueError("ALLOWED_ORIGINS cannot contain '*' in production")
+        return self
 
     @field_validator(
         "firebase_project_id",

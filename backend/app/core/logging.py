@@ -6,6 +6,7 @@ import re
 import sys
 import time
 import uuid
+from contextvars import ContextVar
 from datetime import UTC, datetime
 from typing import Any
 
@@ -42,6 +43,19 @@ _STANDARD_RECORD_ATTRS = frozenset(
 
 _REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
+# The ID of the HTTP request being handled, or None outside a request. Context
+# variables follow the request into FastAPI's thread pool for sync handlers.
+request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
+
+
+class RequestIdFilter(logging.Filter):
+    """Stamp ``request_id`` on every record, so each log line names its request."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if getattr(record, "request_id", None) is None:
+            record.request_id = request_id_var.get()
+        return True
+
 
 class JsonFormatter(logging.Formatter):
     """Format log records as single-line JSON suitable for production log collectors."""
@@ -72,6 +86,9 @@ def configure_logging(level: str | int = logging.INFO) -> None:
     """Route application and Uvicorn logs through the JSON formatter on stdout."""
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JsonFormatter())
+    # On the handler (not a logger) so records propagated from any logger,
+    # including libraries and Uvicorn, get the request ID too.
+    handler.addFilter(RequestIdFilter())
 
     root_logger = logging.getLogger()
     root_logger.handlers.clear()
@@ -110,6 +127,7 @@ class RequestLoggingMiddleware:
             else uuid.uuid4().hex
         )
         scope.setdefault("state", {})["request_id"] = request_id
+        context_token = request_id_var.set(request_id)
 
         method = scope.get("method", "GET")
         path = scope.get("path", "")
@@ -149,3 +167,4 @@ class RequestLoggingMiddleware:
                     "client_ip": client_ip,
                 },
             )
+            request_id_var.reset(context_token)
