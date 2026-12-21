@@ -156,7 +156,7 @@ def test_place_order(
     orders: FakeOrderRepository,
     notifier: RecordingNotifier,
 ) -> None:
-    response = client.post("/api/orders", json=_order())
+    response = client.post("/api/v1/orders", json=_order())
 
     assert response.status_code == 201
     # Only the public code and the amount: no Firestore IDs, no customer data.
@@ -179,10 +179,12 @@ def test_place_order(
 def test_public_codes_are_sequential_and_restart_each_year(
     client: TestClient, clock: Clock
 ) -> None:
-    first = client.post("/api/orders", json=_order())
-    second = client.post("/api/orders", json=_order(items=[{"productId": "prod_buds", "qty": 1}]))
+    first = client.post("/api/v1/orders", json=_order())
+    second = client.post(
+        "/api/v1/orders", json=_order(items=[{"productId": "prod_buds", "qty": 1}])
+    )
     clock.now = datetime(2027, 1, 1, 0, 5, tzinfo=UTC)
-    next_year = client.post("/api/orders", json=_order(customer=_customer(phone="0700000000")))
+    next_year = client.post("/api/v1/orders", json=_order(customer=_customer(phone="0700000000")))
 
     assert [r.json()["publicCode"] for r in (first, second, next_year)] == [
         "NN-2026-000001",
@@ -195,7 +197,9 @@ def test_free_delivery_from_the_threshold(
     client: TestClient, products: FakeProductRepository
 ) -> None:
     products.docs["prod_buds"]["stock"] = 10
-    response = client.post("/api/orders", json=_order(items=[{"productId": "prod_buds", "qty": 3}]))
+    response = client.post(
+        "/api/v1/orders", json=_order(items=[{"productId": "prod_buds", "qty": 3}])
+    )
 
     assert response.json()["total"] == 597  # 3 x 199 >= 500: no delivery fee
 
@@ -209,7 +213,7 @@ def test_price_tampering_is_ignored(client: TestClient, orders: FakeOrderReposit
         discount=100,
     )
 
-    response = client.post("/api/orders", json=tampered)
+    response = client.post("/api/v1/orders", json=tampered)
 
     assert response.status_code == 201
     assert response.json()["total"] == 428
@@ -231,11 +235,12 @@ def test_out_of_stock_rolls_back_everything(
         ]
     )
 
-    response = client.post("/api/orders", json=body)
+    response = client.post("/api/v1/orders", json=body)
 
     assert response.status_code == 409
     error = response.json()["error"]
-    assert error["code"] == "conflict"
+    # A specific code, so the storefront can say "out of stock" in ar/fr/en.
+    assert error["code"] == "out_of_stock"
     assert error["details"] == {"productId": "prod_shirt", "available": 3}
     assert "Chemise" in error["message"]  # in the customer's language
     # Nothing was written: not even the in-stock earbuds.
@@ -256,12 +261,14 @@ def test_variants_of_one_product_share_its_stock(
         ]
     )
 
-    assert client.post("/api/orders", json=body).status_code == 409  # 4 > 3 in stock
+    assert client.post("/api/v1/orders", json=body).status_code == 409  # 4 > 3 in stock
     assert products.docs["prod_shirt"]["stock"] == 3
 
 
 def test_last_units_can_be_ordered(client: TestClient, products: FakeProductRepository) -> None:
-    response = client.post("/api/orders", json=_order(items=[{"productId": "prod_buds", "qty": 5}]))
+    response = client.post(
+        "/api/v1/orders", json=_order(items=[{"productId": "prod_buds", "qty": 5}])
+    )
 
     assert response.status_code == 201
     assert products.docs["prod_buds"]["stock"] == 0
@@ -280,9 +287,10 @@ def test_last_units_can_be_ordered(client: TestClient, products: FakeProductRepo
 def test_unavailable_product_or_variant_is_rejected(
     client: TestClient, orders: FakeOrderRepository, item: dict[str, Any]
 ) -> None:
-    response = client.post("/api/orders", json=_order(items=[item]))
+    response = client.post("/api/v1/orders", json=_order(items=[item]))
 
     assert response.status_code == 409
+    assert response.json()["error"]["code"] == "product_unavailable"
     assert response.json()["error"]["details"]["productId"] == item["productId"]
     assert orders.docs == {}
 
@@ -292,7 +300,7 @@ def test_repeated_lines_are_merged(client: TestClient, orders: FakeOrderReposito
         items=[{"productId": "prod_buds", "qty": 1}, {"productId": "prod_buds", "qty": 2}]
     )
 
-    assert client.post("/api/orders", json=body).status_code == 201
+    assert client.post("/api/v1/orders", json=body).status_code == 201
     (stored,) = orders.docs.values()
     assert [(i["productId"], i["qty"]) for i in stored["items"]] == [("prod_buds", 3)]
 
@@ -303,23 +311,24 @@ def test_repeated_lines_are_merged(client: TestClient, orders: FakeOrderReposito
 def test_duplicate_order_within_five_minutes_is_blocked(
     client: TestClient, orders: FakeOrderRepository, clock: Clock, products: FakeProductRepository
 ) -> None:
-    assert client.post("/api/orders", json=_order()).status_code == 201
+    assert client.post("/api/v1/orders", json=_order()).status_code == 201
     clock.advance(minutes=4, seconds=59)
 
     # Same phone written differently, same items: still a duplicate.
-    again = client.post("/api/orders", json=_order(customer=_customer(phone="+212612345678")))
+    again = client.post("/api/v1/orders", json=_order(customer=_customer(phone="+212612345678")))
 
     assert again.status_code == 409
+    assert again.json()["error"]["code"] == "duplicate_order"
     assert "already placed" in again.json()["error"]["message"]
     assert len(orders.docs) == 1
     assert products.docs["prod_buds"]["stock"] == 3  # stock taken once
 
 
 def test_same_order_is_allowed_after_five_minutes(client: TestClient, clock: Clock) -> None:
-    assert client.post("/api/orders", json=_order()).status_code == 201
+    assert client.post("/api/v1/orders", json=_order()).status_code == 201
     clock.advance(minutes=5, seconds=1)
 
-    assert client.post("/api/orders", json=_order()).status_code == 201
+    assert client.post("/api/v1/orders", json=_order()).status_code == 201
 
 
 @pytest.mark.parametrize(
@@ -332,14 +341,14 @@ def test_same_order_is_allowed_after_five_minutes(client: TestClient, clock: Clo
 def test_different_items_or_phone_is_not_a_duplicate(
     client: TestClient, change: dict[str, Any]
 ) -> None:
-    assert client.post("/api/orders", json=_order()).status_code == 201
-    assert client.post("/api/orders", json=_order(**change)).status_code == 201
+    assert client.post("/api/v1/orders", json=_order()).status_code == 201
+    assert client.post("/api/v1/orders", json=_order(**change)).status_code == 201
 
 
 def test_duplicate_lock_stores_no_personal_data(
     client: TestClient, orders: FakeOrderRepository
 ) -> None:
-    client.post("/api/orders", json=_order())
+    client.post("/api/v1/orders", json=_order())
 
     (key,) = orders.locks
     assert "612345678" not in key
@@ -357,7 +366,8 @@ def test_moroccan_phone_formats_are_normalized(
     client: TestClient, orders: FakeOrderRepository, phone: str
 ) -> None:
     assert (
-        client.post("/api/orders", json=_order(customer=_customer(phone=phone))).status_code == 201
+        client.post("/api/v1/orders", json=_order(customer=_customer(phone=phone))).status_code
+        == 201
     )
     stored_phone = next(iter(orders.docs.values()))["customer"]["phone"]
     assert stored_phone.startswith("+212")
@@ -384,7 +394,7 @@ def test_moroccan_phone_formats_are_normalized(
 def test_invalid_checkout_is_422(
     client: TestClient, orders: FakeOrderRepository, body: dict[str, Any]
 ) -> None:
-    response = client.post("/api/orders", json=body)
+    response = client.post("/api/v1/orders", json=body)
 
     assert response.status_code == 422
     assert orders.docs == {}
@@ -395,13 +405,13 @@ def test_merged_lines_over_the_quantity_cap_are_422(client: TestClient) -> None:
         items=[{"productId": "prod_buds", "qty": 6}, {"productId": "prod_buds", "qty": 5}]
     )
 
-    assert client.post("/api/orders", json=body).status_code == 422
+    assert client.post("/api/v1/orders", json=body).status_code == 422
 
 
 def test_honeypot_rejects_the_order(
     client: TestClient, orders: FakeOrderRepository, notifier: RecordingNotifier
 ) -> None:
-    response = client.post("/api/orders", json=_order(website="http://spam.example"))
+    response = client.post("/api/v1/orders", json=_order(website="http://spam.example"))
 
     assert response.status_code == 400
     assert response.json()["error"]["message"] == "Order rejected."
@@ -412,7 +422,7 @@ def test_honeypot_rejects_the_order(
 def test_customer_text_is_sanitized(client: TestClient, orders: FakeOrderRepository) -> None:
     customer = _customer(fullName="  <script>x()</script>Youssef  ", notes="Appeler <b>avant</b>")
 
-    client.post("/api/orders", json=_order(customer=customer))
+    client.post("/api/v1/orders", json=_order(customer=customer))
 
     stored = next(iter(orders.docs.values()))["customer"]
     assert stored["fullName"] == "Youssef"
@@ -425,11 +435,13 @@ def test_order_creation_is_rate_limited(
     products.docs["prod_buds"]["stock"] = 100
     for qty in range(1, 6):  # different items each time, so none is a duplicate
         response = client.post(
-            "/api/orders", json=_order(items=[{"productId": "prod_buds", "qty": qty}])
+            "/api/v1/orders", json=_order(items=[{"productId": "prod_buds", "qty": qty}])
         )
         assert response.status_code == 201
 
-    response = client.post("/api/orders", json=_order(items=[{"productId": "prod_buds", "qty": 6}]))
+    response = client.post(
+        "/api/v1/orders", json=_order(items=[{"productId": "prod_buds", "qty": 6}])
+    )
     assert response.status_code == 429
 
 
@@ -525,7 +537,7 @@ def test_telegram_failure_does_not_fail_the_checkout(app: FastAPI) -> None:
     )
 
     with TestClient(app) as client:
-        response = client.post("/api/orders", json=_order())
+        response = client.post("/api/v1/orders", json=_order())
 
     assert response.status_code == 201
 
@@ -536,6 +548,59 @@ def test_telegram_failure_does_not_fail_the_checkout(app: FastAPI) -> None:
 def _seed(orders: FakeOrderRepository, doc_id: str, **overrides: Any) -> None:
     order = _stored_order(id=doc_id, lang="fr", **overrides)
     orders.docs[doc_id] = order.model_dump(mode="python", exclude={"id"})
+
+
+def test_new_orders_summary_counts_orders_after_since(
+    client: TestClient, orders: FakeOrderRepository, clock: Clock
+) -> None:
+    since = clock.now
+    clock.advance(minutes=1)
+    client.post("/api/v1/orders", json=_order())
+    clock.advance(minutes=1)
+    client.post("/api/v1/orders", json=_order(customer=_customer(phone="0698765432")))
+
+    response = client.get(
+        "/api/v1/admin/orders/summary", params={"since": since.isoformat()}, headers=ADMIN
+    )
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    body = response.json()
+    assert body["count"] == 2
+    assert [o["publicCode"] for o in body["latest"]] == ["NN-2026-000002", "NN-2026-000001"]
+    assert body["latest"][0]["customerName"] == "Youssef El Amrani"
+    assert set(body["latest"][0]) == {"id", "publicCode", "customerName", "total", "createdAt"}
+    assert body["serverTime"].startswith("2026-12-21T10:02")
+
+    # Polling again from serverTime reports nothing new.
+    again = client.get(
+        "/api/v1/admin/orders/summary", params={"since": body["serverTime"]}, headers=ADMIN
+    )
+    assert again.json()["count"] == 0
+    assert again.json()["latest"] == []
+
+
+def test_new_orders_summary_counts_past_the_latest_five(
+    client: TestClient, orders: FakeOrderRepository
+) -> None:
+    for n in range(7):
+        _seed(orders, f"o{n}", createdAt=BASE_TIME + timedelta(minutes=n))
+
+    body = client.get(
+        "/api/v1/admin/orders/summary",
+        params={"since": (BASE_TIME - timedelta(seconds=1)).isoformat()},
+        headers=ADMIN,
+    ).json()
+
+    assert body["count"] == 7
+    assert len(body["latest"]) == 5
+
+
+def test_new_orders_summary_requires_admin_and_since(client: TestClient) -> None:
+    url = "/api/v1/admin/orders/summary"
+    assert client.get(url, params={"since": "2026-12-21T10:00:00Z"}).status_code == 401
+    assert client.get(url, headers=ADMIN).status_code == 422
+    assert client.get(url, params={"since": "yesterday"}, headers=ADMIN).status_code == 422
 
 
 def test_admin_list_filters_search_and_pages(
@@ -553,7 +618,7 @@ def test_admin_list_filters_search_and_pages(
     )
 
     def ids(**params: Any) -> list[str]:
-        response = client.get("/api/admin/orders", params=params, headers=ADMIN)
+        response = client.get("/api/v1/admin/orders", params=params, headers=ADMIN)
         assert response.status_code == 200, response.text
         return [o["id"] for o in response.json()["items"]]
 
@@ -565,10 +630,10 @@ def test_admin_list_filters_search_and_pages(
     assert ids(search="07 00 00") == ["o3"]
     assert ids(search="+2126123") == ["o2", "o1"]
 
-    first = client.get("/api/admin/orders", params={"limit": 2}, headers=ADMIN).json()
+    first = client.get("/api/v1/admin/orders", params={"limit": 2}, headers=ADMIN).json()
     assert [o["id"] for o in first["items"]] == ["o3", "o2"]
     rest = client.get(
-        "/api/admin/orders", params={"limit": 2, "cursor": first["nextCursor"]}, headers=ADMIN
+        "/api/v1/admin/orders", params={"limit": 2, "cursor": first["nextCursor"]}, headers=ADMIN
     ).json()
     assert [o["id"] for o in rest["items"]] == ["o1"]
     assert rest["nextCursor"] is None
@@ -576,7 +641,7 @@ def test_admin_list_filters_search_and_pages(
 
 def test_admin_list_rejects_bad_queries(client: TestClient) -> None:
     def status_of(**params: Any) -> int:
-        return client.get("/api/admin/orders", params=params, headers=ADMIN).status_code
+        return client.get("/api/v1/admin/orders", params=params, headers=ADMIN).status_code
 
     assert status_of(cursor="ghost") == 400
     assert status_of(status="lost") == 422
@@ -586,37 +651,39 @@ def test_admin_list_rejects_bad_queries(client: TestClient) -> None:
 def test_admin_get_and_not_found(client: TestClient, orders: FakeOrderRepository) -> None:
     _seed(orders, "o1", adminNotes="VIP")
 
-    response = client.get("/api/admin/orders/o1", headers=ADMIN)
+    response = client.get("/api/v1/admin/orders/o1", headers=ADMIN)
 
     assert response.status_code == 200
     assert response.json()["adminNotes"] == "VIP"  # admins see internal fields
     assert response.headers["cache-control"] == "no-store"
-    assert client.get("/api/admin/orders/missing", headers=ADMIN).status_code == 404
+    assert client.get("/api/v1/admin/orders/missing", headers=ADMIN).status_code == 404
 
 
 def test_admin_routes_require_admin(client: TestClient, orders: FakeOrderRepository) -> None:
     _seed(orders, "o1")
 
-    assert client.get("/api/admin/orders").status_code == 401
-    assert client.get("/api/admin/orders/o1").status_code == 401
-    assert client.get("/api/admin/orders/export.csv").status_code == 401
+    assert client.get("/api/v1/admin/orders").status_code == 401
+    assert client.get("/api/v1/admin/orders/o1").status_code == 401
+    assert client.get("/api/v1/admin/orders/export.csv").status_code == 401
     bad = {"Authorization": "Bearer nope"}
     assert (
-        client.patch("/api/admin/orders/o1", json={"status": "cancelled"}, headers=bad).status_code
+        client.patch(
+            "/api/v1/admin/orders/o1", json={"status": "cancelled"}, headers=bad
+        ).status_code
         == 401
     )
-    assert client.delete("/api/admin/orders/o1").status_code == 401
+    assert client.delete("/api/v1/admin/orders/o1").status_code == 401
     assert "o1" in orders.docs
 
 
 def test_admin_updates_status_and_notes(
     client: TestClient, orders: FakeOrderRepository, products: FakeProductRepository
 ) -> None:
-    client.post("/api/orders", json=_order())
+    client.post("/api/v1/orders", json=_order())
     (order_id,) = orders.docs
 
     response = client.patch(
-        f"/api/admin/orders/{order_id}",
+        f"/api/v1/admin/orders/{order_id}",
         json={"status": "confirmed", "adminNotes": "Appelé, confirmé"},
         headers=ADMIN,
     )
@@ -625,6 +692,24 @@ def test_admin_updates_status_and_notes(
     assert response.json()["status"] == "confirmed"
     assert orders.docs[order_id]["adminNotes"] == "Appelé, confirmé"
     assert products.docs["prod_buds"]["stock"] == 3  # unchanged unless cancelled
+
+
+@pytest.mark.parametrize("status", ["postponed", "out_for_delivery", "returned"])
+def test_admin_can_use_the_cod_follow_up_statuses(
+    client: TestClient, orders: FakeOrderRepository, status: str
+) -> None:
+    """The admin's call queue and delivery tracking use these statuses."""
+    client.post("/api/v1/orders", json=_order())
+    (order_id,) = orders.docs
+
+    response = client.patch(
+        f"/api/v1/admin/orders/{order_id}", json={"status": status}, headers=ADMIN
+    )
+
+    assert response.status_code == 200
+    assert orders.docs[order_id]["status"] == status
+    listed = client.get("/api/v1/admin/orders", params={"status": status}, headers=ADMIN)
+    assert [o["id"] for o in listed.json()["items"]] == [order_id]
 
 
 def test_cancel_restores_stock(
@@ -637,13 +722,13 @@ def test_cancel_restores_stock(
             {"productId": "prod_shirt", "qty": 2, "variant": {"size": "L", "color": "Black"}},
         ]
     )
-    assert client.post("/api/orders", json=body).status_code == 201
+    assert client.post("/api/v1/orders", json=body).status_code == 201
     (order_id,) = orders.docs
     assert products.docs["prod_buds"]["stock"] == 3
     assert products.docs["prod_shirt"]["stock"] == 0
 
     response = client.patch(
-        f"/api/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN
+        f"/api/v1/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN
     )
 
     assert response.status_code == 200
@@ -653,20 +738,20 @@ def test_cancel_restores_stock(
     assert orders.docs[order_id]["status"] == "cancelled"
 
     # Cancelling again (or just editing notes) does not add the stock twice.
-    client.patch(f"/api/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN)
-    client.patch(f"/api/admin/orders/{order_id}", json={"adminNotes": "Refusé"}, headers=ADMIN)
+    client.patch(f"/api/v1/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN)
+    client.patch(f"/api/v1/admin/orders/{order_id}", json={"adminNotes": "Refusé"}, headers=ADMIN)
     assert products.docs["prod_buds"]["stock"] == 5
 
 
 def test_cancel_skips_products_deleted_since(
     client: TestClient, orders: FakeOrderRepository, products: FakeProductRepository
 ) -> None:
-    client.post("/api/orders", json=_order())
+    client.post("/api/v1/orders", json=_order())
     (order_id,) = orders.docs
     del products.docs["prod_buds"]
 
     response = client.patch(
-        f"/api/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN
+        f"/api/v1/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN
     )
 
     assert response.status_code == 200
@@ -676,12 +761,12 @@ def test_cancel_skips_products_deleted_since(
 def test_cancelled_order_cannot_be_reopened(
     client: TestClient, orders: FakeOrderRepository, products: FakeProductRepository
 ) -> None:
-    client.post("/api/orders", json=_order())
+    client.post("/api/v1/orders", json=_order())
     (order_id,) = orders.docs
-    client.patch(f"/api/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN)
+    client.patch(f"/api/v1/admin/orders/{order_id}", json={"status": "cancelled"}, headers=ADMIN)
 
     response = client.patch(
-        f"/api/admin/orders/{order_id}", json={"status": "confirmed"}, headers=ADMIN
+        f"/api/v1/admin/orders/{order_id}", json={"status": "confirmed"}, headers=ADMIN
     )
 
     assert response.status_code == 409
@@ -697,15 +782,15 @@ def test_admin_update_validation(
 ) -> None:
     _seed(orders, "o1")
 
-    assert client.patch("/api/admin/orders/o1", json=body, headers=ADMIN).status_code == 422
+    assert client.patch("/api/v1/admin/orders/o1", json=body, headers=ADMIN).status_code == 422
 
 
 def test_admin_delete(client: TestClient, orders: FakeOrderRepository) -> None:
     _seed(orders, "o1")
 
-    assert client.delete("/api/admin/orders/o1", headers=ADMIN).status_code == 204
+    assert client.delete("/api/v1/admin/orders/o1", headers=ADMIN).status_code == 204
     assert orders.docs == {}
-    assert client.delete("/api/admin/orders/o1", headers=ADMIN).status_code == 404
+    assert client.delete("/api/v1/admin/orders/o1", headers=ADMIN).status_code == 404
 
 
 def test_admin_export_csv(client: TestClient, orders: FakeOrderRepository) -> None:
@@ -717,7 +802,9 @@ def test_admin_export_csv(client: TestClient, orders: FakeOrderRepository) -> No
     )
     _seed(orders, "o2", status="delivered", createdAt=BASE_TIME + timedelta(days=1))
 
-    response = client.get("/api/admin/orders/export.csv", params={"status": "new"}, headers=ADMIN)
+    response = client.get(
+        "/api/v1/admin/orders/export.csv", params={"status": "new"}, headers=ADMIN
+    )
 
     assert response.status_code == 200
     assert response.headers["content-type"] == "text/csv; charset=utf-8"

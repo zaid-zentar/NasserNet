@@ -1,7 +1,8 @@
-"""POST /api/events: whitelist, bot filter, dedupe, counters, retention; order_placed."""
+"""POST /api/v1/events: whitelist, bot filter, dedupe, counters, retention; order_placed."""
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -91,7 +92,7 @@ def _post(
 ) -> Any:
     headers = {"User-Agent": ua} if ua is not None else {"User-Agent": ""}
     payload = {"sessionId": SESSION, "lang": "fr", "events": events, **body}
-    return client.post("/api/events", json=payload, headers=headers)
+    return client.post("/api/v1/events", json=payload, headers=headers)
 
 
 def view(product_id: str = "p1") -> dict[str, Any]:
@@ -118,6 +119,33 @@ def test_allowed_event_types(
     assert response.status_code == 202
     assert response.json() == {"accepted": 1, "skipped": 0}
     assert analytics.events[0]["type"] == event["type"]
+
+
+def test_a_text_plain_body_is_accepted_for_send_beacon(
+    client: TestClient, analytics: FakeAnalyticsRepository
+) -> None:
+    """navigator.sendBeacon sends JSON as text/plain to avoid a CORS preflight."""
+    payload = {"sessionId": SESSION, "lang": "ar", "events": [view()]}
+
+    response = client.post(
+        "/api/v1/events",
+        content=json.dumps(payload),
+        headers={"Content-Type": "text/plain;charset=UTF-8", "User-Agent": BROWSER},
+    )
+
+    assert response.status_code == 202
+    assert response.json() == {"accepted": 1, "skipped": 0}
+    assert analytics.events[0]["lang"] == "ar"
+
+
+@pytest.mark.parametrize("raw", ["", "not json", '{"sessionId": "sess_0123456789abcdef"}'])
+def test_a_bad_text_plain_body_is_a_validation_error(client: TestClient, raw: str) -> None:
+    response = client.post(
+        "/api/v1/events", content=raw, headers={"Content-Type": "text/plain", "User-Agent": BROWSER}
+    )
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "validation_error"
 
 
 @pytest.mark.parametrize("event_type", ["order_placed", "page_view", "purchase", ""])
@@ -148,7 +176,7 @@ def test_session_id_is_required(
 
 def test_missing_session_id_is_rejected(client: TestClient) -> None:
     response = client.post(
-        "/api/events", json={"lang": "fr", "events": [view()]}, headers={"User-Agent": BROWSER}
+        "/api/v1/events", json={"lang": "fr", "events": [view()]}, headers={"User-Agent": BROWSER}
     )
 
     assert response.status_code == 422
@@ -360,7 +388,7 @@ def _order(**overrides: Any) -> dict[str, Any]:
 def test_order_endpoint_writes_order_placed_with_a_session(
     client: TestClient, analytics: FakeAnalyticsRepository
 ) -> None:
-    assert client.post("/api/orders", json=_order(sessionId=SESSION)).status_code == 201
+    assert client.post("/api/v1/orders", json=_order(sessionId=SESSION)).status_code == 201
 
     (event,) = analytics.events
     assert event["type"] == "order_placed"
@@ -374,11 +402,11 @@ def test_order_endpoint_writes_order_placed_with_a_session(
 def test_no_order_placed_event_without_analytics_consent(
     client: TestClient, analytics: FakeAnalyticsRepository, orders: FakeOrderRepository
 ) -> None:
-    assert client.post("/api/orders", json=_order()).status_code == 201
+    assert client.post("/api/v1/orders", json=_order()).status_code == 201
 
     assert analytics.events == []
     assert len(orders.docs) == 1  # the order itself is placed
 
 
 def test_order_session_id_is_validated(client: TestClient) -> None:
-    assert client.post("/api/orders", json=_order(sessionId="no!")).status_code == 422
+    assert client.post("/api/v1/orders", json=_order(sessionId="no!")).status_code == 422

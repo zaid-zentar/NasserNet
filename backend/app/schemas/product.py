@@ -78,7 +78,7 @@ class Product(PublicProduct):
 
 
 class ProductDetail(PublicProduct):
-    """``GET /api/products/{slug}``: the product plus products to show next to it."""
+    """``GET /api/v1/products/{slug}``: the product plus products to show next to it."""
 
     related: list[PublicProduct] = Field(
         default_factory=list,
@@ -134,21 +134,21 @@ class _ProductWrite(ApiModel):
 
 
 class ProductCreate(_ProductWrite):
-    """``POST /api/admin/products``."""
+    """``POST /api/v1/admin/products``."""
 
     is_active: bool = True
     is_featured: bool = False
 
 
 class ProductReplace(_ProductWrite):
-    """``PUT /api/admin/products/{id}``: the whole product. Omitting ``slug`` keeps it."""
+    """``PUT /api/v1/admin/products/{id}``: the whole product. Omitting ``slug`` keeps it."""
 
     is_active: bool
     is_featured: bool
 
 
 class ProductUpdate(PartialUpdateModel):
-    """``PATCH /api/admin/products/{id}``. Only the fields sent are changed.
+    """``PATCH /api/v1/admin/products/{id}``. Only the fields sent are changed.
 
     The price rule (``priceAfter <= priceBefore``) is checked against the merged
     product, so either price may be sent on its own.
@@ -173,13 +173,13 @@ class ProductUpdate(PartialUpdateModel):
 
 
 class ProductActiveUpdate(ApiModel):
-    """``PATCH /api/admin/products/{id}/active``."""
+    """``PATCH /api/v1/admin/products/{id}/active``."""
 
     is_active: bool
 
 
 class ProductDeleted(ApiModel):
-    """``DELETE /api/admin/products/{id}`` result."""
+    """``DELETE /api/v1/admin/products/{id}`` result."""
 
     id: str
     soft_deleted: bool = Field(

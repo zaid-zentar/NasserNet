@@ -98,7 +98,7 @@ def _product(**overrides: Any) -> dict[str, Any]:
 
 
 def _create(client: TestClient, **overrides: Any) -> Any:
-    return client.post("/api/admin/products", json=_product(**overrides), headers=ADMIN)
+    return client.post("/api/v1/admin/products", json=_product(**overrides), headers=ADMIN)
 
 
 # --- Product validation ----------------------------------------------------------
@@ -190,10 +190,10 @@ def test_discount_is_recomputed_on_every_save(client: TestClient) -> None:
     product_id = _create(client).json()["id"]
 
     patched = client.patch(
-        f"/api/admin/products/{product_id}", json={"priceAfter": 150}, headers=ADMIN
+        f"/api/v1/admin/products/{product_id}", json={"priceAfter": 150}, headers=ADMIN
     )
     replaced = client.put(
-        f"/api/admin/products/{product_id}",
+        f"/api/v1/admin/products/{product_id}",
         json=_product(priceBefore=200, priceAfter=200, isActive=True, isFeatured=False),
         headers=ADMIN,
     )
@@ -206,7 +206,7 @@ def test_patch_checks_prices_against_the_stored_product(client: TestClient) -> N
     product_id = _create(client).json()["id"]
 
     response = client.patch(
-        f"/api/admin/products/{product_id}", json={"priceBefore": 100}, headers=ADMIN
+        f"/api/v1/admin/products/{product_id}", json={"priceBefore": 100}, headers=ADMIN
     )
 
     assert response.status_code == 422  # stored priceAfter is 199
@@ -222,7 +222,7 @@ def test_put_replaces_fields_but_keeps_slug_counters_and_created_at(
     products.docs[created["id"]].update(views=40, soldCount=7)
 
     response = client.put(
-        f"/api/admin/products/{created['id']}",
+        f"/api/v1/admin/products/{created['id']}",
         json=_product(
             title={"fr": "Nouveau nom", "en": "New name"},
             stock=3,
@@ -245,7 +245,7 @@ def test_put_requires_every_field(client: TestClient) -> None:
     product_id = _create(client).json()["id"]
 
     # isActive and isFeatured have no default in a full replacement.
-    response = client.put(f"/api/admin/products/{product_id}", json=_product(), headers=ADMIN)
+    response = client.put(f"/api/v1/admin/products/{product_id}", json=_product(), headers=ADMIN)
 
     assert response.status_code == 422
 
@@ -255,7 +255,7 @@ def test_put_can_change_slug_if_free(client: TestClient) -> None:
     _create(client, slug="second")
     body = _product(isActive=True, isFeatured=False)
 
-    url = f"/api/admin/products/{first['id']}"
+    url = f"/api/v1/admin/products/{first['id']}"
     assert client.put(url, json={**body, "slug": "second"}, headers=ADMIN).status_code == 409
     assert client.put(url, json={**body, "slug": "renamed"}, headers=ADMIN).json()["slug"] == (
         "renamed"
@@ -265,7 +265,7 @@ def test_put_can_change_slug_if_free(client: TestClient) -> None:
 def test_put_missing_product_is_404(client: TestClient) -> None:
     body = _product(isActive=True, isFeatured=False)
 
-    assert client.put("/api/admin/products/nope", json=body, headers=ADMIN).status_code == 404
+    assert client.put("/api/v1/admin/products/nope", json=body, headers=ADMIN).status_code == 404
 
 
 # --- Active toggle -----------------------------------------------------------------
@@ -273,7 +273,7 @@ def test_put_missing_product_is_404(client: TestClient) -> None:
 
 def test_toggle_active(client: TestClient, products: FakeProductRepository) -> None:
     product_id = _create(client).json()["id"]
-    url = f"/api/admin/products/{product_id}/active"
+    url = f"/api/v1/admin/products/{product_id}/active"
 
     assert client.patch(url, json={"isActive": False}, headers=ADMIN).json()["isActive"] is False
     assert products.docs[product_id]["isActive"] is False
@@ -290,7 +290,7 @@ def test_product_in_no_order_is_removed(
 ) -> None:
     product_id = _create(client).json()["id"]
 
-    response = client.delete(f"/api/admin/products/{product_id}", headers=ADMIN)
+    response = client.delete(f"/api/v1/admin/products/{product_id}", headers=ADMIN)
 
     assert response.json() == {"id": product_id, "softDeleted": False}
     assert products.docs == {}
@@ -302,7 +302,7 @@ def test_product_in_an_order_is_soft_deleted(
     product_id = _create(client, isFeatured=True).json()["id"]
     orders.docs["ord_1"] = {"productIds": [product_id]}
 
-    response = client.delete(f"/api/admin/products/{product_id}", headers=ADMIN)
+    response = client.delete(f"/api/v1/admin/products/{product_id}", headers=ADMIN)
 
     assert response.status_code == 200
     assert response.json() == {"id": product_id, "softDeleted": True}
@@ -312,9 +312,9 @@ def test_product_in_an_order_is_soft_deleted(
     assert doc["deletedAt"] is not None
 
     # Gone from the storefront, still visible to admins, and frozen.
-    assert client.get(f"/api/products/{doc['slug']}").status_code == 404
-    assert client.get(f"/api/admin/products/{product_id}", headers=ADMIN).json()["deletedAt"]
-    url = f"/api/admin/products/{product_id}"
+    assert client.get(f"/api/v1/products/{doc['slug']}").status_code == 404
+    assert client.get(f"/api/v1/admin/products/{product_id}", headers=ADMIN).json()["deletedAt"]
+    url = f"/api/v1/admin/products/{product_id}"
     assert client.patch(url, json={"stock": 5}, headers=ADMIN).status_code == 409
     assert client.patch(f"{url}/active", json={"isActive": True}, headers=ADMIN).status_code == 409
     body = _product(isActive=True, isFeatured=False)
@@ -348,19 +348,19 @@ def test_orders_placed_through_checkout_record_their_product_ids(
     )
 
     assert order.product_ids == ["prod_x"]
-    assert client.delete("/api/admin/products/prod_x", headers=ADMIN).json()["softDeleted"]
+    assert client.delete("/api/v1/admin/products/prod_x", headers=ADMIN).json()["softDeleted"]
 
 
 def test_category_with_only_soft_deleted_products_can_be_deleted(
     client: TestClient, products: FakeProductRepository, orders: FakeOrderRepository
 ) -> None:
     product_id = _create(client).json()["id"]
-    assert client.delete("/api/admin/categories/cat_1", headers=ADMIN).status_code == 409
+    assert client.delete("/api/v1/admin/categories/cat_1", headers=ADMIN).status_code == 409
 
     orders.docs["ord_1"] = {"productIds": [product_id]}
-    client.delete(f"/api/admin/products/{product_id}", headers=ADMIN)
+    client.delete(f"/api/v1/admin/products/{product_id}", headers=ADMIN)
 
-    assert client.delete("/api/admin/categories/cat_1", headers=ADMIN).status_code == 204
+    assert client.delete("/api/v1/admin/categories/cat_1", headers=ADMIN).status_code == 204
 
 
 # --- Categories ----------------------------------------------------------------------
@@ -368,7 +368,7 @@ def test_category_with_only_soft_deleted_products_can_be_deleted(
 
 def test_category_crud_with_generated_slug(client: TestClient) -> None:
     created = client.post(
-        "/api/admin/categories",
+        "/api/v1/admin/categories",
         json={"name": {"fr": "Maison & Cuisine"}, "image": IMAGE, "order": 2},
         headers=ADMIN,
     )
@@ -376,11 +376,11 @@ def test_category_crud_with_generated_slug(client: TestClient) -> None:
     category = created.json()
     assert category["slug"] == "maison-cuisine"
 
-    listed = client.get("/api/admin/categories", headers=ADMIN)
+    listed = client.get("/api/v1/admin/categories", headers=ADMIN)
     assert listed.headers["cache-control"] == "no-store"
     assert [c["slug"] for c in listed.json()] == ["electronics", "maison-cuisine"]
 
-    url = f"/api/admin/categories/{category['id']}"
+    url = f"/api/v1/admin/categories/{category['id']}"
     patched = client.patch(url, json={"name": {"fr": "Maison", "ar": "منزل"}}, headers=ADMIN)
     assert patched.json()["name"] == {"fr": "Maison", "ar": "منزل", "en": ""}
     assert patched.json()["slug"] == "maison-cuisine"
@@ -398,13 +398,13 @@ def test_category_crud_with_generated_slug(client: TestClient) -> None:
     ],
 )
 def test_category_validation(client: TestClient, body: dict[str, Any]) -> None:
-    assert client.post("/api/admin/categories", json=body, headers=ADMIN).status_code == 422
+    assert client.post("/api/v1/admin/categories", json=body, headers=ADMIN).status_code == 422
 
 
 def test_explicit_category_slug_must_be_unique(client: TestClient) -> None:
     body = {"slug": "electronics", "name": {"fr": "Électronique"}, "image": IMAGE, "order": 1}
 
-    assert client.post("/api/admin/categories", json=body, headers=ADMIN).status_code == 409
+    assert client.post("/api/v1/admin/categories", json=body, headers=ADMIN).status_code == 409
 
 
 # --- Settings ------------------------------------------------------------------------
@@ -426,10 +426,10 @@ def _settings(**overrides: Any) -> dict[str, Any]:
 def test_settings_are_created_then_read_back(
     client: TestClient, store_settings: FakeSettingsRepository
 ) -> None:
-    assert client.get("/api/admin/settings", headers=ADMIN).status_code == 404
-    assert client.get("/api/settings/public").status_code == 503
+    assert client.get("/api/v1/admin/settings", headers=ADMIN).status_code == 404
+    assert client.get("/api/v1/settings/public").status_code == 503
 
-    saved = client.put("/api/admin/settings", json=_settings(), headers=ADMIN)
+    saved = client.put("/api/v1/admin/settings", json=_settings(), headers=ADMIN)
 
     assert saved.status_code == 200
     body = saved.json()
@@ -446,8 +446,8 @@ def test_settings_are_created_then_read_back(
         "tiktok": None,
         "youtube": None,
     }
-    assert client.get("/api/admin/settings", headers=ADMIN).json() == body
-    assert client.get("/api/settings/public").json() == body
+    assert client.get("/api/v1/admin/settings", headers=ADMIN).json() == body
+    assert client.get("/api/v1/settings/public").json() == body
     assert store_settings.data is not None
 
 
@@ -468,7 +468,7 @@ def test_settings_are_created_then_read_back(
 )
 def test_settings_validation(client: TestClient, overrides: dict[str, Any]) -> None:
     assert (
-        client.put("/api/admin/settings", json=_settings(**overrides), headers=ADMIN).status_code
+        client.put("/api/v1/admin/settings", json=_settings(**overrides), headers=ADMIN).status_code
         == 422
     )
 
@@ -476,16 +476,16 @@ def test_settings_validation(client: TestClient, overrides: dict[str, Any]) -> N
 def test_whatsapp_accepts_international_numbers(client: TestClient) -> None:
     body = _settings(whatsappNumber="0033 6 12 34 56 78")
 
-    assert client.put("/api/admin/settings", json=body, headers=ADMIN).json()["whatsappNumber"] == (
-        "+33612345678"
-    )
+    assert client.put("/api/v1/admin/settings", json=body, headers=ADMIN).json()[
+        "whatsappNumber"
+    ] == ("+33612345678")
 
 
 # --- Upload signature ----------------------------------------------------------------
 
 
 def test_upload_signature(client: TestClient) -> None:
-    response = client.post("/api/admin/uploads/sign", headers=ADMIN)
+    response = client.post("/api/v1/admin/uploads/sign", headers=ADMIN)
 
     assert response.status_code == 200
     assert response.headers["cache-control"] == "no-store"
@@ -512,7 +512,7 @@ def test_upload_signature_needs_cloudinary_config(client: TestClient) -> None:
     assert isinstance(app, FastAPI)
     del app.dependency_overrides[get_upload_signer]  # real settings: none configured in tests
 
-    response = client.post("/api/admin/uploads/sign", headers=ADMIN)
+    response = client.post("/api/v1/admin/uploads/sign", headers=ADMIN)
 
     assert response.status_code == 503
 
@@ -520,12 +520,12 @@ def test_upload_signature_needs_cloudinary_config(client: TestClient) -> None:
 @pytest.mark.parametrize(
     ("method", "path"),
     [
-        ("post", "/api/admin/uploads/sign"),
-        ("get", "/api/admin/settings"),
-        ("put", "/api/admin/settings"),
-        ("put", "/api/admin/products/p"),
-        ("patch", "/api/admin/products/p/active"),
-        ("get", "/api/admin/categories"),
+        ("post", "/api/v1/admin/uploads/sign"),
+        ("get", "/api/v1/admin/settings"),
+        ("put", "/api/v1/admin/settings"),
+        ("put", "/api/v1/admin/products/p"),
+        ("patch", "/api/v1/admin/products/p/active"),
+        ("get", "/api/v1/admin/categories"),
     ],
 )
 def test_new_admin_routes_require_an_admin(client: TestClient, method: str, path: str) -> None:
@@ -566,7 +566,7 @@ def test_patch_with_partial_translations_stores_complete_text(
     product_id = _create(client, title={"fr": "Ancien", "ar": "قديم", "en": "Old"}).json()["id"]
 
     response = client.patch(
-        f"/api/admin/products/{product_id}", json={"title": {"fr": "Nouveau"}}, headers=ADMIN
+        f"/api/v1/admin/products/{product_id}", json={"title": {"fr": "Nouveau"}}, headers=ADMIN
     )
 
     assert response.status_code == 200

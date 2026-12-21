@@ -1,4 +1,4 @@
-"""Cash-on-Delivery checkout (``POST /api/orders``) and admin order management."""
+"""Cash-on-Delivery checkout (``POST /api/v1/orders``) and admin order management."""
 
 from __future__ import annotations
 
@@ -11,7 +11,15 @@ from app.core.rate_limit import order_create_limit
 from app.core.security import require_admin
 from app.repositories import OrderFilters
 from app.routers.deps import NotifierDep, OrderServiceDep, no_store
-from app.schemas import Order, OrderCreate, OrderPlaced, OrderStatus, OrderUpdate, Page
+from app.schemas import (
+    NewOrdersSummary,
+    Order,
+    OrderCreate,
+    OrderPlaced,
+    OrderStatus,
+    OrderUpdate,
+    Page,
+)
 from app.services.order_export import orders_to_csv
 from app.services.orders import DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE
 
@@ -124,6 +132,22 @@ def admin_export_orders(
             "Cache-Control": "no-store",
         },
     )
+
+
+@admin_router.get("/summary", response_model=NewOrdersSummary, summary="New orders since a moment")
+def admin_new_orders_summary(
+    service: OrderServiceDep,
+    since: Annotated[
+        datetime,
+        Query(description="Count orders created after this moment (ISO 8601; naive means UTC)."),
+    ],
+) -> NewOrdersSummary:
+    """Polled by the admin every 15 seconds while its tab is visible. One count
+    aggregation and one small query: cheap enough to poll. Send `serverTime` back as
+    the next `since`."""
+    utc_since = _as_utc(since)
+    assert utc_since is not None
+    return service.new_orders_summary(utc_since)
 
 
 @admin_router.get("/{order_id}", response_model=Order, summary="Get an order")

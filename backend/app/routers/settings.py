@@ -1,4 +1,4 @@
-"""Store settings: the public storefront view (``/api/settings/public``)."""
+"""Store settings: the public storefront view (``/api/v1/settings/public``)."""
 
 from __future__ import annotations
 

@@ -116,11 +116,11 @@ def test_real_ready_reports_missing_credentials_as_503() -> None:
     ("method", "path", "status", "code"),
     [
         ("get", "/nope", 404, "not_found"),
-        ("get", "/api/products/missing-product", 404, "not_found"),
+        ("get", "/api/v1/products/missing-product", 404, "not_found"),
         ("post", "/health", 405, "method_not_allowed"),
-        ("delete", "/api/categories", 405, "method_not_allowed"),
-        ("get", "/api/products?limit=0", 422, "validation_error"),
-        ("post", "/api/events", 422, "validation_error"),
+        ("delete", "/api/v1/categories", 405, "method_not_allowed"),
+        ("get", "/api/v1/products?limit=0", 422, "validation_error"),
+        ("post", "/api/v1/events", 422, "validation_error"),
     ],
 )
 def test_errors_share_one_shape(method: str, path: str, status: int, code: str) -> None:

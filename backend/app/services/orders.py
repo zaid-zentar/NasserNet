@@ -24,6 +24,8 @@ from app.repositories import (
 from app.schemas import (
     MAX_LINE_QTY,
     Customer,
+    NewOrderBrief,
+    NewOrdersSummary,
     Order,
     OrderCreate,
     OrderItem,
@@ -52,6 +54,7 @@ DUPLICATE_WINDOW = timedelta(minutes=5)
 EVENT_RETENTION = timedelta(days=90)
 DEFAULT_PAGE_SIZE = 20
 MAX_PAGE_SIZE = 100
+SUMMARY_LATEST = 5
 
 
 class SpamRejectedError(InvalidRequestError):
@@ -61,13 +64,19 @@ class SpamRejectedError(InvalidRequestError):
 class ProductUnavailableError(ConflictError):
     """A product in the cart is missing, inactive, or the variant does not exist."""
 
+    code = "product_unavailable"
+
 
 class OutOfStockError(ConflictError):
     """A product does not have enough stock for the quantity ordered."""
 
+    code = "out_of_stock"
+
 
 class DuplicateOrderError(ConflictError):
     """The same phone ordered the same items within :data:`DUPLICATE_WINDOW`."""
+
+    code = "duplicate_order"
 
 
 def _utcnow() -> datetime:
@@ -296,6 +305,34 @@ class OrderService:
         items = matches[:limit]
         next_cursor = items[-1].id if len(matches) > limit else None
         return Page[Order](items=items, next_cursor=next_cursor)
+
+    def new_orders_summary(
+        self, since: datetime, *, limit: int = SUMMARY_LATEST
+    ) -> NewOrdersSummary:
+        """Orders placed after ``since``, for the admin's new-order notifications.
+
+        ``serverTime`` is read before the queries, so an order created while they
+        run is reported by the next poll rather than lost.
+        """
+        now = self._clock()
+        if since > now:
+            since = now
+        latest = self._orders.latest_created_after(since, limit)
+        count = len(latest) if len(latest) < limit else self._orders.count_created_after(since)
+        return NewOrdersSummary(
+            count=count,
+            latest=[
+                NewOrderBrief(
+                    id=order.id,
+                    public_code=order.public_code,
+                    customer_name=order.customer.full_name,
+                    total=order.total,
+                    created_at=order.created_at,
+                )
+                for order in latest
+            ],
+            server_time=now,
+        )
 
     def export(self, filters: OrderFilters, *, search: str | None = None) -> list[Order]:
         """Every matching order, newest first, for the CSV export."""

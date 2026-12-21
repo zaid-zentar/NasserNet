@@ -25,7 +25,7 @@ from app.routers import settings as settings_routes
 from app.services.errors import ServiceError
 
 APP_NAME = "NasserNet API"
-API_PREFIX = "/api"
+API_PREFIX = "/api/v1"
 APP_VERSION = "0.1.0"
 API_DESCRIPTION = "Backend API for NasserNet — a Cash on Delivery store for the Moroccan market."
 
@@ -179,7 +179,7 @@ async def service_exception_handler(request: Request, exc: Exception) -> JSONRes
     return _error_response(
         request,
         status_code=exc.status_code,
-        code=_ERROR_CODES.get(exc.status_code, "http_error"),
+        code=exc.code or _ERROR_CODES.get(exc.status_code, "http_error"),
         message=exc.message,
         details=exc.details,
     )
@@ -269,7 +269,7 @@ def create_app(
     application.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
     application.add_exception_handler(Exception, unhandled_exception_handler)
 
-    # Every API route lives under /api (set VITE_API_URL to <backend>/api);
+    # Every API route lives under /api/v1 (set VITE_API_URL to <backend>/api/v1);
     # /health and the docs stay at the root.
     for router_module in (products, categories, orders, reviews, analytics):
         application.include_router(router_module.router, prefix=API_PREFIX)
