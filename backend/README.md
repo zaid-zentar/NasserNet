@@ -7,7 +7,8 @@ FastAPI service for NasserNet (Python 3.11). It is the only layer that accesses 
 - `app/routers/` → `app/services/` → `app/repositories/` — HTTP routes, business rules, and Firestore access. The product catalog (products and categories) is implemented; orders, reviews, analytics, and settings are still placeholders
 - `app/schemas/` — Pydantic models mirroring `docs/data-model.md`, plus admin request bodies
 - `tests/` — pytest suite; catalog tests run against in-memory repositories (`tests/fakes.py`), so no Firebase project is needed
-- `requirements.txt` — pinned dependencies for Python 3.11
+- `requirements.txt` — pinned runtime dependencies for Python 3.11 (what Vercel and the Dockerfile install)
+- `requirements-dev.txt` — runtime plus test and lint tools
 - `.env.example` — environment template (`backend/.env` is git-ignored)
 
 ## Run locally (Windows PowerShell)
@@ -15,7 +16,7 @@ FastAPI service for NasserNet (Python 3.11). It is the only layer that accesses 
 ```powershell
 cd C:\Users\zaidz\Desktop\web\NasserNet\backend
 Copy-Item .env.example .env
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
@@ -179,9 +180,9 @@ revenue excludes cancelled orders only.
 ## Tests and lint
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m pytest --cov
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m ruff format --check .
 ```
 
-Configuration is read from environment variables, falling back to `backend/.env`. On Vercel, set the same variables in the project settings and store the whole Firebase service-account JSON in `FIREBASE_CREDENTIALS_JSON` as a single-line string.
+Configuration is read from environment variables, falling back to `backend/.env`. Deployment (Vercel, or Docker on Render) and every variable are described in [docs/backend-deploy.md](../docs/backend-deploy.md); every endpoint is listed in [docs/api-endpoints.md](../docs/api-endpoints.md).

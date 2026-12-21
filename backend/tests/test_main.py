@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from typing import Any
 
 import pytest
 from fastapi import FastAPI, HTTPException
@@ -12,14 +13,16 @@ from app.main import APP_VERSION, create_app
 ALLOWED_ORIGIN = "https://shop.example.com"
 
 
-def _build_app() -> FastAPI:
+def _build_app(env: str = "development", **kwargs: Any) -> FastAPI:
+    """The app with test settings. ``development`` keeps the OpenAPI docs on, which
+    several tests read; pass another ``env`` to test production behaviour."""
     settings = Settings(
         _env_file=None,
-        env="test",
+        env=env,
         allowed_origins=[ALLOWED_ORIGIN],
         firebase_credentials_json=None,
     )
-    return create_app(settings)
+    return create_app(settings, **kwargs)
 
 
 @pytest.fixture
@@ -34,7 +37,7 @@ def test_health_check(client: TestClient) -> None:
     assert response.status_code == 200
     assert response.json() == {
         "status": "ok",
-        "environment": "test",
+        "environment": "development",
         "version": APP_VERSION,
     }
     assert response.headers["content-type"].startswith("application/json")

@@ -43,6 +43,10 @@ def submit_review(request: Request) -> dict[str, bool]:
     return {"submitted": True}
 
 
+def pong() -> dict[str, bool]:
+    return {"ping": True}
+
+
 def ping() -> dict[str, bool]:
     return {"pong": True}
 
@@ -63,6 +67,7 @@ def _app(*, trust_proxy_headers: bool = False) -> FastAPI:
     application.add_api_route("/_test/orders", create_order, methods=["POST"])
     application.add_api_route("/_test/reviews", submit_review, methods=["POST"])
     application.add_api_route("/_test/ping", ping, methods=["GET"])
+    application.add_api_route("/_test/pong", pong, methods=["GET"])
     application.add_api_route(
         "/_test/admin/stats",
         admin_stats,
@@ -146,10 +151,16 @@ def test_order_and_review_budgets_are_separate(client: TestClient) -> None:
 def test_general_limit_is_shared_across_public_routes(client: TestClient) -> None:
     for _ in range(60):
         assert client.get("/_test/ping").status_code == 200
-        assert client.get("/health").status_code == 200
+        assert client.get("/_test/pong").status_code == 200
 
     _assert_rate_limited(client.get("/_test/ping"), max_retry_after=60)
-    assert client.get("/health").status_code == 429
+    assert client.get("/_test/pong").status_code == 429
+
+
+def test_health_probes_are_never_rate_limited(client: TestClient) -> None:
+    for _ in range(125):
+        assert client.get("/health").status_code == 200
+    assert client.get("/_test/ping").status_code == 200  # health did not spend the budget
 
 
 def test_order_route_does_not_spend_the_general_budget(client: TestClient) -> None:

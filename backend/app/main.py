@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import AsyncIterator
+import time
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from http import HTTPStatus
 from typing import Any, Literal
@@ -15,6 +16,7 @@ from slowapi.errors import RateLimitExceeded
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import Settings, get_settings
+from app.core.firebase import ping_firestore
 from app.core.logging import RequestLoggingMiddleware, configure_logging
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import general_rate_limit, limiter, retry_after_seconds
@@ -47,6 +49,44 @@ class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
     environment: str
     version: str
+
+
+class ReadyResponse(BaseModel):
+    status: Literal["ready"] = "ready"
+    firestore: Literal["ok"] = "ok"
+
+
+READY_CACHE_SECONDS = 10.0
+
+
+class ReadinessProbe:
+    """Checks Firestore at most once per ``READY_CACHE_SECONDS`` (each check is a read)."""
+
+    def __init__(
+        self,
+        check: Callable[[], None],
+        *,
+        clock: Callable[[], float] = time.monotonic,
+        ttl: float = READY_CACHE_SECONDS,
+    ) -> None:
+        self._check = check
+        self._clock = clock
+        self._ttl = ttl
+        self._ready_until = 0.0
+
+    def is_ready(self) -> bool:
+        if self._clock() < self._ready_until:
+            return True
+        try:
+            self._check()
+        except Exception as exc:
+            logger.warning(
+                "Readiness check failed",
+                extra={"event": "not_ready", "error_type": type(exc).__name__},
+            )
+            return False
+        self._ready_until = self._clock() + self._ttl
+        return True
 
 
 def _error_response(
@@ -166,9 +206,14 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     )
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, *, readiness: ReadinessProbe | None = None
+) -> FastAPI:
     app_settings = settings or get_settings()
     configure_logging()
+    probe = readiness or ReadinessProbe(ping_firestore)
+    # Swagger UI, ReDoc and the OpenAPI schema exist only in development.
+    docs_enabled = app_settings.env == "development"
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -184,6 +229,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=APP_VERSION,
         description=API_DESCRIPTION,
         lifespan=lifespan,
+        docs_url="/docs" if docs_enabled else None,
+        redoc_url="/redoc" if docs_enabled else None,
+        openapi_url="/openapi.json" if docs_enabled else None,
         # Runs before each route's own dependencies, so a rate-limited caller is
         # turned away before any token check or database work.
         dependencies=[Depends(general_rate_limit)],
@@ -236,8 +284,29 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         tags=["system"],
         summary="Service health check",
     )
+    @limiter.exempt
     async def health_check() -> HealthResponse:
+        """Always fast: no database or network call. Use it for platform health checks."""
         return HealthResponse(environment=app_settings.env, version=APP_VERSION)
+
+    @application.get(
+        "/ready",
+        response_model=ReadyResponse,
+        tags=["system"],
+        summary="Readiness check (Firestore)",
+        responses={503: {"description": "Firestore is unreachable or not configured."}},
+    )
+    @limiter.exempt
+    def readiness_check(request: Request) -> Any:
+        """Reads one Firestore document, at most once every 10 seconds."""
+        if probe.is_ready():
+            return ReadyResponse()
+        return _error_response(
+            request,
+            status_code=503,
+            code="not_ready",
+            message="Firestore is not reachable.",
+        )
 
     return application
 

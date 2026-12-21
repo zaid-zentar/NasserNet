@@ -1,4 +1,5 @@
-# NasserNet backend dependencies — Python 3.11
+# NasserNet backend runtime dependencies (Python 3.11+). Installed by Vercel and the
+# Dockerfile. Tests and lint tools are in requirements-dev.txt.
 # Pinned for reproducible installs. Regenerate with `pip freeze` only when intentionally upgrading.
 
 # Web framework & server
@@ -16,9 +17,3 @@ python-dotenv==1.2.4
 firebase-admin==7.8.0
 cloudinary==1.48.0
 slowapi==0.1.10
-
-# Testing & linting
-pytest==9.2.0
-pytest-asyncio==1.5.0
-httpx2==2.18.1
-ruff==0.17.7
