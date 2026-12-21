@@ -76,36 +76,39 @@ export default function ContactPage() {
             </span>
           </a>
         </div>
-        <form
-          onSubmit={handleSubmit((v) => send.mutate(v))}
-          noValidate
-          className="flex flex-col gap-4 rounded-3xl border border-line p-5 sm:p-7"
-        >
-          <h2 className="font-display text-h3">{t('contact.formTitle')}</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t('contact.name')} error={err('name')}>
-              {(p) => <Input {...p} {...register('name')} autoComplete="name" />}
+        {/* The contact form needs a backend route that does not exist yet: WhatsApp then. */}
+        {api.features.contactForm && (
+          <form
+            onSubmit={handleSubmit((v) => send.mutate(v))}
+            noValidate
+            className="flex flex-col gap-4 rounded-3xl border border-line p-5 sm:p-7"
+          >
+            <h2 className="font-display text-h3">{t('contact.formTitle')}</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label={t('contact.name')} error={err('name')}>
+                {(p) => <Input {...p} {...register('name')} autoComplete="name" />}
+              </Field>
+              <Field label={t('contact.phone')} error={err('phone')}>
+                {(p) => (
+                  <Input
+                    {...p}
+                    {...register('phone')}
+                    type="tel"
+                    inputMode="tel"
+                    dir="ltr"
+                    autoComplete="tel"
+                  />
+                )}
+              </Field>
+            </div>
+            <Field label={t('contact.message')} error={err('message')}>
+              {(p) => <Textarea {...p} {...register('message')} rows={5} />}
             </Field>
-            <Field label={t('contact.phone')} error={err('phone')}>
-              {(p) => (
-                <Input
-                  {...p}
-                  {...register('phone')}
-                  type="tel"
-                  inputMode="tel"
-                  dir="ltr"
-                  autoComplete="tel"
-                />
-              )}
-            </Field>
-          </div>
-          <Field label={t('contact.message')} error={err('message')}>
-            {(p) => <Textarea {...p} {...register('message')} rows={5} />}
-          </Field>
-          <Button type="submit" size="lg" loading={send.isPending} className="self-start">
-            {send.isPending ? t('contact.sending') : t('contact.send')}
-          </Button>
-        </form>
+            <Button type="submit" size="lg" loading={send.isPending} className="self-start">
+              {send.isPending ? t('contact.sending') : t('contact.send')}
+            </Button>
+          </form>
+        )}
       </div>
     </Container>
   )

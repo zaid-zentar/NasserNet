@@ -25,9 +25,34 @@ const db = {
 const latency = (min = 180, max = 420) =>
   import.meta.env.MODE === 'test' ? Promise.resolve() : sleep(min + Math.random() * (max - min))
 
-const SESSION_KEY = 'nn-mock-admin'
+function ordersCsv(orders: Order[]): Blob {
+  const cell = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`
+  const rows = [
+    ['publicCode', 'createdAt', 'status', 'fullName', 'phone', 'city', 'total'],
+    ...orders.map((o) => [
+      o.publicCode,
+      o.createdAt,
+      o.status,
+      o.customer.fullName,
+      o.customer.phone,
+      o.customer.city,
+      o.total,
+    ]),
+  ]
+  return new Blob(['\uFEFF' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], {
+    type: 'text/csv;charset=utf-8',
+  })
+}
 
 export const mockApi: Api = {
+  features: {
+    trackOrder: true,
+    contactForm: true,
+    reviewPhotos: true,
+    blacklist: true,
+    productExtras: true,
+    callLog: true,
+  },
   async getSettings() {
     await latency(60, 120)
     return structuredClone(db.settings)
@@ -44,7 +69,7 @@ export const mockApi: Api = {
     await latency()
     const p = db.products.find((x) => x.slug === slug && x.isActive)
     if (!p) throw new ApiError('not_found')
-    p.views += 1
+    p.views = (p.views ?? 0) + 1
     return structuredClone(p)
   },
   async getProductsByIds(ids) {
@@ -63,7 +88,7 @@ export const mockApi: Api = {
   },
   async submitReview(input) {
     await latency(400, 700)
-    const phone = normalizeMoroccanPhone(input.phone)
+    const phone = normalizeMoroccanPhone(input.phone ?? '')
     const review: Review = {
       id: `r-${Date.now()}`,
       productId: input.productId,
@@ -81,7 +106,6 @@ export const mockApi: Api = {
       createdAt: new Date().toISOString(),
     }
     db.reviews.unshift(review)
-    return structuredClone(review)
   },
   async uploadReviewPhoto(file) {
     await latency(500, 900)
@@ -95,7 +119,8 @@ export const mockApi: Api = {
     await latency(500, 900)
     const items = input.items.map((it) => {
       const p = db.products.find((x) => x.id === it.productId)
-      if (!p || p.stock < it.qty) throw new ApiError('invalid', 'out_of_stock')
+      if (!p || p.stock < it.qty)
+        throw new ApiError('invalid', 'out_of_stock', { reason: 'out_of_stock', status: 409 })
       return {
         productId: p.id,
         title: p.title,
@@ -152,19 +177,6 @@ export const mockApi: Api = {
   },
 
   admin: {
-    async login(email, password) {
-      await latency(400, 700)
-      if (!email.includes('@') || password.length < 6) throw new ApiError('unauthorized')
-      sessionStorage.setItem(SESSION_KEY, email)
-      return { email }
-    },
-    async logout() {
-      sessionStorage.removeItem(SESSION_KEY)
-    },
-    async session() {
-      const email = sessionStorage.getItem(SESSION_KEY)
-      return email ? { email } : null
-    },
     async orders({ status, search }) {
       await latency()
       return db.orders.filter((o) => {
@@ -177,6 +189,26 @@ export const mockApi: Api = {
         }
         return true
       })
+    },
+    async exportOrders(q) {
+      return ordersCsv(await mockApi.admin.orders(q))
+    },
+    async newOrders(since) {
+      await latency(60, 120)
+      const newer = db.orders
+        .filter((o) => o.createdAt > since)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      return {
+        count: newer.length,
+        latest: newer.slice(0, 5).map((o) => ({
+          id: o.id,
+          publicCode: o.publicCode,
+          customerName: o.customer.fullName,
+          total: o.total,
+          createdAt: o.createdAt,
+        })),
+        serverTime: new Date().toISOString(),
+      }
     },
     async updateOrder(id, patch) {
       await latency(200, 400)
@@ -272,8 +304,12 @@ export const mockApi: Api = {
       await latency()
       db.products = db.products.filter((p) => p.id !== id)
     },
-    async uploadImage(file) {
-      await latency(600, 1000)
+    async uploadImage(file, onProgress) {
+      for (const step of [0.25, 0.5, 0.75]) {
+        await latency(150, 250)
+        onProgress?.(step)
+      }
+      onProgress?.(1)
       // The real backend uploads to Cloudinary; the mock keeps a local object URL.
       return URL.createObjectURL(file)
     },
@@ -307,6 +343,10 @@ export const mockApi: Api = {
       await latency(150, 300)
       const r = db.reviews.find((x) => x.id === id)
       if (r) r.status = status
+    },
+    async settings() {
+      await latency(100, 200)
+      return structuredClone(db.settings)
     },
     async updateSettings(body) {
       await latency(300, 500)

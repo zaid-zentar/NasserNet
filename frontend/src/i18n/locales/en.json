@@ -272,7 +272,7 @@
       "fullName": "Enter your first and last name",
       "phone": "Enter a Moroccan mobile number, e.g. 0612345678",
       "city": "Choose a city",
-      "address": "Enter the delivery address (at least 8 characters)",
+      "address": "Enter the delivery address (at least 10 characters)",
       "failed": "The order was not placed. Check your connection and try again.",
       "stock": "One of the products is no longer in stock. Update your cart and try again."
     }
@@ -319,7 +319,9 @@
       "postponed": "We will call you on the day you chose to deliver your order.",
       "returned": "This parcel came back to us. Contact us if you still want it."
     },
-    "items": "Items"
+    "items": "Items",
+    "byWhatsapp": "Online tracking is coming soon. Send us your order code on WhatsApp and we will tell you where your parcel is.",
+    "whatsappText": "Hello, I would like to know where my order {{code}} is."
   },
   "about": {
     "title": "About NasserNet",
@@ -448,7 +450,9 @@
     "analytics": "Analytics",
     "analyticsText": "Anonymous product views and clicks.",
     "always": "Always on",
-    "saved": "Cookie choices saved"
+    "saved": "Cookie choices saved",
+    "functional": "Functional",
+    "functionalText": "Remembers an anonymous session between visits."
   },
   "notFound": {
     "title": "This page does not exist",
@@ -460,7 +464,24 @@
     "text": "Check your connection and try again.",
     "unavailable": "The store is temporarily unavailable. Try again in a moment.",
     "boundary": "This page hit an error. Reload to try again.",
-    "reload": "Reload page"
+    "reload": "Reload page",
+    "reason": {
+      "out_of_stock": "One of the products is no longer in stock in that quantity. Update your cart and try again.",
+      "duplicate_order": "This order was already placed a moment ago. We will call you to confirm it.",
+      "product_unavailable": "A product in your cart is no longer available. Remove it and try again.",
+      "invalid_phone": "Enter a Moroccan mobile number, e.g. 0612345678.",
+      "validation": "Some details are not valid. Check the form and try again.",
+      "too_many_requests": "Too many attempts in a short time. Wait a few minutes and try again.",
+      "not_found": "We could not find what you are looking for.",
+      "unauthorized": "Your session has ended. Sign in again.",
+      "forbidden": "This account is not allowed to do that.",
+      "conflict": "This change clashes with existing data. Refresh and try again.",
+      "server_unavailable": "The store is temporarily unavailable. Try again in a moment.",
+      "network": "No connection. Check your internet and try again.",
+      "timeout": "The server took too long to answer. Try again.",
+      "not_supported": "This is not available yet.",
+      "unknown": "Something went wrong. Try again in a moment."
+    }
   },
   "footer": {
     "tagline": "Online shopping across Morocco, paid in cash on delivery.",
@@ -498,7 +519,9 @@
       "error": "Email or password is incorrect.",
       "mockHint": "Demo mode: any email and a password of 6+ characters works.",
       "notAdmin": "This account does not have admin access.",
-      "unavailable": "Sign-in is not available. Check the Firebase settings."
+      "unavailable": "Sign-in is not available. Check the Firebase settings.",
+      "expired": "Your session has ended. Sign in again.",
+      "tooMany": "Too many sign-in attempts. Wait a few minutes and try again."
     },
     "logout": "Sign out",
     "nav": {
@@ -541,7 +564,8 @@
       "call": "Call",
       "open": "Open order {{code}}",
       "source": "Source",
-      "flaggedOnly": "Flagged only"
+      "flaggedOnly": "Flagged only",
+      "export": "Export CSV"
     },
     "products": {
       "new": "New product",
@@ -565,7 +589,7 @@
       "titleField": "Title",
       "descriptionField": "Description",
       "slug": "URL slug",
-      "slugHint": "Lowercase letters, numbers and dashes.",
+      "slugHint": "Lowercase letters, numbers and dashes. Leave empty to make one from the French title.",
       "category": "Category",
       "pricing": "Price and stock",
       "priceBefore": "Original price (MAD)",
@@ -588,9 +612,12 @@
         "slug": "Use lowercase letters, numbers and dashes",
         "priceAfter": "Must be lower than or equal to the original price",
         "number": "Enter a whole number",
-        "fileType": "Only JPG, PNG or WebP",
-        "fileSize": "Image larger than 5 MB"
-      }
+        "fileType": "{{name}}: only JPG, PNG or WebP images",
+        "fileSize": "{{name}}: larger than 5 MB",
+        "tooMany": "At most {{max}} images per product",
+        "uploadFailed": "{{name}} was not uploaded: {{reason}}"
+      },
+      "uploadingFile": "Uploading {{name}}"
     },
     "categories": {
       "new": "New category",
@@ -736,6 +763,17 @@
       "hint": "Up to 3 products suggested with this one. Empty: related products are used.",
       "choose": "Choose a product",
       "remove": "Remove {{name}}"
+    },
+    "denied": {
+      "title": "Not authorized",
+      "text": "{{email}} is signed in but does not have admin access. Ask the store owner to grant it, or sign in with another account."
+    },
+    "newOrders": {
+      "one": "New order {{code}} from {{name}} ({{total}})",
+      "many": "{{count}} new orders",
+      "mute": "Mute the new-order sound",
+      "unmute": "Turn the new-order sound on",
+      "badge": "New"
     }
   },
   "wishlist": {

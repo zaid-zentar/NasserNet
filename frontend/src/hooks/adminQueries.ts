@@ -5,16 +5,25 @@ import { api } from '@/lib/api'
 import { phoneHistories, phoneKey, riskFlags } from '@/lib/codStats'
 import type { Order } from '@/lib/types'
 
-/** Every order, shared by the dashboard, orders list, call queue and blacklist. */
+/**
+ * Every order, shared by the dashboard, orders list, call queue and blacklist.
+ * Not polled: NewOrderWatcher refreshes it when the summary reports a new order,
+ * so an idle admin tab does not re-read every order each minute.
+ */
 export const useAdminOrders = () =>
   useQuery({
     queryKey: ['admin', 'orders', 'all', ''],
     queryFn: () => api.admin.orders({}),
-    refetchInterval: 60_000,
+    staleTime: 60_000,
   })
 
 export const useBlacklist = () =>
-  useQuery({ queryKey: ['admin', 'blacklist'], queryFn: () => api.admin.blacklist() })
+  useQuery({
+    queryKey: ['admin', 'blacklist'],
+    queryFn: () => api.admin.blacklist(),
+    enabled: api.features.blacklist,
+    staleTime: 5 * 60_000,
+  })
 
 /** Phone histories and fraud flags built from the real orders and blacklist. */
 export function useRisk() {
@@ -31,7 +40,7 @@ export function useRisk() {
       historyFor: (order: Order) => histories.get(phoneKey(order.customer.phone)),
       flagsFor: (order: Order) =>
         riskFlags(order, histories.get(phoneKey(order.customer.phone)), blacklisted),
-      blacklistUnavailable: blacklist.isError,
+      blacklistUnavailable: blacklist.isError || !api.features.blacklist,
     }
   }, [orders.data, blacklist.data, blacklist.isError])
 }

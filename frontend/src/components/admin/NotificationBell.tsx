@@ -1,14 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
-import { Bell, MessageSquare, PackageMinus, ShoppingCart } from 'lucide-react'
+import { Bell, MessageSquare, PackageMinus, ShoppingCart, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
-import { useAdminOrders } from '@/hooks/adminQueries'
 import { useLang } from '@/hooks/useLang'
 import { api, type AdminNotification } from '@/lib/api'
 import { formatDate, pick } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
+import { newOrders, useNewOrders } from '@/store/newOrdersStore'
 
 const icons = { order: ShoppingCart, review: MessageSquare, stock: PackageMinus }
 const SEEN_KEY = 'nn-admin-notifications-seen'
@@ -28,29 +28,28 @@ export function NotificationBell() {
   const [open, setOpen] = useState(false)
   const [seen, setSeen] = useState(readSeen)
   const root = useRef<HTMLDivElement>(null)
-  // Built from the real admin data: new orders, reviews to moderate, low stock.
-  const orders = useAdminOrders()
+  // New orders come from the 15-second summary poll (NewOrderWatcher); reviews
+  // to moderate and low stock from the admin lists.
+  const fresh = useNewOrders()
   const reviews = useQuery({
     queryKey: ['admin', 'reviews', 'pending'],
     queryFn: () => api.admin.reviews('pending'),
-    refetchInterval: 60_000,
+    staleTime: 60_000,
   })
   const products = useQuery({
     queryKey: ['admin', 'products', '', ''],
     queryFn: () => api.admin.products({}),
+    staleTime: 60_000,
   })
   const data = useMemo<AdminNotification[]>(() => {
     const list: Omit<AdminNotification, 'read'>[] = [
-      ...(orders.data ?? [])
-        .filter((o) => o.status === 'new')
-        .slice(0, 6)
-        .map((o) => ({
-          id: `o-${o.id}`,
-          kind: 'order' as const,
-          refId: o.id,
-          title: o.publicCode,
-          createdAt: o.createdAt,
-        })),
+      ...fresh.unseen.slice(0, 6).map((o) => ({
+        id: `o-${o.id}`,
+        kind: 'order' as const,
+        refId: o.id,
+        title: `${o.publicCode} (${o.customerName})`,
+        createdAt: o.createdAt,
+      })),
       ...(reviews.data ?? []).slice(0, 4).map((r) => ({
         id: `r-${r.id}`,
         kind: 'review' as const,
@@ -70,17 +69,21 @@ export function NotificationBell() {
         })),
     ]
     return list
-      .map((n) => ({ ...n, read: Date.parse(n.createdAt) <= seen }))
+      .map((n) => ({ ...n, read: n.kind !== 'order' && Date.parse(n.createdAt) <= seen }))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  }, [orders.data, reviews.data, products.data, seen, lang])
+  }, [fresh.unseen, reviews.data, products.data, seen, lang])
   const markRead = {
     mutate: () => {
       const now = Date.now()
       localStorage.setItem(SEEN_KEY, String(now))
       setSeen(now)
+      newOrders.markSeen()
     },
   }
-  const unread = data.filter((n) => !n.read).length
+  // Every order that arrived counts, even past the few listed.
+  const unread =
+    data.filter((n) => !n.read && n.kind !== 'order').length +
+    Math.max(fresh.unseenCount, fresh.unseen.length)
 
   useEffect(() => {
     if (!open) return
@@ -95,9 +98,24 @@ export function NotificationBell() {
   }, [open])
 
   return (
-    <div ref={root} className="relative">
+    <div ref={root} className="relative flex items-center">
       <button
         type="button"
+        onClick={newOrders.toggleMuted}
+        aria-pressed={fresh.muted}
+        aria-label={fresh.muted ? t('admin.newOrders.unmute') : t('admin.newOrders.mute')}
+        title={fresh.muted ? t('admin.newOrders.unmute') : t('admin.newOrders.mute')}
+        className="grid size-10 place-items-center rounded-full hover:bg-mist"
+      >
+        {fresh.muted ? (
+          <VolumeX className="size-5 text-muted" aria-hidden />
+        ) : (
+          <Volume2 className="size-5" aria-hidden />
+        )}
+      </button>
+      <button
+        type="button"
+        data-testid="notification-bell"
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={t('admin.notifications.open', { count: unread })}
@@ -106,7 +124,10 @@ export function NotificationBell() {
       >
         <Bell className="size-5" aria-hidden />
         {unread > 0 && (
-          <span className="tabular absolute end-1 top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-sale-600 px-1 text-[0.65rem] font-semibold text-white ring-2 ring-surface">
+          <span
+            data-testid="notification-count"
+            className="tabular absolute end-1 top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-sale-600 px-1 text-[0.65rem] font-semibold text-white ring-2 ring-surface"
+          >
             {unread}
           </span>
         )}
@@ -139,6 +160,7 @@ export function NotificationBell() {
                     type="button"
                     onClick={() => {
                       setOpen(false)
+                      if (n.kind === 'order') newOrders.markSeen()
                       navigate(targets[n.kind])
                     }}
                     className={cn(

@@ -272,7 +272,7 @@
       "fullName": "Indiquez votre prénom et votre nom",
       "phone": "Indiquez un numéro mobile marocain, ex. 0612345678",
       "city": "Choisissez une ville",
-      "address": "Indiquez l’adresse de livraison (8 caractères minimum)",
+      "address": "Indiquez l’adresse de livraison (10 caractères minimum)",
       "failed": "La commande n’a pas été envoyée. Vérifiez votre connexion et réessayez.",
       "stock": "Un des produits n’est plus en stock. Mettez à jour votre panier et réessayez."
     }
@@ -319,7 +319,9 @@
       "postponed": "Nous vous appellerons le jour choisi pour livrer votre commande.",
       "returned": "Ce colis nous est revenu. Contactez-nous si vous le voulez toujours."
     },
-    "items": "Articles"
+    "items": "Articles",
+    "byWhatsapp": "Le suivi en ligne arrive bientôt. Envoyez-nous votre numéro de commande sur WhatsApp et nous vous dirons où se trouve votre colis.",
+    "whatsappText": "Bonjour, je voudrais savoir où en est ma commande {{code}}."
   },
   "about": {
     "title": "À propos de NasserNet",
@@ -448,7 +450,9 @@
     "analytics": "Mesure d’audience",
     "analyticsText": "Consultations et clics produits, anonymes.",
     "always": "Toujours actifs",
-    "saved": "Choix des cookies enregistrés"
+    "saved": "Choix des cookies enregistrés",
+    "functional": "Fonctionnels",
+    "functionalText": "Mémorisent une session anonyme d’une visite à l’autre."
   },
   "notFound": {
     "title": "Cette page n’existe pas",
@@ -460,7 +464,24 @@
     "text": "Vérifiez votre connexion et réessayez.",
     "unavailable": "La boutique est momentanément indisponible. Réessayez dans un instant.",
     "boundary": "Cette page a rencontré une erreur. Rechargez pour réessayer.",
-    "reload": "Recharger la page"
+    "reload": "Recharger la page",
+    "reason": {
+      "out_of_stock": "Un des produits n’est plus en stock dans cette quantité. Modifiez votre panier et réessayez.",
+      "duplicate_order": "Cette commande vient déjà d’être passée. Nous vous appellerons pour la confirmer.",
+      "product_unavailable": "Un produit de votre panier n’est plus disponible. Retirez-le et réessayez.",
+      "invalid_phone": "Saisissez un numéro de mobile marocain, par exemple 0612345678.",
+      "validation": "Certaines informations ne sont pas valides. Vérifiez le formulaire et réessayez.",
+      "too_many_requests": "Trop de tentatives en peu de temps. Patientez quelques minutes puis réessayez.",
+      "not_found": "Nous n’avons pas trouvé ce que vous cherchez.",
+      "unauthorized": "Votre session a expiré. Reconnectez-vous.",
+      "forbidden": "Ce compte n’a pas le droit de faire cela.",
+      "conflict": "Cette modification entre en conflit avec des données existantes. Actualisez et réessayez.",
+      "server_unavailable": "La boutique est momentanément indisponible. Réessayez dans un instant.",
+      "network": "Pas de connexion. Vérifiez votre internet et réessayez.",
+      "timeout": "Le serveur a mis trop de temps à répondre. Réessayez.",
+      "not_supported": "Ce n’est pas encore disponible.",
+      "unknown": "Une erreur est survenue. Réessayez dans un instant."
+    }
   },
   "footer": {
     "tagline": "Vos achats en ligne partout au Maroc, payés à la livraison.",
@@ -498,7 +519,9 @@
       "error": "E-mail ou mot de passe incorrect.",
       "mockHint": "Mode démo : n’importe quel e-mail et un mot de passe de 6 caractères ou plus.",
       "notAdmin": "Ce compte n’a pas d’accès administrateur.",
-      "unavailable": "Connexion indisponible. Vérifiez la configuration Firebase."
+      "unavailable": "Connexion indisponible. Vérifiez la configuration Firebase.",
+      "expired": "Votre session a expiré. Reconnectez-vous.",
+      "tooMany": "Trop de tentatives de connexion. Patientez quelques minutes puis réessayez."
     },
     "logout": "Se déconnecter",
     "nav": {
@@ -541,7 +564,8 @@
       "call": "Appeler",
       "open": "Ouvrir la commande {{code}}",
       "source": "Source",
-      "flaggedOnly": "Signalées uniquement"
+      "flaggedOnly": "Signalées uniquement",
+      "export": "Exporter en CSV"
     },
     "products": {
       "new": "Nouveau produit",
@@ -565,7 +589,7 @@
       "titleField": "Titre",
       "descriptionField": "Description",
       "slug": "Slug d’URL",
-      "slugHint": "Minuscules, chiffres et tirets.",
+      "slugHint": "Minuscules, chiffres et tirets. Laissez vide pour le créer à partir du titre français.",
       "category": "Catégorie",
       "pricing": "Prix et stock",
       "priceBefore": "Prix d’origine (MAD)",
@@ -588,9 +612,12 @@
         "slug": "Minuscules, chiffres et tirets uniquement",
         "priceAfter": "Doit être inférieur ou égal au prix d’origine",
         "number": "Indiquez un nombre entier",
-        "fileType": "JPG, PNG ou WebP uniquement",
-        "fileSize": "Image de plus de 5 Mo"
-      }
+        "fileType": "{{name}} : images JPG, PNG ou WebP uniquement",
+        "fileSize": "{{name}} : plus de 5 Mo",
+        "tooMany": "{{max}} images maximum par produit",
+        "uploadFailed": "{{name}} n’a pas été envoyée : {{reason}}"
+      },
+      "uploadingFile": "Envoi de {{name}}"
     },
     "categories": {
       "new": "Nouvelle catégorie",
@@ -736,6 +763,17 @@
       "hint": "Jusqu’à 3 produits proposés avec celui-ci. Vide : produits similaires.",
       "choose": "Choisir un produit",
       "remove": "Retirer {{name}}"
+    },
+    "denied": {
+      "title": "Accès refusé",
+      "text": "{{email}} est connecté mais n’a pas l’accès administrateur. Demandez-le au responsable de la boutique ou connectez-vous avec un autre compte."
+    },
+    "newOrders": {
+      "one": "Nouvelle commande {{code}} de {{name}} ({{total}})",
+      "many": "{{count}} nouvelles commandes",
+      "mute": "Couper le son des nouvelles commandes",
+      "unmute": "Activer le son des nouvelles commandes",
+      "badge": "Nouveau"
     }
   },
   "wishlist": {

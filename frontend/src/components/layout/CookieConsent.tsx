@@ -7,22 +7,46 @@ import toast from 'react-hot-toast'
 
 import { Button } from '@/components/ui/Button'
 import { Sheet } from '@/components/ui/Sheet'
+import { readConsent, saveConsent } from '@/lib/consent'
 import { ui, usePanel } from '@/store/uiStore'
 
-const KEY = 'nn-consent-v1'
-type Consent = { analytics: boolean; at: string }
+type Choice = { analytics: boolean; functional: boolean }
+const ALL: Choice = { analytics: true, functional: true }
+const NONE: Choice = { analytics: false, functional: false }
 
-function readConsent(): Consent | null {
-  try {
-    const raw = localStorage.getItem(KEY)
-    return raw ? (JSON.parse(raw) as Consent) : null
-  } catch {
-    return null
-  }
-}
-
-function saveConsent(analytics: boolean) {
-  localStorage.setItem(KEY, JSON.stringify({ analytics, at: new Date().toISOString() }))
+function Toggle({
+  title,
+  text,
+  checked,
+  onChange,
+  name,
+}: {
+  title: string
+  text: string
+  checked: boolean
+  onChange: (v: boolean) => void
+  name: string
+}) {
+  return (
+    <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-line p-4">
+      <span>
+        <span className="block font-semibold">{title}</span>
+        <span className="block text-sm text-muted">{text}</span>
+      </span>
+      <input
+        type="checkbox"
+        role="switch"
+        name={name}
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="peer sr-only"
+      />
+      <span
+        aria-hidden
+        className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-line-strong transition-colors peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
+      />
+    </label>
+  )
 }
 
 export function CookieConsent() {
@@ -32,16 +56,19 @@ export function CookieConsent() {
   // Shown on first render (not after a delay): a late-appearing banner would
   // become the page's largest paint and hurt LCP.
   const [visible, setVisible] = useState(() => readConsent() === null)
-  const [analytics, setAnalytics] = useState(false)
+  const [choice, setChoice] = useState<Choice>(NONE)
 
-  // Reset the toggle to the stored choice each time the settings open.
+  // Reset the toggles to the stored choice each time the settings open.
   const [wasOpen, setWasOpen] = useState(settingsOpen)
   if (wasOpen !== settingsOpen) {
     setWasOpen(settingsOpen)
-    if (settingsOpen) setAnalytics(readConsent()?.analytics ?? false)
+    if (settingsOpen) {
+      const stored = readConsent()
+      setChoice(stored ? { analytics: stored.analytics, functional: stored.functional } : NONE)
+    }
   }
 
-  const decide = (value: boolean) => {
+  const decide = (value: Choice) => {
     saveConsent(value)
     setVisible(false)
     ui.close()
@@ -79,11 +106,16 @@ export function CookieConsent() {
                 </div>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2 md:flex-col">
-                <Button size="sm" onClick={() => decide(true)}>
+                <Button size="sm" onClick={() => decide(ALL)} data-testid="cookies-accept">
                   {t('cookies.accept')}
                 </Button>
                 <div className="flex gap-2">
-                  <Button size="sm" variant="secondary" onClick={() => decide(false)}>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => decide(NONE)}
+                    data-testid="cookies-reject"
+                  >
                     {t('cookies.reject')}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => ui.open('cookies')}>
@@ -103,10 +135,10 @@ export function CookieConsent() {
         title={t('cookies.settings')}
         footer={
           <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="secondary" onClick={() => decide(false)}>
+            <Button variant="secondary" onClick={() => decide(NONE)}>
               {t('cookies.reject')}
             </Button>
-            <Button onClick={() => decide(analytics)}>{t('cookies.save')}</Button>
+            <Button onClick={() => decide(choice)}>{t('cookies.save')}</Button>
           </div>
         }
       >
@@ -121,23 +153,20 @@ export function CookieConsent() {
               {t('cookies.always')}
             </span>
           </div>
-          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-line p-4">
-            <span>
-              <span className="block font-semibold">{t('cookies.analytics')}</span>
-              <span className="block text-sm text-muted">{t('cookies.analyticsText')}</span>
-            </span>
-            <input
-              type="checkbox"
-              role="switch"
-              checked={analytics}
-              onChange={(e) => setAnalytics(e.target.checked)}
-              className="peer sr-only"
-            />
-            <span
-              aria-hidden
-              className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-line-strong transition-colors peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
-            />
-          </label>
+          <Toggle
+            name="functional"
+            title={t('cookies.functional')}
+            text={t('cookies.functionalText')}
+            checked={choice.functional}
+            onChange={(functional) => setChoice((c) => ({ ...c, functional }))}
+          />
+          <Toggle
+            name="analytics"
+            title={t('cookies.analytics')}
+            text={t('cookies.analyticsText')}
+            checked={choice.analytics}
+            onChange={(analytics) => setChoice((c) => ({ ...c, analytics }))}
+          />
         </div>
       </Sheet>
     </>

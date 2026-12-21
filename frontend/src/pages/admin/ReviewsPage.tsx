@@ -71,7 +71,7 @@ export default function ReviewsPage() {
                     <span className="font-semibold">{r.authorName}</span>
                     <Stars value={r.rating} />
                     <span className="text-caption text-muted">{formatDate(r.createdAt, lang)}</span>
-                    {r.verifiedBuyer ? (
+                    {!api.features.reviewPhotos ? null : r.verifiedBuyer ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-mint-50 px-2 py-0.5 text-caption font-medium text-mint-700">
                         <BadgeCheck className="size-3.5" aria-hidden />
                         {t('product.verified')}

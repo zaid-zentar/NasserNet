@@ -1,4 +1,3 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Ban,
   ExternalLink,
@@ -14,10 +13,13 @@ import {
 } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 
+import { NewOrderWatcher } from '@/components/admin/NewOrderWatcher'
 import { NotificationBell } from '@/components/admin/NotificationBell'
+import { useAuth } from '@/components/auth/context'
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
 import { Logo } from '@/components/layout/Logo'
 import { IconButton } from '@/components/ui/Button'
@@ -30,7 +32,8 @@ const NAV: { to: string; key: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/admin', key: 'dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/orders', key: 'orders', icon: ShoppingCart },
   { to: '/admin/calls', key: 'calls', icon: PhoneCall },
-  { to: '/admin/blacklist', key: 'blacklist', icon: Ban },
+  // The phone blacklist needs a backend route that does not exist yet.
+  ...(api.features.blacklist ? [{ to: '/admin/blacklist', key: 'blacklist', icon: Ban }] : []),
   { to: '/admin/products', key: 'products', icon: Package },
   { to: '/admin/categories', key: 'categories', icon: FolderTree },
   { to: '/admin/reviews', key: 'reviews', icon: MessageSquare },
@@ -64,15 +67,19 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export default function AdminLayout() {
+  return (
+    <ProtectedRoute>
+      <AdminShell />
+    </ProtectedRoute>
+  )
+}
+
+function AdminShell() {
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const location = useLocation()
-  const qc = useQueryClient()
+  const { state, signOut } = useAuth()
+  const email = state.status === 'signedIn' ? state.email : ''
   const [menu, setMenu] = useState(false)
-  const { data: session, isLoading } = useQuery({
-    queryKey: ['admin', 'session'],
-    queryFn: () => api.admin.session(),
-  })
 
   const [lastPath, setLastPath] = useState(location.pathname)
   if (lastPath !== location.pathname) {
@@ -80,19 +87,8 @@ export default function AdminLayout() {
     setMenu(false)
   }
 
-  if (isLoading)
-    return (
-      <div className="grid min-h-dvh place-items-center">
-        <Skeleton className="h-10 w-40" />
-      </div>
-    )
-  if (!session) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />
-
-  const logout = async () => {
-    await api.admin.logout()
-    qc.removeQueries({ queryKey: ['admin'] })
-    navigate('/admin/login', { replace: true })
-  }
+  // Signing out sets the session to signed out; ProtectedRoute then redirects.
+  const logout = () => void signOut()
 
   const current = NAV.find((n) =>
     n.end ? location.pathname === n.to : location.pathname.startsWith(n.to),
@@ -129,7 +125,7 @@ export default function AdminLayout() {
             <LogOut className="size-4 flip-rtl" aria-hidden />
             {t('admin.logout')}
           </button>
-          <p className="truncate px-3 pt-2 text-caption text-subtle">{session.email}</p>
+          <p className="truncate px-3 pt-2 text-caption text-subtle">{email}</p>
         </div>
       </aside>
 
@@ -157,6 +153,7 @@ export default function AdminLayout() {
         </main>
       </div>
 
+      <NewOrderWatcher />
       <Sheet open={menu} onClose={() => setMenu(false)} side="start" title={<Logo />}>
         <nav aria-label={t('admin.title')} className="p-4">
           <NavList onNavigate={() => setMenu(false)} />
