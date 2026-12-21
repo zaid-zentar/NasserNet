@@ -1,4 +1,4 @@
-"""Product catalog: public storefront reads and admin management.
+"""Product catalog: public storefront reads (``/api/products``) and admin management.
 
 Handlers are plain ``def`` so FastAPI runs the blocking Firestore calls in its
 thread pool instead of on the event loop.
@@ -8,18 +8,36 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, Query, status
 
 from app.core.security import require_admin
-from app.repositories import ProductSort
-from app.routers.deps import ProductServiceDep
-from app.schemas import Page, Product, ProductCreate, ProductUpdate
+from app.routers.deps import CatalogServiceDep, ProductServiceDep, public_cache
+from app.schemas import (
+    Language,
+    Page,
+    Product,
+    ProductActiveUpdate,
+    ProductCreate,
+    ProductDeleted,
+    ProductDetail,
+    ProductReplace,
+    ProductUpdate,
+    PublicProduct,
+)
+from app.services import CatalogFilters, CatalogSort
+from app.services.catalog import DEFAULT_PAGE_SIZE, MAX_SEARCH_LENGTH
+from app.services.catalog import MAX_PAGE_SIZE as CATALOG_MAX_PAGE_SIZE
 from app.services.products import MAX_PAGE_SIZE
 
 Limit = Annotated[int, Query(ge=1, le=MAX_PAGE_SIZE, description="Page size.")]
 Cursor = Annotated[str | None, Query(description="`nextCursor` from the previous page.")]
+Price = Annotated[int | None, Query(ge=0, description="Price in integer MAD (priceAfter).")]
 
-router = APIRouter(prefix="/products", tags=["products"])
+router = APIRouter(
+    prefix="/products",
+    tags=["products"],
+    dependencies=[Depends(public_cache)],
+)
 admin_router = APIRouter(
     prefix="/admin/products",
     tags=["admin: products"],
@@ -27,29 +45,53 @@ admin_router = APIRouter(
 )
 
 
-@router.get("", response_model=Page[Product], summary="List active products")
+@router.get("", response_model=Page[PublicProduct], summary="List active products")
 def list_products(
-    service: ProductServiceDep,
+    service: CatalogServiceDep,
     category: Annotated[str | None, Query(description="Category slug.")] = None,
-    featured: Annotated[bool | None, Query(description="Only featured products.")] = None,
-    sort: ProductSort = ProductSort.NEWEST,
-    limit: Limit = 20,
+    min_price: Price = None,
+    max_price: Price = None,
+    in_stock: Annotated[bool | None, Query(description="true: stock > 0.")] = None,
+    on_sale: Annotated[bool | None, Query(description="true: priceAfter < priceBefore.")] = None,
+    featured: bool | None = None,
+    q: Annotated[
+        str | None,
+        Query(max_length=MAX_SEARCH_LENGTH, description="Words to find in the title."),
+    ] = None,
+    lang: Annotated[Language, Query(description="Language of the title to search.")] = "fr",
+    sort: CatalogSort = CatalogSort.NEWEST,
+    limit: Annotated[
+        int, Query(ge=1, le=CATALOG_MAX_PAGE_SIZE, description="Page size.")
+    ] = DEFAULT_PAGE_SIZE,
     cursor: Cursor = None,
-) -> Page[Product]:
-    """Active products, newest first by default.
+) -> Page[PublicProduct]:
+    """Active products with any combination of filters, one sort and a title search.
 
-    Supported combinations (each backed by a Firestore index): any sort with no
-    filter; `category` with `newest`, `price_asc` or `price_desc`; `featured` with
-    `newest`. Other combinations return 400.
+    Search ignores case, accents and Arabic diacritics, and every word must appear in
+    the product title in `lang`. Pass `nextCursor` back as `cursor` with the same
+    `sort` to get the next page; it is `null` on the last page.
     """
-    return service.list_public(
-        category_slug=category, featured=featured, sort=sort, limit=limit, cursor=cursor
+    filters = CatalogFilters(
+        category_slug=category,
+        min_price=min_price,
+        max_price=max_price,
+        in_stock=in_stock,
+        on_sale=on_sale,
+        featured=featured,
+        search=q.strip() or None if q else None,
+        lang=lang,
     )
+    return service.list_products(filters, sort=sort, limit=limit, cursor=cursor)
 
 
-@router.get("/{slug}", response_model=Product, summary="Get an active product by slug")
-def get_product(slug: str, service: ProductServiceDep) -> Product:
-    return service.get_public_by_slug(slug)
+@router.get(
+    "/{slug}",
+    response_model=ProductDetail,
+    summary="Get an active product by slug, with related products",
+)
+def get_product(slug: str, service: CatalogServiceDep) -> ProductDetail:
+    """Inactive and unknown products are both a 404."""
+    return service.get_product_detail(slug)
 
 
 @admin_router.get("", response_model=Page[Product], summary="List all products")
@@ -81,20 +123,34 @@ def admin_get_product(product_id: str, service: ProductServiceDep) -> Product:
     return service.get(product_id)
 
 
+@admin_router.put("/{product_id}", response_model=Product, summary="Replace a product")
+def admin_replace_product(
+    product_id: str, payload: ProductReplace, service: ProductServiceDep
+) -> Product:
+    """Send every editable field. Omitting `slug` keeps the current URL."""
+    return service.replace(product_id, payload)
+
+
 @admin_router.patch("/{product_id}", response_model=Product, summary="Update a product")
 def admin_update_product(
     product_id: str, payload: ProductUpdate, service: ProductServiceDep
 ) -> Product:
+    """Send only the fields to change."""
     return service.update(product_id, payload)
 
 
-@admin_router.delete(
-    "/{product_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-    response_class=Response,
-    summary="Delete a product",
+@admin_router.patch(
+    "/{product_id}/active", response_model=Product, summary="Show or hide a product"
 )
-def admin_delete_product(product_id: str, service: ProductServiceDep) -> Response:
-    """Permanently delete a product. To hide it instead, PATCH `isActive` to false."""
-    service.delete(product_id)
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+def admin_set_product_active(
+    product_id: str, payload: ProductActiveUpdate, service: ProductServiceDep
+) -> Product:
+    return service.set_active(product_id, payload.is_active)
+
+
+@admin_router.delete("/{product_id}", response_model=ProductDeleted, summary="Delete a product")
+def admin_delete_product(product_id: str, service: ProductServiceDep) -> ProductDeleted:
+    """Removes the product, or, when past orders contain it, hides it for good
+    (`softDeleted: true`: `isActive=false`, `deletedAt` set). A deleted product can
+    no longer be edited (409)."""
+    return service.delete(product_id)

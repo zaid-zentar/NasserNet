@@ -20,8 +20,12 @@ from app.core.rate_limit import (
 )
 from app.core.security import require_admin
 from app.main import create_app
-from app.routers.deps import get_category_repository, get_product_repository
-from tests.fakes import FakeCategoryRepository, FakeProductRepository
+from app.routers.deps import (
+    get_category_repository,
+    get_order_repository,
+    get_product_repository,
+)
+from tests.fakes import FakeCategoryRepository, FakeOrderRepository, FakeProductRepository
 from tests.test_main import ALLOWED_ORIGIN
 
 ADMIN_AUTH = {"Authorization": "Bearer admin-token"}
@@ -173,14 +177,17 @@ def test_real_routers_public_limited_and_admin_exempt(client: TestClient, as_adm
     assert isinstance(app, FastAPI)
     app.dependency_overrides[get_category_repository] = FakeCategoryRepository
     app.dependency_overrides[get_product_repository] = FakeProductRepository
+    app.dependency_overrides[get_order_repository] = lambda: FakeOrderRepository(
+        FakeProductRepository()
+    )
 
     for _ in range(120):
-        assert client.get("/categories").status_code == 200
-    assert client.get("/products").status_code == 429
+        assert client.get("/api/categories").status_code == 200
+    assert client.get("/api/products").status_code == 429
 
     for _ in range(5):
-        assert client.get("/admin/products", headers=ADMIN_AUTH).status_code == 200
-        assert client.get("/admin/categories/missing", headers=ADMIN_AUTH).status_code == 404
+        assert client.get("/api/admin/products", headers=ADMIN_AUTH).status_code == 200
+        assert client.get("/api/admin/categories/missing", headers=ADMIN_AUTH).status_code == 404
 
 
 def test_limits_are_counted_per_ip(proxied_client: TestClient) -> None:

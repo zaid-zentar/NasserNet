@@ -3,6 +3,7 @@ from __future__ import annotations
 from app.repositories import CategoryRepository, ProductRepository
 from app.schemas import Category, CategoryCreate, CategoryUpdate
 from app.services.errors import ConflictError, NotFoundError
+from app.utils.slugs import slugify, unique_slug
 
 
 class CategoryService:
@@ -29,12 +30,20 @@ class CategoryService:
         return category
 
     def create(self, payload: CategoryCreate) -> Category:
-        self._ensure_slug_available(payload.slug)
-        return self._categories.create(payload.model_dump(mode="python"))
+        """New category. Without a slug, one is made from the French name."""
+        data = payload.model_dump(mode="python")
+        if payload.slug is None:
+            data["slug"] = unique_slug(
+                slugify(payload.name.fr, fallback="categorie"),
+                lambda slug: self._categories.get_by_slug(slug) is not None,
+            )
+        else:
+            self._ensure_slug_available(payload.slug)
+        return self._categories.create(data)
 
     def update(self, category_id: str, payload: CategoryUpdate) -> Category:
         current = self.get(category_id)
-        changes = payload.model_dump(mode="python", exclude_unset=True)
+        changes = payload.sent_fields()
         if not changes:
             return current
         if "slug" in changes and changes["slug"] != current.slug:
@@ -46,6 +55,7 @@ class CategoryService:
 
     def delete(self, category_id: str) -> None:
         self.get(category_id)
+        # Soft-deleted products do not count: they are hidden for good.
         if self._products.has_products_in_category(category_id):
             raise ConflictError(
                 "Category still has products. Move or delete them before deleting it."

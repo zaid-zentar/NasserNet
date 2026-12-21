@@ -1,11 +1,18 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import AfterValidator, ConfigDict, Field, model_validator
 
-from app.schemas.common import ApiModel, Language, LocalizedText, ProductVariant
+from app.schemas.common import (
+    ApiModel,
+    Language,
+    LocalizedText,
+    PartialUpdateModel,
+    ProductVariant,
+)
+from app.utils.phone import normalize_moroccan_phone
 from app.utils.sanitize import CleanMultilineStr, CleanStr
 
 PaymentMethod = Literal["cod"]
@@ -65,6 +72,10 @@ class Order(ApiModel):
     status: OrderStatus = "new"
     admin_notes: str = ""
     lang: Language = Field(description="Storefront language used when the order was placed.")
+    product_ids: list[str] = Field(
+        default_factory=list,
+        description="Internal: IDs in items, for array-contains queries (product deletion).",
+    )
     created_at: datetime
     updated_at: datetime
 
@@ -73,3 +84,66 @@ class Order(ApiModel):
         if self.total != self.subtotal + self.delivery_fee:
             raise ValueError("total must equal subtotal + deliveryFee")
         return self
+
+
+# --- Checkout input ----------------------------------------------------------
+
+MAX_ORDER_LINES = 20
+MAX_LINE_QTY = 10
+
+MoroccanPhone = Annotated[CleanStr, AfterValidator(normalize_moroccan_phone)]
+
+
+class CheckoutModel(ApiModel):
+    """Base for the public checkout body: unknown fields are dropped, not rejected.
+
+    Anything the client adds (a ``price``, a ``total``, tracking data) is ignored:
+    the server prices every order itself from Firestore.
+    """
+
+    model_config = ConfigDict(extra="ignore")
+
+
+class OrderItemInput(CheckoutModel):
+    product_id: str = Field(min_length=1, max_length=128)
+    variant: ProductVariant | None = None
+    qty: int = Field(ge=1, le=MAX_LINE_QTY)
+
+
+class CustomerInput(CheckoutModel):
+    """Delivery details typed at checkout. HTML is stripped before the length checks."""
+
+    full_name: CleanStr = Field(min_length=3, max_length=100)
+    phone: MoroccanPhone = Field(description="Normalized to +212XXXXXXXXX.")
+    city: CleanStr = Field(min_length=2, max_length=80)
+    address: CleanStr = Field(min_length=10, max_length=300)
+    notes: CleanMultilineStr = Field(default="", max_length=500)
+
+
+class OrderCreate(CheckoutModel):
+    """``POST /api/orders`` body."""
+
+    items: list[OrderItemInput] = Field(min_length=1, max_length=MAX_ORDER_LINES)
+    customer: CustomerInput
+    lang: Language
+    website: str = Field(
+        default="",
+        description="Honeypot: hidden from people, so it must stay empty. Bots fill it in.",
+    )
+
+
+class OrderPlaced(ApiModel):
+    """``POST /api/orders`` response: only what the customer needs, no internal IDs."""
+
+    public_code: str = Field(pattern=PUBLIC_CODE_PATTERN)
+    total: int = Field(ge=0, description="Amount to pay on delivery, integer MAD.")
+
+
+# --- Admin input ---------------------------------------------------------------
+
+
+class OrderUpdate(PartialUpdateModel):
+    """``PATCH /api/admin/orders/{id}`` body. Cancelling puts the stock back."""
+
+    status: OrderStatus | None = None
+    admin_notes: CleanMultilineStr | None = Field(default=None, max_length=5000)

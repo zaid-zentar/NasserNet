@@ -1,0 +1,76 @@
+"""CSV export of orders for spreadsheets (Excel, Google Sheets, LibreOffice)."""
+
+from __future__ import annotations
+
+import csv
+import io
+from collections.abc import Iterable
+
+from app.schemas import Order
+
+# Excel needs the BOM to read UTF-8, otherwise Arabic and accents come out garbled.
+UTF8_BOM = "\ufeff"
+
+COLUMNS = [
+    "publicCode",
+    "createdAt",
+    "status",
+    "fullName",
+    "phone",
+    "city",
+    "address",
+    "customerNotes",
+    "items",
+    "subtotal",
+    "deliveryFee",
+    "total",
+    "paymentMethod",
+    "lang",
+    "adminNotes",
+]
+
+# A cell starting with one of these is run as a formula by spreadsheet apps
+# ("CSV injection"); customer-typed text must never be able to do that.
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _safe(value: object) -> str:
+    text = "" if value is None else str(value)
+    return "'" + text if text.startswith(_FORMULA_PREFIXES) else text
+
+
+def _items_cell(order: Order) -> str:
+    parts = []
+    for item in order.items:
+        options = [v for v in (item.variant.size, item.variant.color) if v] if item.variant else []
+        suffix = f" ({' / '.join(options)})" if options else ""
+        title = getattr(item.title, order.lang)
+        parts.append(f"{item.qty} x {title}{suffix} @ {item.price}")
+    return "; ".join(parts)
+
+
+def orders_to_csv(orders: Iterable[Order]) -> str:
+    buffer = io.StringIO()
+    buffer.write(UTF8_BOM)
+    writer = csv.writer(buffer, lineterminator="\r\n")
+    writer.writerow(COLUMNS)
+    for order in orders:
+        row = [
+            order.public_code,
+            order.created_at.isoformat(),
+            order.status,
+            order.customer.full_name,
+            order.customer.phone,
+            order.customer.city,
+            order.customer.address,
+            order.customer.notes,
+            _items_cell(order),
+            order.subtotal,
+            order.delivery_fee,
+            order.total,
+            order.payment_method,
+            order.lang,
+            order.admin_notes,
+        ]
+        writer.writerow([_safe(value) for value in row])
+    return buffer.getvalue()

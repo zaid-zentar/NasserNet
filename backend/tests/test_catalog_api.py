@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator
-from datetime import timedelta
 from typing import Any
 
 import pytest
@@ -12,11 +11,15 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.core import security
-from app.routers.deps import get_category_repository, get_product_repository
+from app.routers.deps import (
+    get_category_repository,
+    get_order_repository,
+    get_product_repository,
+)
 from tests.fakes import (
-    BASE_TIME,
     LOCALIZED,
     FakeCategoryRepository,
+    FakeOrderRepository,
     FakeProductRepository,
     category_data,
     product_data,
@@ -58,6 +61,7 @@ def app(
     application = _build_app()
     application.dependency_overrides[get_category_repository] = lambda: categories
     application.dependency_overrides[get_product_repository] = lambda: products
+    application.dependency_overrides[get_order_repository] = lambda: FakeOrderRepository(products)
     return application
 
 
@@ -88,71 +92,13 @@ def _new_product(**overrides: Any) -> dict[str, Any]:
 
 
 def test_public_categories(client: TestClient) -> None:
-    listed = client.get("/categories")
+    listed = client.get("/api/categories")
     assert listed.status_code == 200
     assert [c["slug"] for c in listed.json()] == ["fashion", "electronics"]
 
-    detail = client.get("/categories/electronics")
+    detail = client.get("/api/categories/electronics")
     assert detail.json()["id"] == "cat_1"
-    assert client.get("/categories/missing").status_code == 404
-
-
-def test_public_product_list_and_detail(
-    client: TestClient, products: FakeProductRepository
-) -> None:
-    for i in range(3):
-        products.docs[f"prod_{i}"] = product_data(
-            slug=f"p{i}", createdAt=BASE_TIME + timedelta(days=i), isFeatured=i == 0
-        )
-    products.docs["prod_off"] = product_data(slug="off", isActive=False)
-
-    page = client.get("/products", params={"limit": 2}).json()
-    assert [p["id"] for p in page["items"]] == ["prod_2", "prod_1"]
-    assert page["nextCursor"] == "prod_1"
-    # camelCase JSON as documented in docs/data-model.md
-    assert {"priceAfter", "discountPercent", "createdAt"} <= page["items"][0].keys()
-
-    rest = client.get("/products", params={"limit": 2, "cursor": page["nextCursor"]}).json()
-    assert [p["id"] for p in rest["items"]] == ["prod_0"]
-    assert rest["nextCursor"] is None
-
-    featured = client.get("/products", params={"featured": "true"}).json()
-    assert [p["id"] for p in featured["items"]] == ["prod_0"]
-
-    assert client.get("/products/p1").json()["id"] == "prod_1"
-    assert client.get("/products/off").status_code == 404
-
-
-def test_public_product_list_by_category_and_price(
-    client: TestClient, products: FakeProductRepository
-) -> None:
-    products.docs["prod_a"] = product_data(slug="a", categoryId="cat_2", priceAfter=150)
-    products.docs["prod_b"] = product_data(slug="b", categoryId="cat_2", priceAfter=90)
-    products.docs["prod_c"] = product_data(slug="c", categoryId="cat_1", priceAfter=10)
-
-    response = client.get("/products", params={"category": "fashion", "sort": "price_desc"})
-
-    assert [p["id"] for p in response.json()["items"]] == ["prod_a", "prod_b"]
-    assert client.get("/products", params={"category": "nope"}).status_code == 404
-
-
-@pytest.mark.parametrize(
-    ("params", "status"),
-    [
-        ({"category": "fashion", "featured": "true"}, 400),
-        ({"sort": "random"}, 422),
-        ({"limit": 0}, 422),
-        ({"limit": 101}, 422),
-        ({"cursor": "ghost"}, 400),
-    ],
-)
-def test_public_product_list_rejects_bad_queries(
-    client: TestClient, params: dict[str, Any], status: int
-) -> None:
-    response = client.get("/products", params=params)
-
-    assert response.status_code == status
-    assert response.json()["error"]["code"] in {"bad_request", "validation_error"}
+    assert client.get("/api/categories/missing").status_code == 404
 
 
 # --- Admin auth --------------------------------------------------------------
@@ -165,7 +111,7 @@ def test_every_admin_route_requires_admin(client: TestClient) -> None:
     operations = [
         (method.upper(), re.sub(r"\{[^}]+\}", "some-id", path))
         for path, item in paths.items()
-        if path.startswith("/admin")
+        if path.startswith("/api/admin")
         for method in item
     ]
     assert len(operations) >= 9
@@ -181,7 +127,7 @@ def test_every_admin_route_requires_admin(client: TestClient) -> None:
 
 
 def test_admin_product_crud(client: TestClient, products: FakeProductRepository) -> None:
-    created = client.post("/admin/products", json=_new_product(), headers=ADMIN)
+    created = client.post("/api/admin/products", json=_new_product(), headers=ADMIN)
     assert created.status_code == 201
     body = created.json()
     product_id = body["id"]
@@ -190,10 +136,10 @@ def test_admin_product_crud(client: TestClient, products: FakeProductRepository)
     assert body["views"] == 0
     assert body["variants"] == [{"size": None, "color": "Black"}]
 
-    assert client.get(f"/admin/products/{product_id}", headers=ADMIN).json() == body
+    assert client.get(f"/api/admin/products/{product_id}", headers=ADMIN).json() == body
 
     patched = client.patch(
-        f"/admin/products/{product_id}",
+        f"/api/admin/products/{product_id}",
         json={"priceAfter": 299, "isActive": False},
         headers=ADMIN,
     )
@@ -202,12 +148,14 @@ def test_admin_product_crud(client: TestClient, products: FakeProductRepository)
     assert patched.json()["isActive"] is False
 
     # Inactive: gone from the storefront, still visible to admins.
-    assert client.get("/products/wireless-earbuds-pro").status_code == 404
-    listed = client.get("/admin/products", params={"isActive": "false"}, headers=ADMIN)
+    assert client.get("/api/products/wireless-earbuds-pro").status_code == 404
+    listed = client.get("/api/admin/products", params={"isActive": "false"}, headers=ADMIN)
     assert [p["id"] for p in listed.json()["items"]] == [product_id]
 
-    assert client.delete(f"/admin/products/{product_id}", headers=ADMIN).status_code == 204
-    assert client.get(f"/admin/products/{product_id}", headers=ADMIN).status_code == 404
+    deleted = client.delete(f"/api/admin/products/{product_id}", headers=ADMIN)
+    assert deleted.status_code == 200
+    assert deleted.json() == {"id": product_id, "softDeleted": False}  # in no order
+    assert client.get(f"/api/admin/products/{product_id}", headers=ADMIN).status_code == 404
     assert products.docs == {}
 
 
@@ -225,16 +173,16 @@ def test_admin_product_crud(client: TestClient, products: FakeProductRepository)
 def test_admin_create_product_validation(
     client: TestClient, overrides: dict[str, Any], status: int, code: str
 ) -> None:
-    response = client.post("/admin/products", json=_new_product(**overrides), headers=ADMIN)
+    response = client.post("/api/admin/products", json=_new_product(**overrides), headers=ADMIN)
 
     assert response.status_code == status
     assert response.json()["error"]["code"] == code
 
 
 def test_admin_create_product_duplicate_slug_is_409(client: TestClient) -> None:
-    assert client.post("/admin/products", json=_new_product(), headers=ADMIN).status_code == 201
+    assert client.post("/api/admin/products", json=_new_product(), headers=ADMIN).status_code == 201
 
-    response = client.post("/admin/products", json=_new_product(), headers=ADMIN)
+    response = client.post("/api/admin/products", json=_new_product(), headers=ADMIN)
 
     assert response.status_code == 409
     assert response.json()["error"]["code"] == "conflict"
@@ -243,17 +191,13 @@ def test_admin_create_product_duplicate_slug_is_409(client: TestClient) -> None:
 def test_admin_update_product_errors(client: TestClient, products: FakeProductRepository) -> None:
     products.docs["prod_x"] = product_data()
 
-    assert (
-        client.patch("/admin/products/missing", json={"stock": 1}, headers=ADMIN).status_code == 404
-    )
-    assert (
-        client.patch("/admin/products/prod_x", json={"stock": None}, headers=ADMIN).status_code
-        == 422
-    )
-    assert (
-        client.patch("/admin/products/prod_x", json={"priceBefore": 50}, headers=ADMIN).status_code
-        == 422
-    )
+    def patch(product_id: str, body: dict[str, Any]) -> int:
+        url = f"/api/admin/products/{product_id}"
+        return client.patch(url, json=body, headers=ADMIN).status_code
+
+    assert patch("missing", {"stock": 1}) == 404
+    assert patch("prod_x", {"stock": None}) == 422
+    assert patch("prod_x", {"priceBefore": 50}) == 422
     assert products.docs["prod_x"]["priceBefore"] == 299
 
 
@@ -262,38 +206,39 @@ def test_admin_update_product_errors(client: TestClient, products: FakeProductRe
 
 def test_admin_category_crud(client: TestClient, products: FakeProductRepository) -> None:
     created = client.post(
-        "/admin/categories", json=category_data(slug="home", order=3), headers=ADMIN
+        "/api/admin/categories", json=category_data(slug="home", order=3), headers=ADMIN
     )
     assert created.status_code == 201
     category_id = created.json()["id"]
 
-    patched = client.patch(f"/admin/categories/{category_id}", json={"order": 9}, headers=ADMIN)
+    patched = client.patch(f"/api/admin/categories/{category_id}", json={"order": 9}, headers=ADMIN)
     assert patched.json()["order"] == 9
-    assert client.get("/categories/home").json()["order"] == 9
+    assert client.get("/api/categories/home").json()["order"] == 9
 
-    duplicate = client.post("/admin/categories", json=category_data(), headers=ADMIN)
+    duplicate = client.post("/api/admin/categories", json=category_data(), headers=ADMIN)
     assert duplicate.status_code == 409
 
     products.docs["prod_x"] = product_data(categoryId=category_id)
-    blocked = client.delete(f"/admin/categories/{category_id}", headers=ADMIN)
+    blocked = client.delete(f"/api/admin/categories/{category_id}", headers=ADMIN)
     assert blocked.status_code == 409
 
     del products.docs["prod_x"]
-    assert client.delete(f"/admin/categories/{category_id}", headers=ADMIN).status_code == 204
-    assert client.get("/categories/home").status_code == 404
+    assert client.delete(f"/api/admin/categories/{category_id}", headers=ADMIN).status_code == 204
+    assert client.get("/api/categories/home").status_code == 404
 
 
 def test_openapi_lists_catalog_routes(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
 
     for path in (
-        "/products",
-        "/products/{slug}",
-        "/categories",
-        "/categories/{slug}",
-        "/admin/products",
-        "/admin/products/{product_id}",
-        "/admin/categories",
-        "/admin/categories/{category_id}",
+        "/api/products",
+        "/api/products/{slug}",
+        "/api/categories",
+        "/api/categories/{slug}",
+        "/api/settings/public",
+        "/api/admin/products",
+        "/api/admin/products/{product_id}",
+        "/api/admin/categories",
+        "/api/admin/categories/{category_id}",
     ):
         assert path in paths

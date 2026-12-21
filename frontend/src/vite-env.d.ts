@@ -7,7 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_PROJECT_ID: string
   readonly VITE_FIREBASE_APP_ID: string
   readonly VITE_SITE_URL: string
-  /** Fallback WhatsApp number while `GET /settings` is not available, e.g. +212600000000. */
+  /** Fallback WhatsApp number while `GET /settings/public` is not available, e.g. +212600000000. */
   readonly VITE_WHATSAPP_NUMBER?: string
   /** 'true' runs the dev server on the in-browser mock data layer. Ignored by builds. */
   readonly VITE_USE_MOCK?: string

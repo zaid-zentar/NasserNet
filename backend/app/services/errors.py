@@ -1,14 +1,18 @@
 from __future__ import annotations
 
+from typing import Any
+
 
 class ServiceError(Exception):
     """Base class for business errors. ``app.main`` maps these to JSON error responses."""
 
     status_code = 400
 
-    def __init__(self, message: str) -> None:
+    def __init__(self, message: str, *, details: Any = None) -> None:
         super().__init__(message)
         self.message = message
+        # Machine-readable context for the client, e.g. which product ran out.
+        self.details = details
 
 
 class NotFoundError(ServiceError):
@@ -37,3 +41,9 @@ class BusinessRuleError(ServiceError):
     """The resulting document would break a data-model rule, e.g. priceAfter > priceBefore."""
 
     status_code = 422
+
+
+class ServiceUnavailableError(ServiceError):
+    """Required configuration or data is missing, e.g. ``settings/store`` not created yet."""
+
+    status_code = 503

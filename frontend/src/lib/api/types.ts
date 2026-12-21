@@ -41,6 +41,9 @@ export interface ProductPage {
   priceRange: [number, number]
 }
 
+/** `POST /orders` answers only this: the backend never returns internal IDs. */
+export type PlacedOrder = Pick<Order, 'publicCode' | 'total'>
+
 export interface PlaceOrderInput {
   items: Pick<OrderItem, 'productId' | 'qty' | 'variant'>[]
   customer: Customer
@@ -73,7 +76,7 @@ export interface Api {
   submitReview(input: ReviewCreate): Promise<Review>
   uploadReviewPhoto(file: File): Promise<string>
   searchSuggestions(q: string): Promise<{ products: Product[]; categories: Category[] }>
-  placeOrder(input: PlaceOrderInput): Promise<Order>
+  placeOrder(input: PlaceOrderInput): Promise<PlacedOrder>
   trackOrder(code: string, phone: string): Promise<Order>
   sendContact(input: { name: string; phone: string; message: string }): Promise<void>
 

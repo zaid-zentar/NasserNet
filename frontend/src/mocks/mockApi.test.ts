@@ -30,10 +30,11 @@ describe('mock api', () => {
       lang: 'fr',
       attribution: null,
     })
-    expect(order.deliveryFee).toBe(0)
+    expect(Object.keys(order).sort()).toEqual(['publicCode', 'total'])
     expect(order.publicCode).toMatch(/^NN-2026-\d{6}$/)
     const tracked = await mockApi.trackOrder(order.publicCode, '+212612345678')
-    expect(tracked.id).toBe(order.id)
+    expect(tracked.deliveryFee).toBe(0)
+    expect(tracked.total).toBe(order.total)
   })
 })
 

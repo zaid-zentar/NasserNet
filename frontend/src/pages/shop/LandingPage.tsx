@@ -27,8 +27,8 @@ import { getAttribution } from '@/lib/attribution'
 import { CITIES } from '@/lib/cities'
 import { formatPrice, normalizeMoroccanPhone, pick } from '@/lib/formatters'
 import { lineTotal } from '@/lib/offers'
-import { LAST_ORDER_KEY } from '@/lib/orders'
-import type { Order, ProductVariant } from '@/lib/types'
+import { saveReceipt } from '@/lib/orders'
+import type { ProductVariant } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { whatsappLink } from '@/lib/whatsapp'
 import { recentlyViewed } from '@/store/listStore'
@@ -103,9 +103,20 @@ export default function LandingPage() {
         lang,
         attribution: getAttribution(),
       }),
-    onSuccess: (order: Order) => {
-      sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order))
-      navigate(`/order/success/${order.publicCode}`, { replace: true })
+    onSuccess: (placed, v) => {
+      saveReceipt({
+        ...placed,
+        customer: { fullName: v.fullName.trim(), phone: normalizeMoroccanPhone(v.phone)! },
+        items: [
+          {
+            productId: product!.id,
+            title: product!.title,
+            qty,
+            lineTotal: lineTotal(qty, product!.priceAfter, product!.quantityOffers),
+          },
+        ],
+      })
+      navigate(`/order/success/${placed.publicCode}`, { replace: true })
     },
   })
 

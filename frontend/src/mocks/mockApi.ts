@@ -133,7 +133,8 @@ export const mockApi: Api = {
       p.soldCount += it.qty
     }
     db.orders.unshift(order)
-    return structuredClone(order)
+    // Same answer as the backend: the code and the amount, nothing internal.
+    return { publicCode: order.publicCode, total: order.total }
   },
   async trackOrder(code, phone) {
     await latency()

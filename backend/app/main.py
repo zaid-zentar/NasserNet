@@ -18,10 +18,12 @@ from app.core.config import Settings, get_settings
 from app.core.logging import RequestLoggingMiddleware, configure_logging
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import general_rate_limit, limiter, retry_after_seconds
-from app.routers import categories, products
+from app.routers import categories, orders, products, uploads
+from app.routers import settings as settings_routes
 from app.services.errors import ServiceError
 
 APP_NAME = "NasserNet API"
+API_PREFIX = "/api"
 APP_VERSION = "0.1.0"
 API_DESCRIPTION = "Backend API for NasserNet — a Cash on Delivery store for the Moroccan market."
 
@@ -139,6 +141,7 @@ async def service_exception_handler(request: Request, exc: Exception) -> JSONRes
         status_code=exc.status_code,
         code=_ERROR_CODES.get(exc.status_code, "http_error"),
         message=exc.message,
+        details=exc.details,
     )
 
 
@@ -218,9 +221,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
     application.add_exception_handler(Exception, unhandled_exception_handler)
 
-    for router_module in (products, categories):
-        application.include_router(router_module.router)
-        application.include_router(router_module.admin_router)
+    # Every API route lives under /api (set VITE_API_URL to <backend>/api);
+    # /health and the docs stay at the root.
+    for router_module in (products, categories, orders):
+        application.include_router(router_module.router, prefix=API_PREFIX)
+        application.include_router(router_module.admin_router, prefix=API_PREFIX)
+    application.include_router(settings_routes.router, prefix=API_PREFIX)
+    application.include_router(settings_routes.admin_router, prefix=API_PREFIX)
+    application.include_router(uploads.admin_router, prefix=API_PREFIX)
 
     @application.get(
         "/health",

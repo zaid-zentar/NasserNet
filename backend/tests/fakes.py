@@ -7,12 +7,16 @@ field names, ``list`` filters/sorts like the Firestore query and pages by docume
 from __future__ import annotations
 
 import itertools
+from collections.abc import Callable, Iterator, Sequence
 from copy import deepcopy
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, TypeVar
 
-from app.repositories import InvalidCursorError, ProductQuery, ProductSort
-from app.schemas import Category, Product
+from app.repositories import InvalidCursorError, OrderFilters, ProductQuery, ProductSort
+from app.repositories.orders import counter_id
+from app.schemas import Category, Order, Product, Settings
+
+T = TypeVar("T")
 
 LOCALIZED = {"ar": "عربي", "fr": "Français", "en": "English"}
 BASE_TIME = datetime(2026, 12, 1, tzinfo=UTC)
@@ -64,6 +68,7 @@ class FakeProductRepository:
         self.docs: dict[str, dict[str, Any]] = {}
         self.queries: list[ProductQuery] = []
         self.updates: list[tuple[str, dict[str, Any]]] = []
+        self.list_active_calls = 0
         self._ids = itertools.count(1)
 
     def _to_model(self, doc_id: str) -> Product:
@@ -100,8 +105,15 @@ class FakeProductRepository:
         next_cursor = page[-1] if len(ids) > query.limit else None
         return [self._to_model(doc_id) for doc_id in page], next_cursor
 
+    def list_active(self) -> list[Product]:
+        self.list_active_calls += 1
+        return [self._to_model(doc_id) for doc_id, doc in self.docs.items() if doc["isActive"]]
+
     def has_products_in_category(self, category_id: str) -> bool:
-        return any(doc["categoryId"] == category_id for doc in self.docs.values())
+        return any(
+            doc["categoryId"] == category_id and not doc.get("deletedAt")
+            for doc in self.docs.values()
+        )
 
     def create(self, data: dict[str, Any]) -> Product:
         doc_id = f"prod_{next(self._ids)}"
@@ -114,6 +126,136 @@ class FakeProductRepository:
 
     def delete(self, product_id: str) -> None:
         self.docs.pop(product_id, None)
+
+
+class _FakeOrderTransaction:
+    """Reads see committed state; writes are buffered and applied on success only."""
+
+    def __init__(self, repo: FakeOrderRepository) -> None:
+        self._repo = repo
+        self._writes: list[Callable[[], None]] = []
+        self.wrote = False
+
+    def get_products(self, product_ids: Sequence[str]) -> dict[str, Product]:
+        self._check_no_writes_yet()
+        products = self._repo.products
+        return {pid: products._to_model(pid) for pid in product_ids if pid in products.docs}
+
+    def get_order(self, order_id: str) -> Order | None:
+        self._check_no_writes_yet()
+        return self._repo.get(order_id)
+
+    def get_duplicate_lock(self, key: str) -> datetime | None:
+        self._check_no_writes_yet()
+        lock = self._repo.locks.get(key)
+        return lock["createdAt"] if lock else None
+
+    def get_order_counter(self, year: int) -> int:
+        self._check_no_writes_yet()
+        return int(self._repo.counters.get(counter_id(year), {}).get("last", 0))
+
+    def update_product(self, product_id: str, changes: dict[str, Any]) -> None:
+        self._write(lambda: self._repo.products.docs[product_id].update(deepcopy(changes)))
+
+    def set_order_counter(self, year: int, value: int) -> None:
+        self._write(lambda: self._repo.counters.__setitem__(counter_id(year), {"last": value}))
+
+    def set_duplicate_lock(self, key: str, *, created_at: datetime, order_id: str) -> None:
+        lock = {"createdAt": created_at, "orderId": order_id}
+        self._write(lambda: self._repo.locks.__setitem__(key, lock))
+
+    def create_order(self, data: dict[str, Any]) -> str:
+        order_id = f"ord_{next(self._repo._ids)}"
+        self._write(lambda: self._repo.docs.__setitem__(order_id, deepcopy(data)))
+        return order_id
+
+    def update_order(self, order_id: str, changes: dict[str, Any]) -> None:
+        self._write(lambda: self._repo.docs[order_id].update(deepcopy(changes)))
+
+    def _write(self, apply: Callable[[], None]) -> None:
+        self.wrote = True
+        self._writes.append(apply)
+
+    def _check_no_writes_yet(self) -> None:
+        # Firestore refuses reads after writes inside a transaction.
+        assert not self.wrote, "read after write inside a transaction"
+
+    def commit(self) -> None:
+        for apply in self._writes:
+            apply()
+
+
+class FakeOrderRepository:
+    def __init__(self, products: FakeProductRepository) -> None:
+        self.products = products
+        self.docs: dict[str, dict[str, Any]] = {}
+        self.locks: dict[str, dict[str, Any]] = {}
+        self.counters: dict[str, dict[str, Any]] = {}
+        self.transactions = 0
+        self._ids = itertools.count(1)
+
+    def run_transaction(self, work: Callable[[Any], T]) -> T:
+        self.transactions += 1
+        tx = _FakeOrderTransaction(self)
+        result = work(tx)  # an exception here leaves every document untouched
+        tx.commit()
+        return result
+
+    def get(self, order_id: str) -> Order | None:
+        if order_id not in self.docs:
+            return None
+        return Order.model_validate({**self.docs[order_id], "id": order_id})
+
+    def iter_orders(self, filters: OrderFilters, *, after_id: str | None = None) -> Iterator[Order]:
+        if after_id is not None and after_id not in self.docs:
+            raise InvalidCursorError(after_id)
+        ids = sorted(self.docs, key=lambda i: (self.docs[i]["createdAt"], i), reverse=True)
+        if after_id is not None:
+            ids = ids[ids.index(after_id) + 1 :]
+        for order_id in ids:
+            doc = self.docs[order_id]
+            if filters.status is not None and doc["status"] != filters.status:
+                continue
+            if filters.created_from is not None and doc["createdAt"] < filters.created_from:
+                continue
+            if filters.created_to is not None and doc["createdAt"] >= filters.created_to:
+                continue
+            yield Order.model_validate({**doc, "id": order_id})
+
+    def delete(self, order_id: str) -> None:
+        self.docs.pop(order_id, None)
+
+    def has_orders_for_product(self, product_id: str) -> bool:
+        return any(product_id in doc.get("productIds", []) for doc in self.docs.values())
+
+
+class FakeSettingsRepository:
+    def __init__(self, data: dict[str, Any] | None = None) -> None:
+        self.data = data
+
+    def get(self) -> Settings | None:
+        return None if self.data is None else Settings.model_validate(self.data)
+
+    def save(self, settings: Settings) -> None:
+        self.data = settings.model_dump(mode="python")
+
+
+def settings_data(**overrides: Any) -> dict[str, Any]:
+    """The stored ``settings/store`` document (camelCase)."""
+    data: dict[str, Any] = {
+        "storeName": "NasserNet",
+        "whatsappNumber": "+212612345678",
+        "deliveryFee": 30,
+        "freeDeliveryThreshold": 500,
+        "announcementBanner": {
+            "ar": "توصيل مجاني للطلبات فوق 500 درهم",
+            "fr": "Livraison gratuite dès 500 MAD",
+            "en": "Free delivery on orders over 500 MAD",
+        },
+        "socialLinks": {"facebook": "https://facebook.com/nassernet", "instagram": None},
+    }
+    data.update(overrides)
+    return data
 
 
 def category_data(**overrides: Any) -> dict[str, Any]:

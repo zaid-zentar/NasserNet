@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
 from pydantic import ValidationError
 
-from app.repositories import ProductSort
 from app.schemas import ProductCreate, ProductUpdate
 from app.services import (
     BusinessRuleError,
@@ -21,6 +20,7 @@ from tests.fakes import (
     BASE_TIME,
     LOCALIZED,
     FakeCategoryRepository,
+    FakeOrderRepository,
     FakeProductRepository,
     category_data,
     product_data,
@@ -43,8 +43,17 @@ def products() -> FakeProductRepository:
 
 
 @pytest.fixture
-def service(products: FakeProductRepository, categories: FakeCategoryRepository) -> ProductService:
-    return ProductService(products, categories, clock=lambda: NOW)
+def orders(products: FakeProductRepository) -> FakeOrderRepository:
+    return FakeOrderRepository(products)
+
+
+@pytest.fixture
+def service(
+    products: FakeProductRepository,
+    categories: FakeCategoryRepository,
+    orders: FakeOrderRepository,
+) -> ProductService:
+    return ProductService(products, categories, orders, clock=lambda: NOW)
 
 
 def _create_payload(**overrides: Any) -> ProductCreate:
@@ -185,76 +194,9 @@ def test_delete(service: ProductService, products: FakeProductRepository) -> Non
     assert products.docs == {}
 
 
-def test_public_detail_hides_inactive_products(
-    service: ProductService, products: FakeProductRepository
-) -> None:
-    products.docs["prod_on"] = product_data(slug="on")
-    products.docs["prod_off"] = product_data(slug="off", isActive=False)
-
-    assert service.get_public_by_slug("on").id == "prod_on"
-    with pytest.raises(NotFoundError):
-        service.get_public_by_slug("off")
-    with pytest.raises(NotFoundError):
-        service.get_public_by_slug("missing")
-
-
-def test_list_public_returns_active_products_with_cursor_pages(
-    service: ProductService, products: FakeProductRepository
-) -> None:
-    for i in range(5):
-        products.docs[f"prod_{i}"] = product_data(
-            slug=f"p{i}", createdAt=BASE_TIME + timedelta(days=i)
-        )
-    products.docs["prod_hidden"] = product_data(
-        slug="hidden", isActive=False, createdAt=BASE_TIME + timedelta(days=10)
-    )
-
-    first = service.list_public(limit=2)
-    assert [p.id for p in first.items] == ["prod_4", "prod_3"]
-    assert first.next_cursor == "prod_3"
-
-    second = service.list_public(limit=2, cursor=first.next_cursor)
-    third = service.list_public(limit=2, cursor=second.next_cursor)
-    assert [p.id for p in second.items] == ["prod_2", "prod_1"]
-    assert [p.id for p in third.items] == ["prod_0"]
-    assert third.next_cursor is None
-
-
-def test_list_public_resolves_category_slug(
-    service: ProductService, products: FakeProductRepository
-) -> None:
-    products.docs["prod_e"] = product_data(slug="e", categoryId="cat_1")
-    products.docs["prod_f"] = product_data(slug="f", categoryId="cat_2")
-
-    page = service.list_public(category_slug="fashion", sort=ProductSort.PRICE_ASC)
-
-    assert [p.id for p in page.items] == ["prod_f"]
-    assert products.queries[-1].category_id == "cat_2"
-    assert products.queries[-1].is_active is True
-    with pytest.raises(NotFoundError):
-        service.list_public(category_slug="missing")
-
-
-@pytest.mark.parametrize(
-    "kwargs",
-    [
-        {"category_slug": "electronics", "featured": True},
-        {"featured": True, "sort": ProductSort.PRICE_ASC},
-        {"category_slug": "electronics", "sort": ProductSort.BEST_SELLING},
-        {"limit": 0},
-        {"limit": 101},
-    ],
-)
-def test_list_public_rejects_unindexed_combinations(
-    service: ProductService, kwargs: dict[str, Any]
-) -> None:
-    with pytest.raises(InvalidRequestError):
-        service.list_public(**kwargs)
-
-
 def test_list_rejects_unknown_cursor(service: ProductService) -> None:
     with pytest.raises(InvalidRequestError, match="Invalid cursor"):
-        service.list_public(cursor="ghost")
+        service.list_admin(cursor="ghost")
 
 
 def test_list_admin_includes_inactive_and_filters(

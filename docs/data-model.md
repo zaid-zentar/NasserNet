@@ -42,6 +42,8 @@ three in sync whenever a field changes.
 | `reviews` | `reviews/{id}` | Auto-generated | Read only when `status == "approved"`; no client writes |
 | `events` | `events/{id}` | Auto-generated | No direct access; FastAPI only |
 | `settings` | `settings/store` | Fixed: `store` | No direct access; storefront/admin read via FastAPI |
+| `counters` | `counters/orders-{year}` | Fixed per year | No direct access; FastAPI only |
+| `orderLocks` | `orderLocks/{sha256}` | Hash of phone + items | No direct access; FastAPI only |
 
 All writes go through the FastAPI backend (Firebase Admin SDK bypasses Firestore rules).
 The storefront reads products/reviews either through FastAPI or the public rules above;
@@ -351,6 +353,26 @@ Example:
 }
 ```
 
+## `counters/orders-{year}`
+
+One document per year, e.g. `counters/orders-2026`, with a single field `last` (integer):
+the last order number used that year. Checkout reads and increments it in the same
+transaction that creates the order, so `publicCode` values are sequential and unique
+(`NN-2026-000001`, `NN-2026-000002`, ...) and restart at 1 each year (UTC).
+
+## `orderLocks/{sha256}`
+
+Duplicate-order guard. The document ID is the SHA-256 of the normalized phone plus the
+exact items (product, variant, quantity), so the collection stores no personal data.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `createdAt` | timestamp | When that order was placed |
+| `orderId` | string | The order it belongs to |
+
+Checkout refuses an order whose lock is younger than 5 minutes. Old locks are simply
+overwritten; a Firestore TTL policy on `createdAt` can delete them automatically.
+
 ## Relationships and denormalization
 
 - `products.categoryId` → `categories/{id}`.
@@ -359,7 +381,8 @@ Example:
   no foreign-key constraint if a product is later deleted/deactivated).
 - Denormalized counters on `products`: `views` and `clicks` are incremented when the
   corresponding events are recorded; `soldCount` increments when an order is
-  delivered/confirmed according to backend business rules; `ratingAvg`/`ratingCount`
+  placed (with the `stock` decrement, in the same transaction) and is given back when the
+  order is cancelled; `ratingAvg`/`ratingCount`
   are recalculated when review moderation changes approved reviews.
 - `orders` stores full `LocalizedText` title, price, and variant snapshots so historical
   orders render correctly even if the product changes or is removed.
