@@ -23,6 +23,7 @@ from app.repositories import (
     ReviewRepository,
     SettingsRepository,
 )
+from app.repositories.analytics import AnalyticsRepository, FirestoreAnalyticsRepository
 from app.services import (
     CatalogService,
     CategoryService,
@@ -33,6 +34,8 @@ from app.services import (
     SettingsService,
     build_notifier,
 )
+from app.services.analytics import EventService
+from app.services.dashboard import DashboardService
 from app.services.uploads import CloudinarySigner, build_signer
 
 # Public storefront reads may be cached by the CDN for a minute, then served stale
@@ -89,6 +92,23 @@ def get_review_service(
     return ReviewService(reviews, products)
 
 
+def get_analytics_repository() -> AnalyticsRepository:
+    return FirestoreAnalyticsRepository(get_db())
+
+
+def get_event_service(
+    analytics: Annotated[AnalyticsRepository, Depends(get_analytics_repository)],
+) -> EventService:
+    return EventService(analytics)
+
+
+def get_dashboard_service(
+    analytics: Annotated[AnalyticsRepository, Depends(get_analytics_repository)],
+    products: Annotated[ProductRepository, Depends(get_product_repository)],
+) -> DashboardService:
+    return DashboardService(analytics, products)
+
+
 def get_settings_repository() -> SettingsRepository:
     return FirestoreSettingsRepository(get_db())
 
@@ -134,3 +154,5 @@ OrderServiceDep = Annotated[OrderService, Depends(get_order_service)]
 NotifierDep = Annotated[Notifier, Depends(get_notifier)]
 UploadSignerDep = Annotated[CloudinarySigner, Depends(get_upload_signer)]
 ReviewServiceDep = Annotated[ReviewService, Depends(get_review_service)]
+EventServiceDep = Annotated[EventService, Depends(get_event_service)]
+DashboardServiceDep = Annotated[DashboardService, Depends(get_dashboard_service)]

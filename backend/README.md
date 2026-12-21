@@ -156,6 +156,26 @@ product's `ratingCounts` (per star), `ratingCount` and `ratingAvg` in the same F
 transaction as the review change. A new review triggers the optional Telegram
 notification.
 
+## Analytics and dashboard
+
+`POST /api/events` (public) takes `{ sessionId, lang, events: [{ type, productId }] }`, at
+most 20 events of `product_view`, `product_click`, `add_to_cart` or `checkout_start`
+(anything else is 422; `order_placed` is written by `POST /api/orders` itself when the
+order carries a `sessionId`). The storefront calls it only after analytics consent and
+`sessionId` is required. Requests from bots (User-Agent check, or no User-Agent) and
+repeats of the same session + product + type within 30 minutes are skipped silently.
+Views and clicks are atomic `Increment`s on the product and in `dailyStats`. Answers
+`202 { accepted, skipped }`.
+
+`GET /api/admin/dashboard?range=7d|30d|90d` (admin, cached 60 s per process) returns KPIs
+(orders, revenue without cancelled orders, average order value, new orders waiting,
+conversion = orders / sessions with a product view, cancellation rate), a daily series,
+best selling / most clicked / most viewed products, products with stock ≤ 5, and
+recommendations from `app/services/recommendations.py` (`type`, `productId`,
+`messageKey`, `params`, `severity`). It reads only `dailyStats` (≤ 90 documents), one
+count aggregation and the active catalog. There is no "flagged order" field yet, so
+revenue excludes cancelled orders only.
+
 ## Tests and lint
 
 ```powershell

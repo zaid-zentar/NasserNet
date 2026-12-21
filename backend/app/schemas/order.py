@@ -126,6 +126,14 @@ class OrderCreate(CheckoutModel):
     items: list[OrderItemInput] = Field(min_length=1, max_length=MAX_ORDER_LINES)
     customer: CustomerInput
     lang: Language
+    session_id: str | None = Field(
+        default=None,
+        pattern=r"^[A-Za-z0-9_-]{8,128}$",
+        description=(
+            "Analytics session, sent only after analytics consent; an order_placed "
+            "event is recorded only when it is present."
+        ),
+    )
     website: str = Field(
         default="",
         description="Honeypot: hidden from people, so it must stay empty. Bots fill it in.",

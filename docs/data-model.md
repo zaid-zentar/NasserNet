@@ -44,6 +44,8 @@ three in sync whenever a field changes.
 | `settings` | `settings/store` | Fixed: `store` | No direct access; storefront/admin read via FastAPI |
 | `counters` | `counters/orders-{year}` | Fixed per year | No direct access; FastAPI only |
 | `orderLocks` | `orderLocks/{sha256}` | Hash of phone + items | No direct access; FastAPI only |
+| `dailyStats` | `dailyStats/{YYYY-MM-DD}` | UTC day | No direct access; FastAPI only |
+| `eventDedupe` | `eventDedupe/{sha256}` | Hash of session + product + type | No direct access; FastAPI only |
 
 All writes go through the FastAPI backend (Firebase Admin SDK bypasses Firestore rules).
 The storefront reads products/reviews either through FastAPI or the public rules above;
@@ -373,6 +375,43 @@ exact items (product, variant, quantity), so the collection stores no personal d
 Checkout refuses an order whose lock is younger than 5 minutes. Old locks are simply
 overwritten; a Firestore TTL policy on `createdAt` can delete them automatically.
 
+## `dailyStats/{YYYY-MM-DD}`
+
+Pre-aggregated counters for the admin dashboard, one document per UTC day, so a
+dashboard view reads at most 90 small documents. Every write is an atomic
+`Increment` merged into the document (it never needs a read):
+
+| Field | Type | Written by |
+| --- | --- | --- |
+| `date` | string | Every writer |
+| `statusCounts` | map status → int | Orders: placement (+1 `new`), status change (−1 old, +1 new), deletion (−1) |
+| `revenue` | integer MAD | Orders: + total at placement, − total when cancelled or deleted |
+| `sold` | map productId → units | Orders: + qty at placement, − qty when cancelled or deleted |
+| `cities` / `cityNames` | map city slug → status counts / display name | Orders, as `statusCounts` |
+| `views`, `clicks` | map productId → int | `POST /events` |
+| `viewSessions` | integer | `POST /events`: sessions with at least one product view that day |
+
+An order always counts on the day it was placed; later changes adjust that day.
+Orders created before this collection existed are not included.
+
+## `eventDedupe/{sha256}`
+
+`{ at, expiresAt }`. The ID hashes session ID, product ID and event type, so the
+same event is counted once per 30 minutes; a second marker per session and day feeds
+`viewSessions`. No personal data.
+
+## Retention (TTL policies)
+
+`events.expiresAt` is `createdAt + 90 days` and `eventDedupe.expiresAt` a few minutes
+to two days ahead. Enable Firestore TTL on both once per project:
+
+```powershell
+gcloud firestore fields ttls update expiresAt --collection-group=events --enable-ttl
+gcloud firestore fields ttls update expiresAt --collection-group=eventDedupe --enable-ttl
+```
+
+TTL deletion runs in the background, usually within a day of expiry.
+
 ## Relationships and denormalization
 
 - `products.categoryId` → `categories/{id}`.
@@ -383,7 +422,8 @@ overwritten; a Firestore TTL policy on `createdAt` can delete them automatically
   corresponding events are recorded; `soldCount` increments when an order is
   placed (with the `stock` decrement, in the same transaction) and is given back when the
   order is cancelled; `ratingAvg`/`ratingCount`
-  are recalculated when review moderation changes approved reviews.
+  are recalculated, with the per-star `ratingCounts` map, in the same transaction as
+  any review moderation that changes the set of approved reviews.
 - `orders` stores full `LocalizedText` title, price, and variant snapshots so historical
   orders render correctly even if the product changes or is removed.
 - `settings` is independent; delivery-fee calculations read `settings/store` plus the

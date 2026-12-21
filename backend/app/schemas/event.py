@@ -28,3 +28,6 @@ class Event(ApiModel):
     session_id: str = Field(min_length=1, description="Anonymous visitor session ID.")
     lang: Language
     created_at: datetime
+    expires_at: datetime = Field(
+        description="createdAt + 90 days; a Firestore TTL policy deletes the event then."
+    )

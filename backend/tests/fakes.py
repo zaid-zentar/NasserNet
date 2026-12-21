@@ -15,6 +15,7 @@ from typing import Any, TypeVar
 from app.repositories import InvalidCursorError, OrderFilters, ProductQuery, ProductSort
 from app.repositories.orders import counter_id
 from app.schemas import Category, Order, Product, Review, Settings
+from app.services.stats import merge_delta
 
 T = TypeVar("T")
 
@@ -172,6 +173,15 @@ class _FakeOrderTransaction:
     def update_order(self, order_id: str, changes: dict[str, Any]) -> None:
         self._write(lambda: self._repo.docs[order_id].update(deepcopy(changes)))
 
+    def delete_order(self, order_id: str) -> None:
+        self._write(lambda: self._repo.docs.pop(order_id))
+
+    def add_daily_stats(self, day: str, delta: dict[str, Any]) -> None:
+        self._write(lambda: merge_delta(self._repo.daily_stats.setdefault(day, {}), delta))
+
+    def create_event(self, data: dict[str, Any]) -> None:
+        self._write(lambda: self._repo.events.append(deepcopy(data)))
+
     def _write(self, apply: Callable[[], None]) -> None:
         self.wrote = True
         self._writes.append(apply)
@@ -191,6 +201,8 @@ class FakeOrderRepository:
         self.docs: dict[str, dict[str, Any]] = {}
         self.locks: dict[str, dict[str, Any]] = {}
         self.counters: dict[str, dict[str, Any]] = {}
+        self.daily_stats: dict[str, dict[str, Any]] = {}
+        self.events: list[dict[str, Any]] = []
         self.transactions = 0
         self._ids = itertools.count(1)
 
@@ -298,6 +310,68 @@ class FakeReviewRepository:
         for apply in tx._writes:
             apply()
         return result
+
+
+class _FakeEventTransaction:
+    def __init__(self, repo: FakeAnalyticsRepository) -> None:
+        self._repo = repo
+        self._writes: list[Callable[[], None]] = []
+
+    def get_markers(self, keys: Sequence[str]) -> dict[str, datetime]:
+        assert not self._writes, "read after write inside a transaction"
+        return {k: self._repo.markers[k]["at"] for k in keys if k in self._repo.markers}
+
+    def set_marker(self, key: str, *, at: datetime, expires_at: datetime) -> None:
+        marker = {"at": at, "expiresAt": expires_at}
+        self._writes.append(lambda: self._repo.markers.__setitem__(key, marker))
+
+    def create_event(self, data: dict[str, Any]) -> None:
+        self._writes.append(lambda: self._repo.events.append(deepcopy(data)))
+
+    def increment_product(self, product_id: str, field: str, amount: int) -> None:
+        def apply() -> None:
+            doc = self._repo.products.docs[product_id]
+            doc[field] = doc.get(field, 0) + amount
+
+        self._writes.append(apply)
+
+    def add_daily_stats(self, day: str, delta: dict[str, Any]) -> None:
+        self._writes.append(lambda: merge_delta(self._repo.daily_stats.setdefault(day, {}), delta))
+
+
+class FakeAnalyticsRepository:
+    """Shares ``daily_stats`` and ``events`` with a FakeOrderRepository when given one,
+    like the real collections."""
+
+    def __init__(
+        self, products: FakeProductRepository, orders: FakeOrderRepository | None = None
+    ) -> None:
+        self.products = products
+        self.orders = orders
+        self.daily_stats: dict[str, dict[str, Any]] = orders.daily_stats if orders else {}
+        self.events: list[dict[str, Any]] = orders.events if orders else []
+        self.markers: dict[str, dict[str, Any]] = {}
+        self.transactions = 0
+        self.daily_reads: list[list[str]] = []
+
+    def existing_product_ids(self, product_ids: Sequence[str]) -> set[str]:
+        return {pid for pid in product_ids if pid in self.products.docs}
+
+    def run_transaction(self, work: Callable[[Any], T]) -> T:
+        self.transactions += 1
+        tx = _FakeEventTransaction(self)
+        result = work(tx)
+        for apply in tx._writes:
+            apply()
+        return result
+
+    def get_daily_stats(self, days: Sequence[str]) -> dict[str, dict[str, Any]]:
+        self.daily_reads.append(list(days))
+        return {day: deepcopy(self.daily_stats[day]) for day in days if day in self.daily_stats}
+
+    def count_orders_with_status(self, status: str) -> int:
+        docs = self.orders.docs.values() if self.orders else []
+        return sum(1 for doc in docs if doc["status"] == status)
 
 
 class FakeSettingsRepository:

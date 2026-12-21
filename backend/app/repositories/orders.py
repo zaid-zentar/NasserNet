@@ -18,7 +18,14 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Protocol, TypeVar
 
-from google.cloud.firestore_v1 import Client, DocumentSnapshot, FieldFilter, Query, transactional
+from google.cloud.firestore_v1 import (
+    Client,
+    DocumentSnapshot,
+    FieldFilter,
+    Increment,
+    Query,
+    transactional,
+)
 
 from app.repositories.products import COLLECTION as PRODUCTS
 from app.repositories.products import InvalidCursorError, product_from_snapshot
@@ -27,6 +34,22 @@ from app.schemas import Order, OrderStatus, Product
 COLLECTION = "orders"
 COUNTERS = "counters"
 LOCKS = "orderLocks"
+DAILY_STATS = "dailyStats"
+EVENTS = "events"
+
+
+def as_increments(delta: dict[str, Any]) -> dict[str, Any]:
+    """Nested delta with every number turned into an atomic ``Increment``."""
+    converted: dict[str, Any] = {}
+    for name, value in delta.items():
+        if isinstance(value, dict):
+            converted[name] = as_increments(value)
+        elif isinstance(value, int | float) and not isinstance(value, bool):
+            converted[name] = Increment(value)
+        else:
+            converted[name] = value
+    return converted
+
 
 T = TypeVar("T")
 
@@ -60,6 +83,14 @@ class OrderTransaction(Protocol):
     def create_order(self, data: dict[str, Any]) -> str: ...
 
     def update_order(self, order_id: str, changes: dict[str, Any]) -> None: ...
+
+    def delete_order(self, order_id: str) -> None: ...
+
+    def add_daily_stats(self, day: str, delta: dict[str, Any]) -> None:
+        """Merge ``delta`` into ``dailyStats/{day}``; integers become increments."""
+        ...
+
+    def create_event(self, data: dict[str, Any]) -> None: ...
 
 
 class OrderRepository(Protocol):
@@ -138,6 +169,19 @@ class _FirestoreOrderTransaction:
     def update_order(self, order_id: str, changes: dict[str, Any]) -> None:
         ref = self._db.collection(COLLECTION).document(order_id)
         self._writes.append(lambda: self._transaction.update(ref, changes))
+
+    def delete_order(self, order_id: str) -> None:
+        ref = self._db.collection(COLLECTION).document(order_id)
+        self._writes.append(lambda: self._transaction.delete(ref))
+
+    def add_daily_stats(self, day: str, delta: dict[str, Any]) -> None:
+        ref = self._db.collection(DAILY_STATS).document(day)
+        data = as_increments(delta)
+        self._writes.append(lambda: self._transaction.set(ref, data, merge=True))
+
+    def create_event(self, data: dict[str, Any]) -> None:
+        ref = self._db.collection(EVENTS).document()
+        self._writes.append(lambda: self._transaction.set(ref, data))
 
     def flush(self) -> None:
         for write in self._writes:

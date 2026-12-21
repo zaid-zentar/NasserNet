@@ -233,6 +233,7 @@ def test_review_and_event_round_trip() -> None:
             "sessionId": "sess_123",
             "lang": "ar",
             "createdAt": NOW,
+            "expiresAt": NOW,
         }
     )
 

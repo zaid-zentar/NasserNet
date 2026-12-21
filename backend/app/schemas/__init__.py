@@ -1,3 +1,18 @@
+from app.schemas.analytics import (
+    MAX_EVENTS_PER_REQUEST,
+    DailyPoint,
+    Dashboard,
+    DashboardKpis,
+    DashboardRange,
+    EventBatch,
+    EventInput,
+    EventsAccepted,
+    LowStockItem,
+    ProductMetric,
+    PublicEventType,
+    Recommendation,
+    Severity,
+)
 from app.schemas.category import Category, CategoryCreate, CategoryUpdate
 from app.schemas.common import (
     SLUG_PATTERN,
@@ -49,6 +64,19 @@ from app.schemas.review import (
 from app.schemas.settings import PublicSettings, Settings, SettingsUpdate, SocialLinks
 
 __all__ = [
+    "MAX_EVENTS_PER_REQUEST",
+    "DailyPoint",
+    "Dashboard",
+    "DashboardKpis",
+    "DashboardRange",
+    "EventBatch",
+    "EventInput",
+    "EventsAccepted",
+    "LowStockItem",
+    "ProductMetric",
+    "PublicEventType",
+    "Recommendation",
+    "Severity",
     "REVIEW_PENDING_MESSAGE_KEY",
     "ModerationStatus",
     "ProductReviews",

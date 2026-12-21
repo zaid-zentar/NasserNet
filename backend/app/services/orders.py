@@ -40,9 +40,16 @@ from app.services.errors import (
     NotFoundError,
     ServiceUnavailableError,
 )
+from app.services.stats import (
+    day_key,
+    order_placed_delta,
+    order_removed_delta,
+    status_change_delta,
+)
 from app.utils.phone import phone_search_digits
 
 DUPLICATE_WINDOW = timedelta(minutes=5)
+EVENT_RETENTION = timedelta(days=90)
 DEFAULT_PAGE_SIZE = 20
 MAX_PAGE_SIZE = 100
 
@@ -226,7 +233,22 @@ class OrderService:
             tx.set_order_counter(now.year, number)
             order_id = tx.create_order(data)
             tx.set_duplicate_lock(lock_key, created_at=now, order_id=order_id)
-            return Order.model_validate({**data, "id": order_id})
+            order = Order.model_validate({**data, "id": order_id})
+            tx.add_daily_stats(day_key(now), order_placed_delta(order))
+            if payload.session_id:
+                # Only with analytics consent (the storefront sends a session ID
+                # only then). No customer data in the event.
+                tx.create_event(
+                    {
+                        "type": "order_placed",
+                        "productId": None,
+                        "sessionId": payload.session_id,
+                        "lang": payload.lang,
+                        "createdAt": now,
+                        "expiresAt": now + EVENT_RETENTION,
+                    }
+                )
+            return order
 
         return self._orders.run_transaction(work)
 
@@ -322,14 +344,26 @@ class OrderService:
                 )
             update = {**changes, "updatedAt": now}
             tx.update_order(order_id, update)
+            if new_status != order.status:
+                tx.add_daily_stats(
+                    day_key(order.created_at), status_change_delta(order, new_status)
+                )
             return Order.model_validate({**order.model_dump(mode="python"), **update})
 
         return self._orders.run_transaction(work)
 
     def delete(self, order_id: str) -> None:
-        """Permanently delete. Stock is not touched: cancel first to return it."""
-        self.get(order_id)
-        self._orders.delete(order_id)
+        """Permanently delete. Stock is not touched: cancel first to return it.
+        The order is also taken out of the daily statistics."""
+
+        def work(tx: OrderTransaction) -> None:
+            order = tx.get_order(order_id)
+            if order is None:
+                raise NotFoundError("Order not found.")
+            tx.delete_order(order_id)
+            tx.add_daily_stats(day_key(order.created_at), order_removed_delta(order))
+
+        self._orders.run_transaction(work)
 
     def _matching(
         self, filters: OrderFilters, search: str | None, cursor: str | None

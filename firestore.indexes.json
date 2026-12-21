@@ -110,5 +110,12 @@
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    { "collectionGroup": "dailyStats", "fieldPath": "statusCounts", "indexes": [] },
+    { "collectionGroup": "dailyStats", "fieldPath": "sold", "indexes": [] },
+    { "collectionGroup": "dailyStats", "fieldPath": "views", "indexes": [] },
+    { "collectionGroup": "dailyStats", "fieldPath": "clicks", "indexes": [] },
+    { "collectionGroup": "dailyStats", "fieldPath": "cities", "indexes": [] },
+    { "collectionGroup": "dailyStats", "fieldPath": "cityNames", "indexes": [] }
+  ]
 }

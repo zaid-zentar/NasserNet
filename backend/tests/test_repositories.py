@@ -387,3 +387,54 @@ def test_review_transaction_buffers_writes(run_transactions_inline: None) -> Non
         {"ratingCount": 1},
         {"status": "approved"},
     ]
+
+
+# --- Analytics ------------------------------------------------------------------
+
+
+def test_as_increments_converts_numbers_only() -> None:
+    from app.repositories.orders import as_increments
+
+    converted = as_increments({"revenue": 130, "sold": {"p": -2}, "cityNames": {"fes": "Fès"}})
+
+    assert type(converted["revenue"]).__name__ == type(orders_module.Increment(1)).__name__
+    assert converted["cityNames"] == {"fes": "Fès"}
+    assert set(converted["sold"]) == {"p"}
+
+
+def test_event_transaction_reads_markers_and_buffers_increments(
+    run_transactions_inline: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.repositories import analytics as analytics_module
+
+    monkeypatch.setattr(analytics_module, "transactional", lambda fn: fn)
+    seen_at = datetime(2026, 12, 21, tzinfo=UTC)
+    db = _OrdersDb({"eventDedupe": FakeCollection([], {"k1": {"at": seen_at}})})
+    repo = analytics_module.FirestoreAnalyticsRepository(db)  # type: ignore[arg-type]
+    txn = db.transaction_obj
+
+    def work(tx: Any) -> dict[str, datetime]:
+        markers = tx.get_markers(["k1", "k2"])
+        tx.increment_product("p1", "views", 1)
+        tx.add_daily_stats("2026-12-21", {"views": {"p1": 1}})
+        assert not txn.update.called and not txn.set.called
+        return markers
+
+    assert repo.run_transaction(work) == {"k1": seen_at}
+    txn.update.assert_called_once()
+    assert txn.set.call_args.kwargs == {"merge": True}
+
+
+def test_count_orders_uses_a_count_aggregation() -> None:
+    from app.repositories.analytics import FirestoreAnalyticsRepository
+
+    aggregation = MagicMock()
+    aggregation.get.return_value = [[MagicMock(value=7)]]
+    query = MagicMock()
+    query.count.return_value = aggregation
+    db = MagicMock()
+    db.collection.return_value.where.return_value = query
+
+    assert FirestoreAnalyticsRepository(db).count_orders_with_status("new") == 7
+    query.count.assert_called_once_with(alias="total")
+    query.stream.assert_not_called()  # never reads the documents themselves
