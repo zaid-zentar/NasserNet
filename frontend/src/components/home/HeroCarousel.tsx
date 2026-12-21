@@ -105,7 +105,7 @@ export function HeroCarousel() {
             className="grid min-h-[17rem] grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-2 p-5 pb-14 sm:min-h-[22rem] sm:p-8 sm:pb-16 lg:min-h-[27rem] lg:p-12"
           >
             <div className="relative z-10 max-w-md">
-              <h1 className="font-display text-[1.6rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-balance sm:text-h1 lg:text-display">
+              <h1 className="font-display text-[1.6rem] leading-[1.08] tracking-[-0.02em] text-balance sm:text-h1 lg:text-display">
                 {c?.title}
               </h1>
               <p className="mt-3 line-clamp-3 max-w-sm text-sm opacity-85 sm:mt-4 sm:text-lg">
@@ -114,7 +114,7 @@ export function HeroCarousel() {
               <Link
                 to={slide.to}
                 className={cn(
-                  'mt-5 inline-flex h-11 items-center rounded-full px-5 text-sm font-bold transition-colors sm:mt-7 sm:h-12 sm:px-7 sm:text-base',
+                  'mt-5 inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold transition-colors sm:mt-7 sm:h-12 sm:px-7 sm:text-base',
                   slide.cta,
                 )}
               >
@@ -207,7 +207,7 @@ export function HeroCarousel() {
             )}
           >
             <div className="relative z-10 flex max-w-[60%] flex-col justify-between">
-              <p className="font-display text-base leading-tight font-bold sm:text-h3">
+              <p className="font-display text-base leading-tight sm:text-h3">
                 {asideCopy[i]?.title}
               </p>
               <span className="mt-3 text-sm font-semibold text-brand-700 underline-offset-4 group-hover:underline">

@@ -1,4 +1,5 @@
-import type { Product, ProductVariant } from '@/lib/types'
+import { lineTotal } from '@/lib/offers'
+import type { Product, ProductVariant, QuantityOffer } from '@/lib/types'
 
 import { createStore } from './createStore'
 
@@ -14,7 +15,12 @@ export interface CartLine {
   stock: number
   qty: number
   variant: ProductVariant | null
+  /** Quantity tiers of the product when it was added. */
+  offers?: QuantityOffer[]
 }
+
+/** Price of a cart line, with any quantity offer applied. */
+export const cartLineTotal = (l: CartLine) => lineTotal(l.qty, l.price, l.offers)
 
 const STORAGE_KEY = 'nn-cart-v1'
 
@@ -45,7 +51,11 @@ export const cart = {
     store.set((lines) => {
       const existing = lines.find((l) => l.key === key)
       if (existing) {
-        return lines.map((l) => (l.key === key ? { ...l, qty: Math.min(l.stock, l.qty + qty) } : l))
+        return lines.map((l) =>
+          l.key === key
+            ? { ...l, qty: Math.min(l.stock, l.qty + qty), offers: product.quantityOffers ?? [] }
+            : l,
+        )
       }
       return [
         ...lines,
@@ -60,6 +70,7 @@ export const cart = {
           stock: product.stock,
           qty: Math.min(product.stock, qty),
           variant,
+          offers: product.quantityOffers ?? [],
         },
       ]
     })
@@ -86,4 +97,4 @@ export const cart = {
 export const useCartLines = () => store.useStore((s) => s)
 export const useCartCount = () => store.useStore((s) => s.reduce((n, l) => n + l.qty, 0))
 export const useCartSubtotal = () =>
-  store.useStore((s) => s.reduce((n, l) => n + l.qty * l.price, 0))
+  store.useStore((s) => s.reduce((n, l) => n + cartLineTotal(l), 0))

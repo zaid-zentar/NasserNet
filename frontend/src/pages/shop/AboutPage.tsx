@@ -16,43 +16,39 @@ export default function AboutPage() {
   }[]
   return (
     <Container className="py-10 sm:py-14">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20">
         <div>
-          <h1 className="font-display text-h1 font-bold tracking-tight">{t('about.title')}</h1>
-          <p className="mt-4 max-w-xl text-h3 leading-snug font-medium text-ink-2">
-            {t('about.lead')}
-          </p>
+          <h1 className="font-display text-h1">{t('about.title')}</h1>
+          <p className="mt-6 max-w-xl text-lead text-ink-2">{t('about.lead')}</p>
           {body.map((p) => (
-            <p key={p} className="mt-4 max-w-prose text-muted">
+            <p key={p} className="mt-4 max-w-prose text-ink-2">
               {p}
             </p>
           ))}
-          <ButtonLink to="/shop" size="lg" className="mt-8">
+          <ButtonLink to="/shop" size="xl" className="mt-10">
             {t('cart.startShopping')}
           </ButtonLink>
         </div>
-        <div className="relative isolate">
-          <div aria-hidden className="khatam absolute inset-[6%] -z-10 bg-brand-50" />
-          <Img
-            src="local:hero/hero-home"
-            alt=""
-            sizes="(min-width: 1024px) 40vw, 90vw"
-            fit="contain"
-            wrapperClassName="mx-auto max-w-md"
-          />
-        </div>
+        <figure className="mx-auto w-full max-w-md lg:me-0">
+          <div className="print">
+            <Img
+              src="local:photos/category-bags"
+              alt=""
+              sizes="(min-width: 1024px) 28rem, 90vw"
+              wrapperClassName="photo aspect-[4/5] rounded-[calc(var(--radius-2xl)-0.375rem)]"
+            />
+          </div>
+        </figure>
       </div>
-      <dl className="mt-14 grid gap-4 sm:grid-cols-3">
+      <dl className="mt-20 grid gap-x-10 gap-y-8 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-3xl bg-mist p-6">
+          <div key={s.label} className="border-t border-ink pt-5">
             <dt className="text-sm text-muted">{s.label}</dt>
-            <dd className="tabular mt-1 font-display text-h1 font-bold text-brand-700">
-              {s.value}
-            </dd>
+            <dd className="tabular mt-1 font-display text-h1 text-ink">{s.value}</dd>
           </div>
         ))}
       </dl>
-      <TrustBar className="mt-10" />
+      <TrustBar className="mt-16" />
     </Container>
   )
 }

@@ -71,7 +71,7 @@ export function LanguageSwitcher({
                 onClick={() => choose(l)}
                 className={cn(
                   'flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start text-sm font-medium hover:bg-mist',
-                  l === 'ar' && 'font-[Cairo,Cairo_Fallback,sans-serif]',
+                  l === 'ar' && 'font-arabic',
                 )}
               >
                 {t(`lang.${l}`)}

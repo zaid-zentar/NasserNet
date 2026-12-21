@@ -22,6 +22,12 @@ export interface ProductVariant {
   color: string | null
 }
 
+/** "Buy N for X": the total price in integer MAD for `qty` units. */
+export interface QuantityOffer {
+  qty: number
+  price: number
+}
+
 export interface Product {
   id: string
   /** Unique lowercase URL slug. */
@@ -48,6 +54,10 @@ export interface Product {
   soldCount: number
   ratingAvg: number
   ratingCount: number
+  /** Quantity tiers shown on the product page; empty or absent when none. */
+  quantityOffers?: QuantityOffer[]
+  /** Product IDs the admin pairs with this one ("Frequently bought together"). */
+  boughtTogether?: string[]
   createdAt: string
   updatedAt: string
 }
@@ -65,7 +75,26 @@ export interface Category {
 
 export type PaymentMethod = 'cod'
 
-export type OrderStatus = 'new' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled' | 'no_answer'
+export type OrderStatus =
+  | 'new'
+  | 'no_answer'
+  | 'postponed'
+  | 'confirmed'
+  | 'shipped'
+  | 'out_for_delivery'
+  | 'delivered'
+  | 'returned'
+  | 'cancelled'
+
+/** Ad attribution captured from utm_* parameters when the visitor landed. */
+export interface Attribution {
+  source: string | null
+  medium: string | null
+  campaign: string | null
+  content: string | null
+  /** Path of the first page of the visit, e.g. /lp/kaftan-zellige. */
+  landingPath: string | null
+}
 
 /** Immutable snapshot of one ordered product line. */
 export interface OrderItem {
@@ -75,6 +104,8 @@ export interface OrderItem {
   /** Unit price snapshot in integer MAD. */
   price: number
   qty: number
+  /** Line price with any quantity offer applied; absent means price x qty. */
+  lineTotal?: number
   /** Selected size/color snapshot, or null when no variant was chosen. */
   variant: ProductVariant | null
 }
@@ -102,8 +133,33 @@ export interface Order {
   adminNotes: string
   /** Storefront language used when the order was placed. */
   lang: Language
+  /** Confirmation calls made so far. */
+  callAttempts?: number
+  lastCallAt?: string | null
+  /** When the next confirmation call is due (no answer or postponed). */
+  nextCallAt?: string | null
+  attribution?: Attribution | null
   createdAt: string
   updatedAt: string
+}
+
+/** Result of one confirmation call, logged from the call queue. */
+export type CallOutcome = 'confirmed' | 'no_answer' | 'postponed' | 'cancelled'
+
+export interface CallLogInput {
+  outcome: CallOutcome
+  /** Required for no_answer and postponed: when to call again. */
+  nextCallAt?: string | null
+  note?: string
+}
+
+/** A phone number whose orders are blocked or flagged. */
+export interface BlacklistEntry {
+  id: string
+  /** Normalized Moroccan mobile number, e.g. 0612345678. */
+  phone: string
+  reason: string
+  createdAt: string
 }
 
 export type ReviewStatus = 'pending' | 'approved' | 'rejected'
@@ -117,8 +173,23 @@ export interface Review {
   /** Integer from 1 to 5. */
   rating: number
   comment: string
+  /** Customer photo URLs. */
+  photos?: string[]
+  /** Set by the backend when the phone has a delivered order containing this product. */
+  verifiedBuyer?: boolean
   status: ReviewStatus
   createdAt: string
+}
+
+/** Body of `POST /reviews`. Reviews start as pending until an admin approves them. */
+export interface ReviewCreate {
+  productId: string
+  authorName: string
+  rating: number
+  comment: string
+  photos: string[]
+  /** Used only to check for a delivered order (verified buyer); never shown. */
+  phone: string
 }
 
 export type EventType =
@@ -184,6 +255,8 @@ export interface ProductCreate {
   priceAfter: number
   stock: number
   variants?: ProductVariant[]
+  quantityOffers?: QuantityOffer[]
+  boughtTogether?: string[]
   /** Defaults to true. */
   isActive?: boolean
   /** Defaults to false. */

@@ -26,7 +26,7 @@ export function MobileNav() {
         <NavLink
           to="/"
           end
-          className={({ isActive }) => cn(item, isActive ? 'text-brand-700' : 'text-muted')}
+          className={({ isActive }) => cn(item, isActive ? 'text-ink' : 'text-muted')}
         >
           <Home className="size-6" aria-hidden />
           {t('nav.home')}
@@ -47,7 +47,7 @@ export function MobileNav() {
           <span className="relative">
             <ShoppingBag className="size-6" aria-hidden />
             {count > 0 && (
-              <span className="tabular absolute -end-2.5 -top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-sale-600 px-1 text-[0.65rem] font-bold text-white">
+              <span className="tabular absolute -end-2.5 -top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-sale-600 px-1 text-[0.65rem] font-semibold text-white">
                 {count}
               </span>
             )}
@@ -56,7 +56,7 @@ export function MobileNav() {
         </button>
         <NavLink
           to="/track"
-          className={({ isActive }) => cn(item, isActive ? 'text-brand-700' : 'text-muted')}
+          className={({ isActive }) => cn(item, isActive ? 'text-ink' : 'text-muted')}
         >
           <PackageSearch className="size-6" aria-hidden />
           {t('nav.track')}

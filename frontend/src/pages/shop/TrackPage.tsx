@@ -14,7 +14,7 @@ import { formatDate, formatPrice, pick } from '@/lib/formatters'
 import type { OrderStatus } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-const FLOW: OrderStatus[] = ['new', 'confirmed', 'shipped', 'delivered']
+const FLOW: OrderStatus[] = ['new', 'confirmed', 'shipped', 'out_for_delivery', 'delivered']
 
 export default function TrackPage() {
   const { t } = useTranslation()
@@ -36,11 +36,11 @@ export default function TrackPage() {
   return (
     <Container className="max-w-3xl py-10 sm:py-14">
       <div className="flex items-start gap-4">
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-paper-2 text-brand-600">
           <PackageSearch className="size-7" aria-hidden />
         </span>
         <div>
-          <h1 className="font-display text-h1 font-bold tracking-tight">{t('track.title')}</h1>
+          <h1 className="font-display text-h1">{t('track.title')}</h1>
           <p className="mt-2 text-muted">{t('track.text')}</p>
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function TrackPage() {
       {order && (
         <section aria-live="polite" className="mt-8 rounded-3xl border border-line p-5 sm:p-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="tabular font-display text-h3 font-bold" dir="ltr">
+            <p className="tabular font-display text-h3" dir="ltr">
               {order.publicCode}
             </p>
             <p className="text-sm text-muted">
@@ -98,7 +98,7 @@ export default function TrackPage() {
           </div>
 
           {step >= 0 ? (
-            <ol className="mt-6 grid grid-cols-4 gap-2">
+            <ol className="mt-6 grid grid-cols-5 gap-1 sm:gap-2">
               {FLOW.map((s, i) => (
                 <li key={s} className="flex flex-col items-center gap-2 text-center">
                   <span className="relative flex w-full items-center">
@@ -110,7 +110,7 @@ export default function TrackPage() {
                     />
                     <span
                       className={cn(
-                        'grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold',
+                        'grid size-9 shrink-0 place-items-center rounded-full text-sm font-semibold',
                         i <= step ? 'bg-mint-600 text-white' : 'bg-line text-muted',
                       )}
                     >
@@ -137,23 +137,25 @@ export default function TrackPage() {
             </ol>
           ) : (
             <div className="mt-6 rounded-2xl bg-saffron-100 p-4">
-              <p className="font-bold">{t(`track.status.${order.status}`)}</p>
+              <p className="font-semibold">{t(`track.status.${order.status}`)}</p>
               <p className="mt-1 text-sm text-ink-2">{t(`track.statusHelp.${order.status}`)}</p>
             </div>
           )}
 
-          <h2 className="mt-8 mb-3 font-bold">{t('track.items')}</h2>
+          <h2 className="mt-8 mb-3 font-semibold">{t('track.items')}</h2>
           <ul className="flex flex-col gap-2 text-sm">
             {order.items.map((it) => (
               <li key={it.productId} className="flex justify-between gap-4">
                 <span>
                   {it.qty} × {pick(it.title, lang)}
                 </span>
-                <span className="tabular">{formatPrice(it.price * it.qty, lang)}</span>
+                <span className="tabular">
+                  {formatPrice(it.lineTotal ?? it.price * it.qty, lang)}
+                </span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 flex justify-between border-t border-line pt-3 font-bold">
+          <p className="mt-3 flex justify-between border-t border-line pt-3 font-semibold">
             <span>{t('cart.total')}</span>
             <span className="tabular">{formatPrice(order.total, lang)}</span>
           </p>

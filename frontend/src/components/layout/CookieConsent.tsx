@@ -64,14 +64,14 @@ export function CookieConsent() {
               <div className="flex gap-3">
                 <Cookie className="mt-0.5 size-6 shrink-0 text-brand-600" aria-hidden />
                 <div>
-                  <h2 id="cookie-title" className="font-bold">
+                  <h2 id="cookie-title" className="font-semibold">
                     {t('cookies.title')}
                   </h2>
                   <p className="mt-1 text-sm text-muted">
                     {t('cookies.text')}{' '}
                     <Link
                       to="/privacy"
-                      className="font-medium text-brand-700 underline underline-offset-2"
+                      className="font-medium text-ink underline underline-offset-2"
                     >
                       {t('footer.privacy')}
                     </Link>
@@ -135,7 +135,7 @@ export function CookieConsent() {
             />
             <span
               aria-hidden
-              className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-line-strong transition-colors peer-checked:bg-brand-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
+              className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-line-strong transition-colors peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
             />
           </label>
         </div>

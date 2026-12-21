@@ -16,6 +16,8 @@ import { cn } from '@/lib/utils'
 import { cart } from '@/store/cartStore'
 import { ui } from '@/store/uiStore'
 
+import { WishlistButton } from './WishlistButton'
+
 export const CARD_SIZES =
   '(min-width: 1280px) 260px, (min-width: 1024px) 22vw, (min-width: 640px) 31vw, 46vw'
 
@@ -46,7 +48,7 @@ export function ProductCard({
         <span className="flex items-center gap-3">
           {t('product.added')}
           <button
-            className="rounded-full px-2 py-1 font-semibold text-saffron-300 hover:bg-white/10"
+            className="rounded-full px-2 py-1 font-semibold underline underline-offset-4 hover:bg-paper-2"
             onClick={() => {
               toast.dismiss(tt.id)
               ui.open('cart')
@@ -61,14 +63,14 @@ export function ProductCard({
   }
 
   const quickClass =
-    'absolute bottom-2.5 end-2.5 z-10 grid size-11 place-items-center rounded-full bg-surface text-ink shadow-card ring-1 ring-line transition-[background-color,color,transform,opacity] hover:bg-brand-600 hover:text-white active:scale-90 lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100'
+    'absolute bottom-3 end-3 z-10 grid size-11 place-items-center rounded-full bg-surface text-ink shadow-sm transition-[background-color,color,transform,opacity] duration-300 ease-[var(--ease-out-soft)] hover:bg-ink hover:text-paper active:scale-90 lg:translate-y-1.5 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100'
 
   return (
     <article className={cn('group relative flex flex-col', className)}>
       <div className="relative">
         <Link
           to={href}
-          className="block overflow-hidden rounded-2xl"
+          className="block overflow-hidden rounded-3xl bg-paper-2"
           aria-label={name}
           tabIndex={-1}
         >
@@ -78,7 +80,7 @@ export function ProductCard({
             sizes={CARD_SIZES}
             priority={priority}
             wrapperClassName="aspect-[4/5]"
-            className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="transition-transform duration-[600ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
           />
           {product.images[1] && (
             <Img
@@ -89,14 +91,15 @@ export function ProductCard({
             />
           )}
           {soldOut && (
-            <span className="absolute inset-0 grid place-items-center bg-surface/55">
-              <span className="rounded-full bg-ink px-3 py-1.5 text-caption font-bold text-white">
+            <span className="absolute inset-0 grid place-items-center bg-paper/60">
+              <span className="rounded-full bg-surface px-3 py-1.5 text-caption font-medium text-ink shadow-xs">
                 {t('product.soldOut')}
               </span>
             </span>
           )}
         </Link>
-        <DiscountBadge percent={product.discountPercent} className="absolute start-2.5 top-2.5" />
+        <DiscountBadge percent={product.discountPercent} className="absolute start-3 top-3" />
+        <WishlistButton productId={product.id} name={name} className="absolute end-3 top-3" />
         {!soldOut &&
           (needsOption ? (
             <Link
@@ -104,7 +107,7 @@ export function ProductCard({
               aria-label={`${t('product.chooseOption')}: ${name}`}
               className={quickClass}
             >
-              <Plus className="size-5" aria-hidden />
+              <Plus className="size-5" strokeWidth={1.5} aria-hidden />
             </Link>
           ) : (
             <button
@@ -121,17 +124,17 @@ export function ProductCard({
                 {added ? (
                   <Check className="size-5 text-mint-600" aria-hidden />
                 ) : (
-                  <Plus className="size-5" aria-hidden />
+                  <Plus className="size-5" strokeWidth={1.5} aria-hidden />
                 )}
               </m.span>
             </button>
           ))}
       </div>
-      <div className="flex flex-1 flex-col gap-1 px-0.5 pt-3">
-        <h3 className="line-clamp-2 text-sm font-medium leading-snug text-ink sm:text-[0.95rem]">
+      <div className="flex flex-1 flex-col gap-1.5 px-1 pt-4">
+        <h3 className="line-clamp-2 text-sm leading-snug text-ink sm:text-[0.975rem]">
           <Link
             to={href}
-            className="after:absolute after:inset-0 after:content-[''] hover:text-brand-700 focus-visible:outline-none group-has-[a:focus-visible]:underline"
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4 group-has-[a:focus-visible]:underline"
           >
             {name}
           </Link>
@@ -146,7 +149,7 @@ export function ProductCard({
         )}
         <Price value={product.priceAfter} before={product.priceBefore} className="mt-auto pt-1" />
         {!soldOut && product.stock <= 5 && (
-          <p className="text-caption font-semibold text-sale-600">
+          <p className="text-caption text-sale-600">
             {t('product.onlyLeft', { count: product.stock })}
           </p>
         )}
@@ -158,7 +161,7 @@ export function ProductCard({
 export function ProductCardSkeleton() {
   return (
     <div aria-hidden className="flex flex-col">
-      <Skeleton className="aspect-[4/5] rounded-2xl" />
+      <Skeleton className="aspect-[4/5] rounded-3xl" />
       <Skeleton className="mt-3 h-4 w-11/12" />
       <Skeleton className="mt-2 h-3 w-1/2" />
       <Skeleton className="mt-3 h-5 w-2/5" />
@@ -176,7 +179,7 @@ export function ProductGrid({
   return (
     <div
       className={cn(
-        'grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 xl:grid-cols-5',
+        'grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14 xl:grid-cols-5',
         className,
       )}
     >

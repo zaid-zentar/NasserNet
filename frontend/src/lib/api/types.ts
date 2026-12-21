@@ -1,4 +1,7 @@
 import type {
+  Attribution,
+  BlacklistEntry,
+  CallLogInput,
   Category,
   CategoryCreate,
   CategoryUpdate,
@@ -11,6 +14,7 @@ import type {
   ProductSort,
   ProductUpdate,
   Review,
+  ReviewCreate,
   ReviewStatus,
   Settings,
 } from '@/lib/types'
@@ -41,17 +45,7 @@ export interface PlaceOrderInput {
   items: Pick<OrderItem, 'productId' | 'qty' | 'variant'>[]
   customer: Customer
   lang: Order['lang']
-}
-
-export interface DashboardStats {
-  revenue: number
-  orders: number
-  newOrders: number
-  conversionRate: number
-  avgBasket: number
-  daily: { date: string; orders: number; revenue: number }[]
-  topProducts: { product: Product; sold: number }[]
-  byStatus: Record<OrderStatus, number>
+  attribution: Attribution | null
 }
 
 export interface AdminNotification {
@@ -63,7 +57,11 @@ export interface AdminNotification {
   read: boolean
 }
 
-/** Every call the UI makes. The mock layer and the real API client implement it. */
+/**
+ * Every call the UI makes. The real HTTP client (./client.ts) and the dev-only
+ * mock layer implement it. The HTTP route behind each call is listed in
+ * docs/api-contract.md.
+ */
 export interface Api {
   getSettings(): Promise<Settings>
   getCategories(): Promise<Category[]>
@@ -72,6 +70,8 @@ export interface Api {
   getProductsByIds(ids: string[]): Promise<Product[]>
   getRelated(product: Product, limit?: number): Promise<Product[]>
   getReviews(productId: string): Promise<Review[]>
+  submitReview(input: ReviewCreate): Promise<Review>
+  uploadReviewPhoto(file: File): Promise<string>
   searchSuggestions(q: string): Promise<{ products: Product[]; categories: Category[] }>
   placeOrder(input: PlaceOrderInput): Promise<Order>
   trackOrder(code: string, phone: string): Promise<Order>
@@ -81,9 +81,12 @@ export interface Api {
     login(email: string, password: string): Promise<{ email: string }>
     logout(): Promise<void>
     session(): Promise<{ email: string } | null>
-    stats(): Promise<DashboardStats>
     orders(q: { status?: OrderStatus | 'all'; search?: string }): Promise<Order[]>
     updateOrder(id: string, patch: Partial<Pick<Order, 'status' | 'adminNotes'>>): Promise<Order>
+    logCall(id: string, input: CallLogInput): Promise<Order>
+    blacklist(): Promise<BlacklistEntry[]>
+    addToBlacklist(input: { phone: string; reason: string }): Promise<BlacklistEntry>
+    removeFromBlacklist(id: string): Promise<void>
     products(q: { search?: string; categoryId?: string }): Promise<Product[]>
     product(id: string): Promise<Product>
     createProduct(body: ProductCreate): Promise<Product>
@@ -96,8 +99,6 @@ export interface Api {
     reviews(status?: ReviewStatus | 'all'): Promise<(Review & { product?: Product })[]>
     setReviewStatus(id: string, status: ReviewStatus): Promise<void>
     updateSettings(body: Settings): Promise<Settings>
-    notifications(): Promise<AdminNotification[]>
-    markNotificationsRead(): Promise<void>
   }
 }
 

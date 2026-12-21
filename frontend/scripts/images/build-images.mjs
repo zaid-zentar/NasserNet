@@ -4,7 +4,7 @@
 // to src/data/images.json.
 //
 //   node scripts/images/build-images.mjs
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -89,10 +89,15 @@ const scenes = {
 // --------------------------------------------------------------------------
 const filters = `<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>`
 
-function productSvg([kind, params, bg], alt) {
+// Every product sits on the same warm paper (the store's palette), so the
+// catalogue reads as one set; the per-product tint above is no longer used.
+const PAPER = '#ece5db'
+
+function productSvg([kind, params], alt) {
+  const bg = PAPER
   const d = drawings[kind](params)
   const backdrop = alt
-    ? `<defs>${zellige(shade(bg, -0.04), shade(bg, -0.6))}</defs><rect width="1000" height="1250" fill="url(#zl)"/>`
+    ? `<defs>${zellige(shade(bg, -0.02), shade(bg, -0.14))}</defs><rect width="1000" height="1250" fill="url(#zl)"/>`
     : `<defs><radialGradient id="bgr" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="${shade(bg, 0.55)}"/><stop offset="1" stop-color="${bg}"/></radialGradient></defs><rect width="1000" height="1250" fill="url(#bgr)"/>`
   const place = alt
     ? 'translate(500 640) rotate(-7) scale(1.12) translate(-500 -500)'
@@ -166,16 +171,35 @@ for (const [key, items] of Object.entries(scenes)) {
   })
 }
 
-const browser = await chromium.launch()
-const page = await browser.newPage({ deviceScaleFactor: 1 })
-const manifest = {}
+// Chromium renders the SVG when Playwright's browser is installed; otherwise
+// sharp (librsvg) does, which needs nothing extra.
+let browser = null
+let page = null
+try {
+  browser = await chromium.launch()
+  page = await browser.newPage({ deviceScaleFactor: 1 })
+} catch {
+  console.log('Chromium not installed: rendering with sharp')
+}
+// Keep entries other scripts own (photos/* from build-photos.mjs).
+const manifestPath = join(root, 'src', 'data', 'images.json')
+const manifest = Object.fromEntries(
+  Object.entries(
+    existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {},
+  ).filter(([key]) => key.startsWith('photos/')),
+)
 
 for (const job of jobs) {
-  await page.setViewportSize({ width: job.w, height: job.h })
-  await page.setContent(
-    `<html><body style="margin:0;background:transparent">${job.svg}</body></html>`,
-  )
-  let png = await page.locator('svg').screenshot({ omitBackground: job.alpha })
+  let png
+  if (page) {
+    await page.setViewportSize({ width: job.w, height: job.h })
+    await page.setContent(
+      `<html><body style="margin:0;background:transparent">${job.svg}</body></html>`,
+    )
+    png = await page.locator('svg').screenshot({ omitBackground: job.alpha })
+  } else {
+    png = await sharp(Buffer.from(job.svg)).png().toBuffer()
+  }
   if (job.alpha) {
     // Crop transparent margins so the artwork fills its box, then keep a small gutter.
     const trimmed = await sharp(png).trim().toBuffer({ resolveWithObject: true })
@@ -217,8 +241,8 @@ for (const job of jobs) {
   }
   process.stdout.write('.')
 }
-await browser.close()
+await browser?.close()
 
 mkdirSync(join(root, 'src', 'data'), { recursive: true })
-writeFileSync(join(root, 'src', 'data', 'images.json'), JSON.stringify(manifest, null, 1) + '\n')
+writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
 console.log(`\n${jobs.length} images written`)

@@ -1,8 +1,10 @@
 /**
- * Seed data for the mock data layer (VITE_USE_MOCK=true). Shapes match
- * src/lib/types.ts so swapping in the real API changes nothing in the UI.
+ * Seed data for the dev-only mock data layer (`npm run dev:mock`). Shapes
+ * match src/lib/types.ts so the UI behaves the same on the real API. Never
+ * bundled into a build.
  */
 import type {
+  BlacklistEntry,
   Category,
   LocalizedText,
   Order,
@@ -46,7 +48,7 @@ export const categories: Category[] = [
   id: `cat-${slug}`,
   slug: slug as string,
   name: name as LocalizedText,
-  image: `local:categories/${slug}`,
+  image: `local:photos/category-${slug}`,
   order: i + 1,
 }))
 
@@ -533,6 +535,17 @@ export const products: Product[] = seeds.map((s, i) => ({
   soldCount: s.sold,
   ratingAvg: s.rating,
   ratingCount: s.ratingCount,
+  quantityOffers:
+    i % 3 === 0
+      ? [
+          { qty: 2, price: Math.round((s.after * 2 * 0.88) / 5) * 5 },
+          { qty: 3, price: Math.round((s.after * 3 * 0.8) / 5) * 5 },
+        ]
+      : [],
+  boughtTogether: [
+    `p-${String(((i + 5) % seeds.length) + 1).padStart(3, '0')}`,
+    `p-${String(((i + 11) % seeds.length) + 1).padStart(3, '0')}`,
+  ],
   createdAt: daysAgo(s.ageDays),
   updatedAt: daysAgo(Math.max(0, s.ageDays - 1)),
 }))
@@ -570,6 +583,8 @@ export const reviews: Review[] = products.flatMap((p, pi) =>
       authorName: reviewers[(pi + i) % reviewers.length]!,
       rating,
       comment: comments[(pi * 3 + i) % comments.length]!,
+      photos: i === 1 ? [p.images[1]!] : [],
+      verifiedBuyer: i % 3 !== 2,
       status: (i === 0 && pi % 5 === 0 ? 'pending' : 'approved') as Review['status'],
       createdAt: daysAgo(i * 6 + (pi % 7) + 1),
     }
@@ -611,6 +626,37 @@ const statuses: OrderStatus[] = [
   'no_answer',
   'confirmed',
   'new',
+  'returned',
+  'out_for_delivery',
+  'postponed',
+  'delivered',
+]
+const sources: (Order['attribution'] & object)[] = [
+  {
+    source: 'facebook',
+    medium: 'paid',
+    campaign: 'kaftan-ramadan',
+    content: null,
+    landingPath: '/lp/kaftan-zellige',
+  },
+  {
+    source: 'tiktok',
+    medium: 'paid',
+    campaign: 'audio-winter',
+    content: null,
+    landingPath: '/lp/headphones-studio',
+  },
+  { source: 'instagram', medium: 'social', campaign: null, content: null, landingPath: '/' },
+  { source: 'google', medium: 'cpc', campaign: 'brand', content: null, landingPath: '/shop' },
+]
+
+export const blacklist: BlacklistEntry[] = [
+  {
+    id: 'bl-1',
+    phone: '0612349011',
+    reason: 'Refused 3 parcels',
+    createdAt: daysAgo(12),
+  },
 ]
 
 export const orders: Order[] = Array.from({ length: 36 }, (_, i) => {
@@ -637,7 +683,8 @@ export const orders: Order[] = Array.from({ length: 36 }, (_, i) => {
     items,
     customer: {
       fullName: names[i % names.length]!,
-      phone: `06${String(12345678 + i * 1111).slice(0, 8)}`,
+      // Every 12th order reuses a phone, so duplicate flags have something to show.
+      phone: `06${String(12345678 + (i % 12) * 1111).slice(0, 8)}`,
       city: cities[i % cities.length]!,
       address: `${12 + i} Rue ${['Ibn Batouta', 'Hassan II', 'Al Massira', 'Zerktouni'][i % 4]}`,
       notes: i % 4 === 0 ? 'Appeler avant de livrer' : '',
@@ -649,6 +696,14 @@ export const orders: Order[] = Array.from({ length: 36 }, (_, i) => {
     status: statuses[i % statuses.length]!,
     adminNotes: '',
     lang: (['fr', 'ar', 'en'] as const)[i % 3]!,
+    callAttempts: ['no_answer', 'postponed'].includes(statuses[i % statuses.length]!)
+      ? 1 + (i % 3)
+      : 0,
+    lastCallAt: null,
+    nextCallAt: ['no_answer', 'postponed'].includes(statuses[i % statuses.length]!)
+      ? new Date(NOW + ((i % 5) - 2) * 3_600_000).toISOString()
+      : null,
+    attribution: i % 5 === 4 ? null : sources[i % sources.length]!,
     createdAt: created,
     updatedAt: created,
   }

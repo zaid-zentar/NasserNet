@@ -6,7 +6,10 @@ import { Toaster } from 'react-hot-toast'
 
 import App from '@/App'
 import '@/i18n'
+import { captureAttribution } from '@/lib/attribution'
 import '@/styles/index.css'
+
+captureAttribution()
 
 const motionFeatures = () => import('@/lib/motionFeatures').then((mod) => mod.default)
 

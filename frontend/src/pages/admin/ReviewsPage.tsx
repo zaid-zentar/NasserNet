@@ -1,14 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, MessageSquare, X } from 'lucide-react'
+import { BadgeCheck, Check, MessageSquare, X } from 'lucide-react'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 
 import { FilterTabs, Panel } from '@/components/admin/Panel'
 import { Button } from '@/components/ui/Button'
+import { Img } from '@/components/ui/Img'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Stars } from '@/components/ui/Stars'
-import { EmptyState } from '@/components/ui/States'
+import { EmptyState, ErrorState } from '@/components/ui/States'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api } from '@/lib/api'
@@ -51,7 +52,9 @@ export default function ReviewsPage() {
         }))}
       />
       <Panel className="p-0 sm:p-0">
-        {list.data?.length === 0 ? (
+        {list.isError ? (
+          <ErrorState error={list.error} onRetry={() => void list.refetch()} />
+        ) : list.data?.length === 0 ? (
           <EmptyState icon={<MessageSquare aria-hidden />} title={t('admin.reviews.empty')} />
         ) : (
           <ul className="divide-y divide-line">
@@ -68,11 +71,35 @@ export default function ReviewsPage() {
                     <span className="font-semibold">{r.authorName}</span>
                     <Stars value={r.rating} />
                     <span className="text-caption text-muted">{formatDate(r.createdAt, lang)}</span>
+                    {r.verifiedBuyer ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-mint-50 px-2 py-0.5 text-caption font-medium text-mint-700">
+                        <BadgeCheck className="size-3.5" aria-hidden />
+                        {t('product.verified')}
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-mist px-2 py-0.5 text-caption text-muted">
+                        {t('admin.reviews.unverified')}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1 text-sm text-muted">{pick(r.product?.title, lang)}</p>
                   <p className="mt-2 max-w-prose" dir="auto">
                     {r.comment}
                   </p>
+                  {!!r.photos?.length && (
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {r.photos.map((url, i) => (
+                        <li key={url}>
+                          <Img
+                            src={url}
+                            alt={t('reviewForm.photoAlt', { name: r.authorName, n: i + 1 })}
+                            sizes="80px"
+                            wrapperClassName="size-20 rounded-xl"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <div className="flex shrink-0 gap-2">
                   {r.status !== 'approved' && (

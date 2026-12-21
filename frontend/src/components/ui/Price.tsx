@@ -22,7 +22,7 @@ export function Price({
     <span className={cn('inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5', className)}>
       <span
         className={cn(
-          'tabular font-bold whitespace-nowrap',
+          'tabular font-medium whitespace-nowrap',
           onSale ? 'text-sale-600' : 'text-ink',
           size === 'lg' ? 'text-price-lg' : size === 'md' ? 'text-price' : 'text-base',
         )}
@@ -51,7 +51,7 @@ export function DiscountBadge({ percent, className }: { percent: number; classNa
   return (
     <span
       className={cn(
-        'tabular inline-flex items-center rounded-full bg-sale-600 px-2.5 py-1 text-caption font-bold text-white',
+        'tabular inline-flex items-center rounded-full bg-surface px-2.5 py-1 text-caption font-medium text-sale-600 shadow-xs',
         className,
       )}
     >

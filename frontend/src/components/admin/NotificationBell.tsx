@@ -1,15 +1,20 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Bell, MessageSquare, PackageMinus, ShoppingCart } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
+import { useAdminOrders } from '@/hooks/adminQueries'
 import { useLang } from '@/hooks/useLang'
 import { api, type AdminNotification } from '@/lib/api'
-import { formatDate } from '@/lib/formatters'
+import { formatDate, pick } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 
 const icons = { order: ShoppingCart, review: MessageSquare, stock: PackageMinus }
+const SEEN_KEY = 'nn-admin-notifications-seen'
+const LOW_STOCK = 3
+
+const readSeen = () => Number(localStorage.getItem(SEEN_KEY) ?? 0)
 const targets: Record<AdminNotification['kind'], string> = {
   order: '/admin/orders',
   review: '/admin/reviews',
@@ -19,19 +24,62 @@ const targets: Record<AdminNotification['kind'], string> = {
 export function NotificationBell() {
   const { t } = useTranslation()
   const lang = useLang()
-  const qc = useQueryClient()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
+  const [seen, setSeen] = useState(readSeen)
   const root = useRef<HTMLDivElement>(null)
-  const { data = [] } = useQuery({
-    queryKey: ['admin', 'notifications'],
-    queryFn: () => api.admin.notifications(),
-    refetchInterval: 30_000,
+  // Built from the real admin data: new orders, reviews to moderate, low stock.
+  const orders = useAdminOrders()
+  const reviews = useQuery({
+    queryKey: ['admin', 'reviews', 'pending'],
+    queryFn: () => api.admin.reviews('pending'),
+    refetchInterval: 60_000,
   })
-  const markRead = useMutation({
-    mutationFn: () => api.admin.markNotificationsRead(),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'notifications'] }),
+  const products = useQuery({
+    queryKey: ['admin', 'products', '', ''],
+    queryFn: () => api.admin.products({}),
   })
+  const data = useMemo<AdminNotification[]>(() => {
+    const list: Omit<AdminNotification, 'read'>[] = [
+      ...(orders.data ?? [])
+        .filter((o) => o.status === 'new')
+        .slice(0, 6)
+        .map((o) => ({
+          id: `o-${o.id}`,
+          kind: 'order' as const,
+          refId: o.id,
+          title: o.publicCode,
+          createdAt: o.createdAt,
+        })),
+      ...(reviews.data ?? []).slice(0, 4).map((r) => ({
+        id: `r-${r.id}`,
+        kind: 'review' as const,
+        refId: r.id,
+        title: r.authorName,
+        createdAt: r.createdAt,
+      })),
+      ...(products.data ?? [])
+        .filter((p) => p.isActive && p.stock <= LOW_STOCK)
+        .slice(0, 4)
+        .map((p) => ({
+          id: `p-${p.id}`,
+          kind: 'stock' as const,
+          refId: p.id,
+          title: pick(p.title, lang),
+          createdAt: p.updatedAt,
+        })),
+    ]
+    return list
+      .map((n) => ({ ...n, read: Date.parse(n.createdAt) <= seen }))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  }, [orders.data, reviews.data, products.data, seen, lang])
+  const markRead = {
+    mutate: () => {
+      const now = Date.now()
+      localStorage.setItem(SEEN_KEY, String(now))
+      setSeen(now)
+    },
+  }
   const unread = data.filter((n) => !n.read).length
 
   useEffect(() => {
@@ -58,7 +106,7 @@ export function NotificationBell() {
       >
         <Bell className="size-5" aria-hidden />
         {unread > 0 && (
-          <span className="tabular absolute end-1 top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-sale-600 px-1 text-[0.65rem] font-bold text-white ring-2 ring-surface">
+          <span className="tabular absolute end-1 top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-sale-600 px-1 text-[0.65rem] font-semibold text-white ring-2 ring-surface">
             {unread}
           </span>
         )}
@@ -66,12 +114,12 @@ export function NotificationBell() {
       {open && (
         <div className="absolute end-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <p className="font-bold">{t('admin.notifications.title')}</p>
+            <p className="font-semibold">{t('admin.notifications.title')}</p>
             {unread > 0 && (
               <button
                 type="button"
                 onClick={() => markRead.mutate()}
-                className="text-sm font-semibold text-brand-700 hover:underline"
+                className="text-sm font-semibold text-ink hover:underline"
               >
                 {t('admin.notifications.markRead')}
               </button>
@@ -95,15 +143,13 @@ export function NotificationBell() {
                     }}
                     className={cn(
                       'flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-start hover:bg-mist',
-                      !n.read && 'bg-brand-50/60',
+                      !n.read && 'bg-paper-2',
                     )}
                   >
                     <span
                       className={cn(
                         'mt-0.5 grid size-8 shrink-0 place-items-center rounded-full',
-                        n.kind === 'stock'
-                          ? 'bg-sale-50 text-sale-600'
-                          : 'bg-brand-50 text-brand-600',
+                        n.kind === 'stock' ? 'bg-sale-50 text-sale-600' : 'bg-paper-3 text-ink',
                       )}
                     >
                       <Icon className="size-4" aria-hidden />
@@ -116,12 +162,7 @@ export function NotificationBell() {
                         {formatDate(n.createdAt, lang, true)}
                       </span>
                     </span>
-                    {!n.read && (
-                      <span
-                        className="mt-2 size-2 shrink-0 rounded-full bg-brand-600"
-                        aria-hidden
-                      />
-                    )}
+                    {!n.read && <span className="sr-only">{t('admin.notifications.unread')}</span>}
                   </button>
                 </li>
               )

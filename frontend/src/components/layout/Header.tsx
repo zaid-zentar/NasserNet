@@ -5,6 +5,7 @@ import {
   Menu,
   MessageCircle,
   PackageSearch,
+  Heart,
   ShoppingBag,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -21,6 +22,7 @@ import { formatPrice, pick } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 import { whatsappLink } from '@/lib/whatsapp'
 import { useCartCount, useCartSubtotal } from '@/store/cartStore'
+import { wishlist } from '@/store/listStore'
 import { ui } from '@/store/uiStore'
 
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -45,11 +47,11 @@ export function AnnouncementBar() {
   }, [messages.length, reduce])
 
   return (
-    <div className="bg-ink text-white">
+    <div className="border-b border-line bg-paper-2 text-ink-2">
       <Container className="flex h-9 items-center justify-between gap-4 text-caption sm:text-sm">
         <div className="relative h-5 min-w-0 flex-1 overflow-hidden md:flex-none" aria-live="off">
           {messages.length === 0 ? (
-            <span className="text-white/80">{t('trust.cod.text')}</span>
+            <span>{t('trust.cod.text')}</span>
           ) : (
             <AnimatePresence mode="wait" initial={false}>
               <m.p
@@ -58,7 +60,7 @@ export function AnnouncementBar() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -12, opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="truncate text-center font-medium md:text-start"
+                className="truncate text-center md:text-start"
               >
                 {messages[index % messages.length]}
               </m.p>
@@ -68,7 +70,7 @@ export function AnnouncementBar() {
         <nav aria-label={t('common.help')} className="hidden items-center gap-1 md:flex">
           <Link
             to="/track"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-white/90 hover:bg-white/10"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-ink-2 transition-colors hover:bg-paper-3 hover:text-ink"
           >
             <PackageSearch className="size-4" aria-hidden />
             {t('common.trackOrder')}
@@ -77,15 +79,34 @@ export function AnnouncementBar() {
             href={whatsappLink(settings?.whatsappNumber)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-white/90 hover:bg-white/10"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-ink-2 transition-colors hover:bg-paper-3 hover:text-ink"
           >
             <MessageCircle className="size-4" aria-hidden />
             {t('common.whatsapp')}
           </a>
-          <LanguageSwitcher tone="dark" />
+          <LanguageSwitcher />
         </nav>
       </Container>
     </div>
+  )
+}
+
+function WishlistLink() {
+  const { t } = useTranslation()
+  const count = wishlist.useCount()
+  return (
+    <Link
+      to="/wishlist"
+      aria-label={`${t('wishlist.title')}, ${t('wishlist.count', { count })}`}
+      className="relative inline-grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-paper-2"
+    >
+      <Heart className="size-6" strokeWidth={1.5} aria-hidden />
+      {count > 0 && (
+        <span className="tabular absolute end-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[0.7rem] font-semibold text-paper ring-2 ring-paper">
+          {count}
+        </span>
+      )}
+    </Link>
   )
 }
 
@@ -100,10 +121,10 @@ function CartButton() {
       type="button"
       onClick={() => ui.open('cart')}
       aria-label={`${t('common.cart')}, ${t('cart.count', { count })}`}
-      className="relative inline-flex h-11 items-center gap-2.5 rounded-full ps-2.5 pe-2.5 text-ink transition-colors hover:bg-mist active:scale-95 lg:pe-4"
+      className="relative inline-flex h-11 items-center gap-2.5 rounded-full ps-2.5 pe-2.5 text-ink transition-colors hover:bg-paper-2 active:scale-95 lg:pe-4"
     >
       <span className="relative">
-        <ShoppingBag className="size-6" aria-hidden />
+        <ShoppingBag className="size-6" strokeWidth={1.5} aria-hidden />
         <AnimatePresence initial={false}>
           {count > 0 && (
             <m.span
@@ -111,7 +132,7 @@ function CartButton() {
               initial={reduce ? false : { scale: 0.4, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-              className="tabular absolute -end-2 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-sale-600 px-1 text-[0.7rem] font-bold text-white ring-2 ring-surface"
+              className="tabular absolute -end-2 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[0.7rem] font-semibold text-paper ring-2 ring-paper"
             >
               {count}
             </m.span>
@@ -120,7 +141,7 @@ function CartButton() {
       </span>
       <span className="hidden flex-col items-start leading-tight lg:flex">
         <span className="text-caption text-muted">{t('common.cart')}</span>
-        <span className="tabular text-sm font-bold">{formatPrice(subtotal, lang)}</span>
+        <span className="tabular text-sm font-medium">{formatPrice(subtotal, lang)}</span>
       </span>
     </button>
   )
@@ -178,7 +199,7 @@ function MegaMenu() {
         aria-expanded={open}
         aria-controls="mega-menu"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-11 items-center gap-2 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
       >
         <LayoutGrid className="size-4" aria-hidden />
         {t('common.allCategories')}
@@ -195,9 +216,9 @@ function MegaMenu() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-x-0 top-full z-40 border-t border-line bg-surface shadow-card"
+            className="absolute inset-x-0 top-full z-40 border-t border-line bg-surface shadow-drawer"
           >
-            <Container className="grid grid-cols-[17rem_1fr] gap-8 py-6">
+            <Container className="grid grid-cols-[18rem_1fr] gap-10 py-8">
               <ul className="flex flex-col gap-0.5 border-e border-line pe-4">
                 {categories.map((c) => (
                   <li key={c.id}>
@@ -206,16 +227,15 @@ function MegaMenu() {
                       onMouseEnter={() => setActiveSlug(c.slug)}
                       onFocus={() => setActiveSlug(c.slug)}
                       className={cn(
-                        'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
-                        active?.id === c.id ? 'bg-brand-50 text-brand-700' : 'hover:bg-mist',
+                        'flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors',
+                        active?.id === c.id ? 'bg-paper-2 text-ink' : 'text-ink-2 hover:bg-paper',
                       )}
                     >
                       <Img
                         src={c.image}
                         alt=""
-                        sizes="32px"
-                        fit="contain"
-                        wrapperClassName="size-8 shrink-0"
+                        sizes="40px"
+                        wrapperClassName="photo size-10 shrink-0 rounded-lg"
                       />
                       {pick(c.name, lang)}
                     </Link>
@@ -225,11 +245,8 @@ function MegaMenu() {
               {active && (
                 <div>
                   <div className="mb-4 flex items-baseline justify-between">
-                    <p className="font-display text-h3 font-bold">{pick(active.name, lang)}</p>
-                    <Link
-                      to={`/category/${active.slug}`}
-                      className="text-sm font-semibold text-brand-700 hover:underline"
-                    >
+                    <p className="font-display text-h2">{pick(active.name, lang)}</p>
+                    <Link to={`/category/${active.slug}`} className="text-link text-sm">
                       {t('common.viewAll')}
                     </Link>
                   </div>
@@ -241,10 +258,10 @@ function MegaMenu() {
                             src={p.images[0]!}
                             alt={pick(p.title, lang)}
                             sizes="220px"
-                            wrapperClassName="aspect-[4/5] rounded-2xl"
-                            className="transition-transform duration-500 group-hover:scale-[1.04]"
+                            wrapperClassName="aspect-[4/5] rounded-2xl bg-paper-2"
+                            className="transition-transform duration-[600ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
                           />
-                          <p className="mt-2 line-clamp-1 text-sm font-medium">
+                          <p className="mt-3 line-clamp-1 text-sm text-ink">
                             {pick(p.title, lang)}
                           </p>
                           <Price value={p.priceAfter} before={p.priceBefore} size="sm" />
@@ -268,20 +285,17 @@ function CategoryNav() {
   const { data: categories } = useCategories()
   const link = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'inline-flex h-11 shrink-0 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-mist',
-      isActive && 'text-brand-700',
+      'inline-flex h-10 shrink-0 items-center rounded-full px-3 text-sm text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink',
+      isActive && 'bg-paper-2 text-ink',
     )
   return (
-    <nav
-      aria-label={t('common.categories')}
-      className="relative hidden border-t border-line lg:block"
-    >
-      <Container className="flex items-center gap-1 py-1.5">
+    <nav aria-label={t('common.categories')} className="relative hidden lg:block">
+      <Container className="flex items-center gap-1 pb-3">
         <MegaMenu />
         <div className="ms-2 flex min-w-0 items-center gap-0.5 overflow-hidden">
           <NavLink
             to="/shop?sale=1"
-            className="inline-flex h-11 shrink-0 items-center rounded-full px-3 text-sm font-bold text-sale-600 hover:bg-sale-50"
+            className="inline-flex h-10 shrink-0 items-center rounded-full px-3 text-sm font-medium text-sale-600 transition-colors hover:bg-sale-50"
           >
             {t('common.deals')}
           </NavLink>
@@ -299,19 +313,20 @@ function CategoryNav() {
 export function Header() {
   const { t } = useTranslation()
   return (
-    <header className="sticky top-0 z-40 bg-surface/95 shadow-[0_1px_0_var(--color-line)] backdrop-blur supports-[backdrop-filter]:bg-surface/85">
-      <Container className="flex flex-wrap items-center gap-x-2 gap-y-2 py-2.5 sm:gap-x-4 lg:flex-nowrap lg:py-3">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+      <Container className="flex flex-wrap items-center gap-x-2 gap-y-3 py-3 sm:gap-x-4 lg:flex-nowrap lg:py-4">
         <IconButton
           label={t('common.menu')}
           onClick={() => ui.open('categories')}
           className="-ms-2 lg:hidden"
         >
-          <Menu className="size-6" aria-hidden />
+          <Menu className="size-6" strokeWidth={1.5} aria-hidden />
         </IconButton>
         <Logo />
-        <SearchBar className="order-last w-full lg:order-none lg:mx-6 lg:max-w-2xl lg:flex-1" />
+        <SearchBar className="order-last w-full lg:order-none lg:mx-auto lg:max-w-xl lg:flex-1" />
         <div className="ms-auto flex items-center gap-1">
           <LanguageSwitcher className="hidden sm:block md:hidden" />
+          <WishlistLink />
           <CartButton />
         </div>
       </Container>

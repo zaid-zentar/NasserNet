@@ -18,7 +18,9 @@ import { api, ApiError } from '@/lib/api'
 import { CITIES } from '@/lib/cities'
 import { formatPrice, normalizeMoroccanPhone, pick } from '@/lib/formatters'
 import type { Order } from '@/lib/types'
-import { cart, useCartLines, useCartSubtotal } from '@/store/cartStore'
+import { getAttribution } from '@/lib/attribution'
+import { LAST_ORDER_KEY } from '@/lib/orders'
+import { cart, cartLineTotal, useCartLines, useCartSubtotal } from '@/store/cartStore'
 
 import { Breadcrumbs } from './Breadcrumbs'
 
@@ -35,7 +37,7 @@ const schema = z.object({
 })
 type FormValues = z.infer<typeof schema>
 
-export const LAST_ORDER_KEY = 'nn-last-order'
+export { LAST_ORDER_KEY }
 
 export default function CheckoutPage() {
   const { t } = useTranslation()
@@ -67,6 +69,7 @@ export default function CheckoutPage() {
           notes: v.notes ?? '',
         },
         lang,
+        attribution: getAttribution(),
       }),
     onSuccess: (order: Order) => {
       sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order))
@@ -104,7 +107,7 @@ export default function CheckoutPage() {
         items={[{ label: t('common.cart'), to: '/cart' }, { label: t('checkout.title') }]}
       />
       <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
-        <h1 className="font-display text-h1 font-bold tracking-tight">{t('checkout.title')}</h1>
+        <h1 className="font-display text-h1">{t('checkout.title')}</h1>
         <p className="flex items-center gap-1.5 text-sm text-muted">
           <Lock className="size-4" aria-hidden />
           {t('checkout.secure')}
@@ -121,7 +124,7 @@ export default function CheckoutPage() {
             aria-labelledby="co-delivery"
             className="rounded-3xl border border-line p-5 sm:p-7"
           >
-            <h2 id="co-delivery" className="mb-5 font-display text-h3 font-bold">
+            <h2 id="co-delivery" className="mb-5 font-display text-h3">
               {t('checkout.delivery')}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -182,7 +185,7 @@ export default function CheckoutPage() {
           </section>
 
           <section aria-labelledby="co-pay" className="rounded-3xl border border-line p-5 sm:p-7">
-            <h2 id="co-pay" className="mb-4 font-display text-h3 font-bold">
+            <h2 id="co-pay" className="mb-4 font-display text-h3">
               {t('checkout.payment')}
             </h2>
             <label className="flex cursor-pointer items-start gap-4 rounded-2xl border-2 border-mint-600 bg-mint-50 p-4">
@@ -193,7 +196,7 @@ export default function CheckoutPage() {
                 className="mt-1 size-5 accent-mint-600"
               />
               <span className="flex-1">
-                <span className="flex items-center gap-2 font-bold">
+                <span className="flex items-center gap-2 font-semibold">
                   <Banknote className="size-5 text-mint-600" aria-hidden />
                   {t('checkout.codTitle')}
                 </span>
@@ -205,7 +208,7 @@ export default function CheckoutPage() {
 
         <aside aria-labelledby="co-summary" className="lg:sticky lg:top-40 lg:self-start">
           <div className="flex flex-col gap-5 rounded-3xl bg-mist p-5 sm:p-7">
-            <h2 id="co-summary" className="font-display text-h3 font-bold">
+            <h2 id="co-summary" className="font-display text-h3">
               {t('checkout.summary')}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -218,7 +221,7 @@ export default function CheckoutPage() {
                       sizes="56px"
                       wrapperClassName="aspect-[4/5] w-14 rounded-xl"
                     />
-                    <span className="tabular absolute -end-2 -top-2 grid size-6 place-items-center rounded-full bg-ink text-caption font-bold text-white">
+                    <span className="tabular absolute -end-2 -top-2 grid size-6 place-items-center rounded-full bg-ink text-caption font-semibold text-white">
                       {l.qty}
                     </span>
                   </span>
@@ -231,7 +234,7 @@ export default function CheckoutPage() {
                     )}
                   </span>
                   <span className="tabular text-sm font-semibold">
-                    {formatPrice(l.price * l.qty, lang)}
+                    {formatPrice(cartLineTotal(l), lang)}
                   </span>
                 </li>
               ))}

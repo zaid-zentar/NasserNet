@@ -24,7 +24,7 @@ export default function LegalPage({ doc }: { doc: 'privacy' | 'terms' | 'returns
       <div className="mt-6 grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <nav aria-labelledby="toc" className="hidden lg:block">
           <div className="sticky top-40">
-            <p id="toc" className="mb-3 text-sm font-bold">
+            <p id="toc" className="mb-3 text-sm font-semibold">
               {t('legal.toc')}
             </p>
             <ol className="flex flex-col gap-1 border-s border-line">
@@ -42,13 +42,13 @@ export default function LegalPage({ doc }: { doc: 'privacy' | 'terms' | 'returns
           </div>
         </nav>
         <article className="max-w-prose">
-          <h1 className="font-display text-h1 font-bold tracking-tight">{title}</h1>
+          <h1 className="font-display text-h1">{title}</h1>
           <p className="mt-2 text-sm text-muted">
             {t('legal.updated', { date: formatDate(UPDATED, lang) })}
           </p>
           {sections.map((s, i) => (
             <section key={s.h} id={`s-${i}`} className="mt-8 scroll-mt-40">
-              <h2 className="font-display text-h3 font-bold">{s.h}</h2>
+              <h2 className="font-display text-h3">{s.h}</h2>
               <p className="mt-2 text-lg leading-relaxed text-ink-2">{s.p}</p>
             </section>
           ))}

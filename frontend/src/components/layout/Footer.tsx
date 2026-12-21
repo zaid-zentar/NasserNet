@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { Container } from '@/components/ui/Container'
+import photos from '@/data/photos.json'
 import { useCategories, useSettings } from '@/hooks/queries'
 import { useLang } from '@/hooks/useLang'
 import { USE_MOCK } from '@/lib/env'
@@ -11,7 +12,7 @@ import { ui } from '@/store/uiStore'
 
 import { whatsappLink } from '@/lib/whatsapp'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import { Logo } from './Logo'
+import { LogoMark } from './Logo'
 
 const social: {
   key: 'facebook' | 'instagram' | 'tiktok' | 'youtube'
@@ -45,33 +46,34 @@ export function Footer() {
   const lang = useLang()
   const { data: categories } = useCategories()
   const { data: settings } = useSettings()
-  const heading = 'mb-3 text-sm font-bold text-white'
-  const link = 'inline-block py-1 text-sm text-white/70 transition-colors hover:text-white'
+  const heading = 'mb-4 text-sm text-muted'
+  const link =
+    'inline-block py-1.5 text-[0.9375rem] text-ink-2 transition-colors hover:text-ink hover:underline hover:decoration-line-strong hover:underline-offset-4'
+  const credits = Object.values(photos)
 
   return (
-    <footer className="mt-16 bg-brand-950 pb-20 text-white lg:pb-0">
-      <div className="border-b border-white/10">
-        <Container className="flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center">
+    <footer className="mt-24 border-t border-line bg-paper-2 pb-24 text-ink lg:mt-32 lg:pb-0">
+      <div className="border-b border-line">
+        <Container className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-end sm:py-16">
           <div>
-            <p className="font-display text-h3 font-bold">{t('footer.newsletter')}</p>
-            <p className="text-white/70">{t('footer.newsletterText')}</p>
+            <p className="font-display text-h2">{t('footer.newsletter')}</p>
+            <p className="mt-2 text-ink-2">{t('footer.newsletterText')}</p>
           </div>
           <a
             href={whatsappLink(settings?.whatsappNumber)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-mint-600 px-6 font-semibold text-white hover:bg-mint-700"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-mint-600 px-6 font-medium text-paper transition-colors hover:bg-mint-700"
           >
-            <MessageCircle className="size-5" aria-hidden />
+            <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
             {t('common.chatOnWhatsapp')}
           </a>
         </Container>
       </div>
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
-          <Logo inverted />
-          <p className="mt-4 text-sm text-white/70">{t('footer.tagline')}</p>
-          <p className="mt-5 mb-2 text-sm font-bold">{t('footer.follow')}</p>
+          <p className="text-ink-2">{t('footer.tagline')}</p>
+          <p className="mt-6 mb-3 text-sm text-muted">{t('footer.follow')}</p>
           <ul className="flex gap-2">
             {social
               .filter((s) => settings?.socialLinks[s.key])
@@ -82,7 +84,7 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="grid size-10 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+                    className="grid size-10 place-items-center rounded-full border border-line-strong text-ink-2 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
                   >
                     <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden>
                       <path d={s.path} />
@@ -156,17 +158,50 @@ export function Footer() {
           </ul>
         </nav>
       </Container>
-      <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-3 py-5 text-caption text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <Container className="overflow-hidden">
+        <p
+          dir="ltr"
+          aria-hidden
+          className="flex items-end gap-[0.12em] font-[Fraunces,Fraunces_Fallback,Georgia,serif] text-[clamp(3.5rem,15.5vw,14.5rem)] leading-[0.8] font-light tracking-[-0.045em] text-ink select-none"
+        >
+          <LogoMark className="mb-[0.06em] size-[0.72em] shrink-0" />
+          NasserNet
+        </p>
+      </Container>
+      <div className="mt-8 border-t border-line">
+        <Container className="flex flex-col gap-3 py-6 text-caption text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-          {USE_MOCK && <p className="text-saffron-300">{t('common.mockBanner')}</p>}
+          {USE_MOCK && <p className="text-saffron-700">{t('common.mockBanner')}</p>}
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <Banknote className="size-4" aria-hidden />
+              <Banknote className="size-4 text-mint-600" strokeWidth={1.5} aria-hidden />
               {t('footer.payment')}
             </span>
-            <LanguageSwitcher tone="dark" />
+            <LanguageSwitcher />
           </div>
+        </Container>
+        <Container>
+          <p
+            data-credits
+            className="border-t border-line py-5 text-[0.75rem] leading-relaxed text-subtle"
+          >
+            {t('footer.photos')}:{' '}
+            {credits.map((c, i) => (
+              <span key={c.page}>
+                {i > 0 && ', '}
+                <a
+                  href={c.page}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-ink hover:underline"
+                >
+                  {c.author}
+                </a>{' '}
+                ({c.license})
+              </span>
+            ))}
+            , Wikimedia Commons
+          </p>
         </Container>
       </div>
     </footer>

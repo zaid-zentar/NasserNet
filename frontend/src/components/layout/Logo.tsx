@@ -2,7 +2,23 @@ import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/utils'
 
-/** Wordmark with the eight-pointed star (khatam) mark. */
+/** The doorway arch: the NasserNet mark. */
+export function LogoMark({ className, inverted }: { className?: string; inverted?: boolean }) {
+  return (
+    <svg viewBox="0 0 32 32" className={cn('size-7', className)} aria-hidden>
+      <path
+        d="M6 29V14.5C6 8.7 10.5 4 16 4s10 4.7 10 10.5V29Z"
+        className={inverted ? 'fill-paper' : 'fill-ink'}
+      />
+      <path
+        d="M11 29V16.2c0-3 2.2-5.4 5-5.4s5 2.4 5 5.4V29Z"
+        className={inverted ? 'fill-ink' : 'fill-paper'}
+      />
+    </svg>
+  )
+}
+
+/** Wordmark: the arch and "NasserNet" in the light serif. */
 export function Logo({ className, inverted }: { className?: string; inverted?: boolean }) {
   return (
     <Link
@@ -11,20 +27,14 @@ export function Logo({ className, inverted }: { className?: string; inverted?: b
       aria-label="NasserNet"
       className={cn('inline-flex shrink-0 items-center gap-2 rounded-lg', className)}
     >
-      <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-        <path
-          d="M16 1.5 20.6 6.4h6.9v6.9L32 16l-4.5 2.7v6.9h-6.9L16 30.5l-4.6-4.9H4.5v-6.9L0 16l4.5-2.7V6.4h6.9Z"
-          className={inverted ? 'fill-white' : 'fill-brand-600'}
-        />
-        <circle cx="16" cy="16" r="5.2" className="fill-saffron-400" />
-      </svg>
+      <LogoMark inverted={inverted} />
       <span
         className={cn(
-          'font-[Bricolage_Grotesque,Bricolage_Fallback,Inter,sans-serif] text-[1.45rem] font-extrabold leading-none tracking-[-0.03em]',
-          inverted ? 'text-white' : 'text-ink',
+          'font-[Fraunces,Fraunces_Fallback,Georgia,serif] text-[1.55rem] leading-none font-normal tracking-[-0.02em]',
+          inverted ? 'text-paper' : 'text-ink',
         )}
       >
-        Nasser<span className={inverted ? 'text-saffron-300' : 'text-brand-600'}>Net</span>
+        NasserNet
       </span>
     </Link>
   )

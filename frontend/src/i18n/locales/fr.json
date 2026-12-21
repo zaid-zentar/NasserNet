@@ -38,7 +38,11 @@
     "chatOnWhatsapp": "Écrivez-nous sur WhatsApp",
     "mockBanner": "Mode démo : données d’exemple, aucune vraie commande n’est passée."
   },
-  "lang": { "ar": "العربية", "fr": "Français", "en": "English" },
+  "lang": {
+    "ar": "العربية",
+    "fr": "Français",
+    "en": "English"
+  },
   "search": {
     "placeholder": "Caftan, casque, argan…",
     "label": "Rechercher des produits",
@@ -50,13 +54,22 @@
     "popularTerms": ["Caftan", "Babouches", "Casque", "Argan", "Montre"]
   },
   "trust": {
-    "cod": { "title": "Paiement à la livraison", "text": "Payez à la réception du colis" },
+    "cod": {
+      "title": "Paiement à la livraison",
+      "text": "Payez à la réception du colis"
+    },
     "delivery": {
       "title": "Livraison partout au Maroc",
       "text": "En 24 à 72 h dans toutes les villes"
     },
-    "returns": { "title": "Retours faciles", "text": "7 jours pour changer d’avis" },
-    "support": { "title": "Support WhatsApp", "text": "Réponse 7 jours sur 7" }
+    "returns": {
+      "title": "Retours faciles",
+      "text": "7 jours pour changer d’avis"
+    },
+    "support": {
+      "title": "Support WhatsApp",
+      "text": "Réponse 7 jours sur 7"
+    }
   },
   "home": {
     "hero": [
@@ -77,8 +90,14 @@
       }
     ],
     "heroAside": [
-      { "title": "Babouches dès 199 MAD", "cta": "Voir les chaussures" },
-      { "title": "Soins à l’argan pressé à froid", "cta": "Voir la beauté" }
+      {
+        "title": "Babouches dès 199 MAD",
+        "cta": "Voir les chaussures"
+      },
+      {
+        "title": "Soins à l’argan pressé à froid",
+        "cta": "Voir la beauté"
+      }
     ],
     "slide": "Diapositive {{n}} sur {{total}}",
     "goToSlide": "Aller à la diapositive {{n}}",
@@ -101,7 +120,14 @@
         "text": "Cuir, toile et tout ce qu’il faut pour tout emporter.",
         "cta": "Découvrir les sacs"
       }
-    ]
+    ],
+    "lead": {
+      "title": "De belles choses, livrées partout au Maroc",
+      "text": "Mode, high-tech, maison et beauté. Vous payez le livreur à la réception.",
+      "cta": "Parcourir la boutique",
+      "secondary": "Les offres du jour",
+      "caption": "Lanternes du souk Haddadine, Marrakech"
+    }
   },
   "time": {
     "h": "h",
@@ -217,7 +243,8 @@
     "removed": "Retiré du panier",
     "undo": "Annuler",
     "maxStock": "Seulement {{count}} disponibles",
-    "codNote": "Vous payez en espèces à la réception."
+    "codNote": "Vous payez en espèces à la réception.",
+    "offerApplied": "Offre quantité appliquée"
   },
   "checkout": {
     "title": "Commande",
@@ -281,11 +308,16 @@
       "shipped": "En route",
       "delivered": "Livrée",
       "cancelled": "Annulée",
-      "no_answer": "Nous n’avons pas pu vous joindre"
+      "no_answer": "Nous n’avons pas pu vous joindre",
+      "postponed": "Livraison reportée",
+      "out_for_delivery": "En cours de livraison",
+      "returned": "Retourné"
     },
     "statusHelp": {
       "no_answer": "Appelez-nous ou écrivez-nous sur WhatsApp pour confirmer votre commande.",
-      "cancelled": "Cette commande a été annulée. Contactez-nous s’il s’agit d’une erreur."
+      "cancelled": "Cette commande a été annulée. Contactez-nous s’il s’agit d’une erreur.",
+      "postponed": "Nous vous appellerons le jour choisi pour livrer votre commande.",
+      "returned": "Ce colis nous est revenu. Contactez-nous si vous le voulez toujours."
     },
     "items": "Articles"
   },
@@ -297,9 +329,18 @@
       "Nous travaillons avec des artisans marocains pour les babouches, tajines, lanternes et caftans, et avec des distributeurs de confiance pour le high-tech, pour que chaque appareil arrive avec sa garantie."
     ],
     "stats": [
-      { "value": "120+", "label": "villes livrées" },
-      { "value": "24–72 h", "label": "délai de livraison" },
-      { "value": "7 jours", "label": "pour retourner un article" }
+      {
+        "value": "120+",
+        "label": "villes livrées"
+      },
+      {
+        "value": "24–72 h",
+        "label": "délai de livraison"
+      },
+      {
+        "value": "7 jours",
+        "label": "pour retourner un article"
+      }
     ]
   },
   "contact": {
@@ -436,7 +477,8 @@
     "newsletter": "Les promos sur WhatsApp",
     "newsletterText": "Recevez les ventes flash avant tout le monde.",
     "rights": "© {{year}} NasserNet. Tous droits réservés.",
-    "payment": "Paiement : à la livraison"
+    "payment": "Paiement : à la livraison",
+    "photos": "Photographies"
   },
   "nav": {
     "home": "Accueil",
@@ -454,7 +496,9 @@
       "submit": "Se connecter",
       "submitting": "Connexion…",
       "error": "E-mail ou mot de passe incorrect.",
-      "mockHint": "Mode démo : n’importe quel e-mail et un mot de passe de 6 caractères ou plus."
+      "mockHint": "Mode démo : n’importe quel e-mail et un mot de passe de 6 caractères ou plus.",
+      "notAdmin": "Ce compte n’a pas d’accès administrateur.",
+      "unavailable": "Connexion indisponible. Vérifiez la configuration Firebase."
     },
     "logout": "Se déconnecter",
     "nav": {
@@ -464,7 +508,9 @@
       "categories": "Catégories",
       "reviews": "Avis",
       "settings": "Paramètres",
-      "viewStore": "Voir la boutique"
+      "viewStore": "Voir la boutique",
+      "calls": "Appels à passer",
+      "blacklist": "Liste noire"
     },
     "dashboard": {
       "revenue": "CA livré",
@@ -493,7 +539,9 @@
       "changeStatus": "Changer le statut",
       "updated": "Commande mise à jour",
       "call": "Appeler",
-      "open": "Ouvrir la commande {{code}}"
+      "open": "Ouvrir la commande {{code}}",
+      "source": "Source",
+      "flaggedOnly": "Signalées uniquement"
     },
     "products": {
       "new": "Nouveau produit",
@@ -562,7 +610,8 @@
       "approve": "Approuver",
       "reject": "Refuser",
       "empty": "Aucun avis dans cette liste.",
-      "updated": "Avis mis à jour"
+      "updated": "Avis mis à jour",
+      "unverified": "Non vérifié"
     },
     "settings": {
       "store": "Boutique",
@@ -583,7 +632,174 @@
       "order": "Nouvelle commande {{title}}",
       "review": "Avis de {{title}} à modérer",
       "stock": "Stock faible : {{title}}",
-      "open": "Notifications, {{count}} non lues"
+      "open": "Notifications, {{count}} non lues",
+      "unread": "Non lue"
+    },
+    "risk": {
+      "duplicate": "Numéro répété",
+      "refuser": "A déjà refusé",
+      "blacklisted": "Liste noire"
+    },
+    "history": {
+      "title": "Historique du numéro",
+      "orders": "Commandes",
+      "open": "Historique du numéro"
+    },
+    "blacklist": {
+      "text": "Les commandes de ces numéros sont signalées dans les commandes et la file d’appels.",
+      "empty": "Aucun numéro bloqué.",
+      "add": "Mettre en liste noire",
+      "addTitle": "Bloquer un numéro",
+      "remove": "Débloquer",
+      "reason": "Motif",
+      "defaultReason_one": "{{count}} colis refusé",
+      "defaultReason_other": "{{count}} colis refusés",
+      "added": "Numéro ajouté à la liste noire",
+      "removed": "Numéro retiré de la liste noire",
+      "failed": "La liste noire n’a pas pu être mise à jour.",
+      "exists": "Ce numéro est déjà en liste noire.",
+      "unavailable": "La liste noire n’est pas encore disponible sur le serveur.",
+      "record": "{{orders}} commandes, {{returned}} refusées",
+      "suggested": "Suggestions",
+      "suggestedText_one": "Numéros ayant refusé {{count}} colis ou plus, pas encore bloqués.",
+      "suggestedText_other": "Numéros ayant refusé {{count}} colis ou plus, pas encore bloqués.",
+      "noSuggestions": "Aucun numéro n’a refusé autant de colis."
+    },
+    "calls": {
+      "due": "À appeler",
+      "later": "Programmés",
+      "empty": "Aucun appel en attente. Bravo.",
+      "notCalled": "Pas encore appelé",
+      "attempts_one": "{{count}} appel",
+      "attempts_other": "{{count}} appels",
+      "nextCall": "Rappeler {{date}}",
+      "outcome": "Résultat de l’appel",
+      "confirm": "Confirmée",
+      "noAnswer": "Pas de réponse",
+      "postpone": "Reporter",
+      "cancel": "Annuler la commande",
+      "confirmCancel": "Annuler la commande {{code}} ?",
+      "retryIn": "Rappeler dans",
+      "hours_one": "{{count}} heure",
+      "hours_other": "{{count}} heures",
+      "callBackOn": "Livrer ou rappeler le",
+      "note": "Note",
+      "failed": "Le résultat de l’appel n’a pas été enregistré.",
+      "logged": {
+        "confirmed": "Commande {{code}} confirmée",
+        "no_answer": "Pas de réponse noté pour {{code}}",
+        "postponed": "Commande {{code}} reportée",
+        "cancelled": "Commande {{code}} annulée"
+      },
+      "tipsTitle": "Avant d’appeler",
+      "tips": [
+        "Appelez d’abord les commandes les plus anciennes.",
+        "Répétez les articles, la taille, le total et l’adresse avec le client.",
+        "Sans réponse, envoyez le message WhatsApp, puis rappelez plus tard.",
+        "Vérifiez l’historique du numéro avant de confirmer."
+      ],
+      "whatsappText": "Bonjour {{name}}, ici NasserNet pour votre commande {{code}} ({{total}} MAD, paiement à la livraison). Pouvez-vous la confirmer pour qu’on l’expédie aujourd’hui ?"
+    },
+    "cod": {
+      "collected": "Revenu encaissé",
+      "orderedValue": "Commandé : {{value}}",
+      "confirmationRate": "Taux de confirmation",
+      "confirmationHint": "Confirmées parmi les commandes appelées",
+      "deliveryRate": "Taux de livraison",
+      "inTransit_one": "{{count}} colis en route",
+      "inTransit_other": "{{count}} colis en route",
+      "refusalRate": "Taux de refus",
+      "refusalHint": "Retournés parmi les colis terminés",
+      "openQueue": "Ouvrir la file d’appels",
+      "sources": "Sources publicitaires",
+      "sourcesHint": "D’après les balises utm_source",
+      "bySource": "Commandes par source publicitaire",
+      "source": "Source / campagne",
+      "noSources": "Aucune commande pour l’instant.",
+      "direct": "Direct ou sans balise",
+      "byCity": "Refus par ville",
+      "byProduct": "Refus par produit",
+      "orders": "Commandes"
+    },
+    "offers": {
+      "title": "Offres par quantité",
+      "hint": "Prix total pour plusieurs unités, ex. 2 pour 349. Affiché sur la fiche produit.",
+      "qty": "Unités",
+      "price": "Total (MAD)",
+      "add": "Ajouter une offre",
+      "remove": "Retirer l’offre {{n}}",
+      "invalid": "2 unités minimum et un total inférieur à {{full}}.",
+      "saving": "Le client économise {{amount}}"
+    },
+    "bundle": {
+      "title": "Souvent achetés ensemble",
+      "hint": "Jusqu’à 3 produits proposés avec celui-ci. Vide : produits similaires.",
+      "choose": "Choisir un produit",
+      "remove": "Retirer {{name}}"
     }
+  },
+  "wishlist": {
+    "title": "Favoris",
+    "text": "Enregistrés sur cet appareil. Touchez le cœur d’un produit pour l’ajouter.",
+    "count_one": "{{count}} enregistré",
+    "count_other": "{{count}} enregistrés",
+    "add": "Ajouter {{name}} aux favoris",
+    "remove": "Retirer {{name}} des favoris",
+    "added": "Ajouté à vos favoris",
+    "removed": "Retiré de vos favoris",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "clear": "Vider la liste",
+    "emptyTitle": "Aucun favori pour l’instant",
+    "emptyText": "Touchez le cœur d’un produit pour le garder ici."
+  },
+  "recent": {
+    "title": "Vus récemment"
+  },
+  "offers": {
+    "title": "Achetez plus, payez moins",
+    "units_one": "{{count}} unité",
+    "units_other": "{{count}} unités",
+    "best": "Meilleur prix",
+    "save": "Vous économisez {{amount}}"
+  },
+  "bundle": {
+    "title": "Souvent achetés ensemble",
+    "thisItem": "Cet article : {{name}}",
+    "total_one": "Prix pour {{count}} article",
+    "total_other": "Prix pour {{count}} articles",
+    "addAll_one": "Ajouter {{count}} article au panier",
+    "addAll_other": "Ajouter les {{count}} au panier",
+    "added_one": "{{count}} article ajouté au panier",
+    "added_other": "{{count}} articles ajoutés au panier"
+  },
+  "reviewForm": {
+    "title": "Donner votre avis",
+    "rating": "Votre note",
+    "name": "Votre nom",
+    "phoneHint": "Sert uniquement au badge « achat vérifié ». Jamais publié.",
+    "comment": "Votre avis",
+    "photos": "Photos (facultatif)",
+    "photosHint": "Jusqu’à 3 photos, JPG, PNG ou WebP, 5 Mo chacune.",
+    "addPhoto": "Ajouter",
+    "removePhoto": "Retirer la photo {{n}}",
+    "photoAlt": "Photo {{n}} de {{name}}",
+    "submit": "Envoyer l’avis",
+    "thanks": "Merci pour votre avis",
+    "moderation": "Il apparaîtra ici après vérification.",
+    "errors": {
+      "photo": "Images JPG, PNG ou WebP de 5 Mo maximum.",
+      "upload": "La photo n’a pas pu être envoyée. Réessayez.",
+      "name": "Entrez votre nom",
+      "rating": "Choisissez une note",
+      "comment": "Écrivez au moins 10 caractères",
+      "failed": "L’avis n’a pas été envoyé. Réessayez dans un instant."
+    }
+  },
+  "landing": {
+    "help": "Une question ? WhatsApp",
+    "orderTitle": "Commandez, payez à la livraison",
+    "confirm": "Confirmer ma commande",
+    "orderNow": "Commander"
   }
 }

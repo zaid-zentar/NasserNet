@@ -27,10 +27,10 @@ export function EmptyState({
         className,
       )}
     >
-      <div className="mb-5 grid size-20 place-items-center rounded-full bg-brand-50 text-brand-600 [&>svg]:size-9">
+      <div className="mb-5 grid size-20 place-items-center rounded-full bg-paper-2 text-brand-600 [&>svg]:size-9">
         {icon}
       </div>
-      <h2 className="font-display text-h3 font-bold">{title}</h2>
+      <h2 className="font-display text-h3">{title}</h2>
       {text && <p className="mt-2 text-muted">{text}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -59,7 +59,7 @@ export function ErrorState({
       <div className="mb-5 grid size-20 place-items-center rounded-full bg-sale-50 text-sale-600">
         <RefreshCw className="size-8" aria-hidden />
       </div>
-      <h2 className="font-display text-h3 font-bold">{t('errors.title')}</h2>
+      <h2 className="font-display text-h3">{t('errors.title')}</h2>
       <p className="mt-2 text-muted">{unavailable ? t('errors.unavailable') : t('errors.text')}</p>
       {onRetry && (
         <Button variant="secondary" className="mt-6" onClick={onRetry}>

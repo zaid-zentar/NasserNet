@@ -9,7 +9,7 @@ import { Quantity } from '@/components/ui/Quantity'
 import { useLang } from '@/hooks/useLang'
 import { formatPrice, pick } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
-import { cart, type CartLine } from '@/store/cartStore'
+import { cart, cartLineTotal, type CartLine } from '@/store/cartStore'
 
 export function CartLineItem({
   line,
@@ -59,7 +59,7 @@ export function CartLineItem({
           <Link
             to={`/product/${line.slug}`}
             onClick={onNavigate}
-            className="line-clamp-2 text-sm font-semibold hover:text-brand-700"
+            className="line-clamp-2 text-sm font-semibold hover:text-ink"
           >
             {name}
           </Link>
@@ -81,11 +81,20 @@ export function CartLineItem({
             onChange={(q) => cart.setQty(line.key, q)}
           />
           <div className="text-end">
-            <Price value={line.price * line.qty} size="sm" />
-            {line.qty > 1 && (
-              <p className="tabular text-caption text-muted">
-                {line.qty} × {formatPrice(line.price, lang)}
-              </p>
+            {cartLineTotal(line) < line.qty * line.price ? (
+              <>
+                <Price value={cartLineTotal(line)} before={line.qty * line.price} size="sm" />
+                <p className="text-caption font-medium text-mint-700">{t('cart.offerApplied')}</p>
+              </>
+            ) : (
+              <>
+                <Price value={cartLineTotal(line)} size="sm" />
+                {line.qty > 1 && (
+                  <p className="tabular text-caption text-muted">
+                    {line.qty} × {formatPrice(line.price, lang)}
+                  </p>
+                )}
+              </>
             )}
           </div>
         </div>

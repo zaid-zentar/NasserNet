@@ -43,7 +43,7 @@ export default function ContactPage() {
 
   return (
     <Container className="py-10 sm:py-14">
-      <h1 className="font-display text-h1 font-bold tracking-tight">{t('contact.title')}</h1>
+      <h1 className="font-display text-h1">{t('contact.title')}</h1>
       <p className="mt-3 max-w-xl text-lg text-muted">{t('contact.lead')}</p>
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
         <div className="flex flex-col gap-3">
@@ -55,9 +55,7 @@ export default function ContactPage() {
           >
             <MessageCircle className="size-8 shrink-0" aria-hidden />
             <span>
-              <span className="block font-display text-h3 font-bold">
-                {t('common.chatOnWhatsapp')}
-              </span>
+              <span className="block font-display text-h3">{t('common.chatOnWhatsapp')}</span>
               <span className="tabular block text-white/85" dir="ltr">
                 {settings?.whatsappNumber}
               </span>
@@ -83,7 +81,7 @@ export default function ContactPage() {
           noValidate
           className="flex flex-col gap-4 rounded-3xl border border-line p-5 sm:p-7"
         >
-          <h2 className="font-display text-h3 font-bold">{t('contact.formTitle')}</h2>
+          <h2 className="font-display text-h3">{t('contact.formTitle')}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t('contact.name')} error={err('name')}>
               {(p) => <Input {...p} {...register('name')} autoComplete="name" />}

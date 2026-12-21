@@ -129,10 +129,7 @@ export function Sheet({
                 !hideTitle && 'border-b border-line',
               )}
             >
-              <h2
-                id="sheet-title"
-                className={cn('font-display text-h3 font-bold', hideTitle && 'sr-only')}
-              >
+              <h2 id="sheet-title" className={cn('font-display text-h3', hideTitle && 'sr-only')}>
                 {title}
               </h2>
               <IconButton label={t('common.close')} onClick={onClose} className="-me-2 ms-auto">

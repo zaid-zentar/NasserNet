@@ -1,3 +1,10 @@
+/* Hallmark · shape: Catalogue (store) · genre: editorial · theme: Atelier (deal 2/3, seed online-store-morocco-selling-1767·3922ece2·2026-12-20·r0) · redesign: full
+ * hero: Stage · nav: edge-aligned bar over a quiet category row · footer: mast · imagery: photographs 11 (library) + the catalogue's product images · signature: the category wall, eight photographs as the store's window
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the product images are drawn artwork until real photos are uploaded; they sit on paper-2 mats so they read as one set */
+/* Hallmark · waive 26b · active states are Tailwind classes in the components (active:scale-[0.98] in Button.tsx, active:scale-90 on the quick add) · a CSS-only lint cannot read TSX */
+/* Hallmark · waive 37 · Noto Naskh Arabic and IBM Plex Sans Arabic load only for U+0600 to U+06FF · each script uses two families */
+/* Theme notes (Atelier, softened at the user's request): rounded cards and pill buttons; a solid ink buy button; terracotta only for sale prices and low stock; a still paper grain in place of the WebGL air, so phones load fast. */
 @import 'tailwindcss';
 @import './fonts.css';
 @import './theme.css';
@@ -10,13 +17,15 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-size-adjust: 100%;
-    scroll-padding-top: 9rem;
+    scroll-padding-top: 8rem;
+    overflow-x: clip;
+    scrollbar-color: var(--color-line-strong) var(--color-paper);
   }
 
-  /* Arabic: Cairo everywhere, taller leading, never tracked. */
+  /* Arabic: Plex Sans Arabic for reading, Naskh for heads, never tracked. */
   html:lang(ar) {
     --font-sans: var(--font-arabic);
-    --font-display: var(--font-arabic);
+    --font-display: var(--font-arabic-display);
     line-height: 1.75;
   }
   html:lang(ar) *,
@@ -25,24 +34,49 @@
     letter-spacing: 0 !important;
   }
   html:lang(ar) :is(h1, h2, h3, h4) {
-    line-height: 1.4;
+    line-height: 1.45;
+  }
+  html:lang(ar) .font-display {
+    font-weight: 500;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: var(--color-surface);
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    background-image: var(--grain);
+    background-size: 180px;
     color: var(--color-ink);
   }
 
+  :root {
+    /* A still paper grain (feTurbulence), multiplied very lightly. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--color-brand-500);
     outline-offset: 2px;
     border-radius: 6px;
+    transition: none;
   }
 
   ::selection {
     background: var(--color-brand-100);
+    color: var(--color-ink);
   }
 
   button,
@@ -58,6 +92,41 @@
   }
 }
 
+@layer components {
+  /* Heads: the light serif, one weight, one colour. */
+  .font-display {
+    font-weight: 300;
+    letter-spacing: -0.018em;
+    font-optical-sizing: auto;
+  }
+
+  /* A picture hung like a print: a thin warm mat and a soft shadow. */
+  .print {
+    background: var(--color-surface);
+    padding: 0.625rem;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Library photographs share one warm treatment. */
+  .photo img {
+    filter: sepia(0.22) saturate(0.9) contrast(0.95);
+  }
+
+  /* An underlined text link in slate. */
+  .text-link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-brand-400);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 160ms var(--ease-out-soft);
+  }
+  .text-link:hover {
+    text-decoration-color: var(--color-ink);
+  }
+}
+
 @layer utilities {
   .tabular {
     font-variant-numeric: tabular-nums;
@@ -68,39 +137,21 @@
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
-  /* Eight-pointed star (khatam), the zellige motif used for category tiles. */
-  .khatam {
-    clip-path: polygon(
-      50% 0%,
-      64.6% 14.6%,
-      85.4% 14.6%,
-      85.4% 35.4%,
-      100% 50%,
-      85.4% 64.6%,
-      85.4% 85.4%,
-      64.6% 85.4%,
-      50% 100%,
-      35.4% 85.4%,
-      14.6% 85.4%,
-      14.6% 64.6%,
-      0% 50%,
-      14.6% 35.4%,
-      14.6% 14.6%,
-      35.4% 14.6%
-    );
-  }
   .flip-rtl:where([dir='rtl'] *) {
     transform: scaleX(-1);
   }
   .skeleton {
     background: linear-gradient(
       90deg,
-      var(--color-mist) 0%,
-      var(--color-line) 50%,
-      var(--color-mist) 100%
+      var(--color-paper-2) 0%,
+      var(--color-paper-3) 50%,
+      var(--color-paper-2) 100%
     );
     background-size: 200% 100%;
-    animation: shimmer 1.4s ease-in-out infinite;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  .rise {
+    animation: rise 520ms var(--ease-out-soft) both;
   }
 }
 
@@ -110,6 +161,17 @@
   }
   to {
     background-position: -200% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

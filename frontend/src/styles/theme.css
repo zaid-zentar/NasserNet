@@ -1,92 +1,110 @@
 /*
  * NasserNet design tokens (Tailwind CSS v4, CSS-first config).
  *
- * Palette
- *   Majorelle  #2a3bc4  brand: links, primary buttons, focus rings
- *   Harissa    #c22b12  sale accent: discount badges, sale prices, urgency
- *   Saffron    #f5b301  flash deals band, rating stars
- *   Ink        #0f1530  text
- *   Mist       #f4f5f9  page background behind white cards
- *   Mint       #0e7a5a  cash on delivery and other reassurance
+ * Direction: soft and airy. Warm limewash paper, umber ink, one cool slate
+ * signal, a light serif for headings and a clean sans for everything else
+ * (Hallmark theme Atelier, softened: rounded cards and buttons).
+ *
+ * Palette (the token names are kept from the first design, so every page
+ * picks the new values up; what each one means now):
+ *   paper / mist     the page and its quieter bands
+ *   surface          cards, drawers, fields: a warmer near-white
+ *   ink / ink-2      headings and body text, deep umber
+ *   brand-*          slate: links, focus rings, selected states
+ *   sale-*           terracotta: discounts, sale prices, low stock only
+ *   saffron-*        ochre: rating stars and the daily deals band
+ *   mint-*           sage: cash on delivery and other reassurance
  *
  * Logical utilities (ms-*, me-*, ps-*, pe-*, start-*, end-*) follow the
  * document direction, so components never need separate RTL styles.
  */
 @theme {
   --color-*: initial;
-  --color-white: #ffffff;
-  --color-black: #000000;
+  --color-white: oklch(99.4% 0.003 85);
+  --color-black: oklch(14% 0.02 52);
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-brand-50: #eef0fd;
-  --color-brand-100: #dfe3fb;
-  --color-brand-200: #c4ccf7;
-  --color-brand-300: #9ca8f0;
-  --color-brand-400: #6f7ee5;
-  --color-brand-500: #4b59d9;
-  --color-brand-600: #2a3bc4;
-  --color-brand-700: #2230a3;
-  --color-brand-800: #1f2a83;
-  --color-brand-900: #1d2768;
-  --color-brand-950: #11163d;
+  /* Paper and ink */
+  --color-paper: oklch(96.6% 0.008 80);
+  --color-paper-2: oklch(93.6% 0.011 76);
+  --color-paper-3: oklch(89.5% 0.014 72);
+  --color-surface: oklch(98.9% 0.004 84);
+  --color-mist: oklch(94.4% 0.01 77);
+  --color-ink: oklch(21% 0.022 52);
+  --color-ink-2: oklch(33% 0.017 54);
+  --color-muted: oklch(47% 0.014 60);
+  --color-subtle: oklch(62% 0.012 64);
+  --color-line: oklch(89% 0.011 72);
+  --color-line-strong: oklch(81% 0.012 70);
 
-  --color-sale-50: #fdf1ee;
-  --color-sale-100: #fbe0d9;
-  --color-sale-500: #e5502f;
-  --color-sale-600: #c22b12;
-  --color-sale-700: #b32813;
+  /* Slate signal */
+  --color-brand-50: oklch(96.4% 0.011 248);
+  --color-brand-100: oklch(92.8% 0.02 248);
+  --color-brand-200: oklch(86% 0.034 248);
+  --color-brand-300: oklch(76% 0.05 248);
+  --color-brand-400: oklch(62% 0.064 248);
+  --color-brand-500: oklch(50% 0.074 248);
+  --color-brand-600: oklch(42% 0.076 248);
+  --color-brand-700: oklch(36% 0.07 248);
+  --color-brand-800: oklch(30% 0.06 248);
+  --color-brand-900: oklch(25% 0.05 248);
+  --color-brand-950: oklch(19% 0.04 248);
 
-  --color-saffron-50: #fffaeb;
-  --color-saffron-100: #fff3cc;
-  --color-saffron-300: #ffd659;
-  --color-saffron-400: #f5b301;
-  --color-saffron-500: #db9a00;
-  --color-saffron-700: #8a5b00;
+  /* Terracotta: sale only */
+  --color-sale-50: oklch(96.5% 0.018 42);
+  --color-sale-100: oklch(92.5% 0.035 42);
+  --color-sale-500: oklch(58% 0.13 38);
+  --color-sale-600: oklch(50% 0.13 35);
+  --color-sale-700: oklch(44% 0.12 33);
 
-  --color-mint-50: #e8f5ef;
-  --color-mint-100: #cdeadc;
-  --color-mint-600: #0e7a5a;
-  --color-mint-700: #0b6249;
+  /* Ochre: stars and the deals band */
+  --color-saffron-50: oklch(97.4% 0.022 86);
+  --color-saffron-100: oklch(94% 0.04 84);
+  --color-saffron-300: oklch(84% 0.085 80);
+  --color-saffron-400: oklch(75% 0.11 74);
+  --color-saffron-500: oklch(67% 0.11 70);
+  --color-saffron-700: oklch(48% 0.08 65);
 
-  --color-ink: #0f1530;
-  --color-ink-2: #2b3150;
-  --color-muted: #545b78;
-  --color-subtle: #8a90a8;
-  --color-line: #e3e6ef;
-  --color-line-strong: #cdd2e0;
-  --color-mist: #f4f5f9;
-  --color-surface: #ffffff;
-  --color-danger: #c42b14;
-  --color-warning: #b26b00;
-  --color-success: #0e7a5a;
+  /* Sage: cash on delivery, reassurance */
+  --color-mint-50: oklch(96% 0.018 150);
+  --color-mint-100: oklch(91.5% 0.034 150);
+  --color-mint-600: oklch(46% 0.07 155);
+  --color-mint-700: oklch(39% 0.065 155);
 
-  /* Fonts: Arabic swaps both stacks to Cairo (see index.css). */
-  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Inter', ui-sans-serif, sans-serif;
-  --font-arabic: 'Cairo', 'Cairo Fallback', 'Segoe UI', Tahoma, sans-serif;
+  --color-danger: oklch(50% 0.16 28);
+  --color-warning: oklch(53% 0.1 65);
+  --color-success: oklch(46% 0.07 155);
 
-  /* Type scale (1.2 minor third from a 16px body), with matched leading. */
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1.1rem;
+  /* Fonts: Arabic swaps both stacks (see index.css). */
+  --font-sans: 'Hanken Grotesk', 'Hanken Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Hanken Grotesk', 'Arabic Fallback', sans-serif;
+  --font-arabic-display: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', 'Arabic Fallback', serif;
+
+  /* Type scale: 16px body, light serif heads set large. */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.15rem;
   --text-sm: 0.875rem;
-  --text-sm--line-height: 1.3rem;
+  --text-sm--line-height: 1.35rem;
   --text-base: 1rem;
-  --text-base--line-height: 1.55rem;
+  --text-base--line-height: 1.6rem;
   --text-lg: 1.125rem;
-  --text-lg--line-height: 1.65rem;
-  --text-price: 1.125rem;
+  --text-lg--line-height: 1.7rem;
+  --text-lead: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-price: 1.0625rem;
   --text-price--line-height: 1.4rem;
-  --text-price-lg: 1.75rem;
-  --text-price-lg--line-height: 2.1rem;
-  --text-h3: 1.25rem;
-  --text-h3--line-height: 1.6rem;
-  --text-h2: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
-  --text-h2--line-height: 1.15;
-  --text-h1: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
-  --text-h1--line-height: 1.08;
-  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
-  --text-display--line-height: 1;
+  --text-price-lg: 1.875rem;
+  --text-price-lg--line-height: 2.2rem;
+  --text-h3: clamp(1.1875rem, 1.05rem + 0.45vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h2: clamp(1.875rem, 1.2rem + 2.2vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h1: clamp(2.125rem, 1.3rem + 2.8vw, 3.75rem);
+  --text-h1--line-height: 1.05;
+  --text-display: clamp(2.75rem, 1.5rem + 4.4vw, 5.25rem);
+  --text-display--line-height: 1.02;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -95,13 +113,18 @@
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
 
-  --shadow-xs: 0 1px 2px rgb(15 21 48 / 0.06);
-  --shadow-sm: 0 1px 3px rgb(15 21 48 / 0.08), 0 1px 2px -1px rgb(15 21 48 / 0.06);
-  --shadow-card: 0 1px 2px rgb(15 21 48 / 0.04), 0 10px 30px -14px rgb(15 21 48 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(15 21 48 / 0.05), 0 22px 40px -18px rgb(42 59 196 / 0.35);
-  --shadow-drawer: 0 0 0 1px rgb(15 21 48 / 0.04), 0 30px 60px -20px rgb(15 21 48 / 0.35);
+  /* Soft umber shadows, lit from the top left. */
+  --shadow-xs: 0 1px 2px oklch(30% 0.03 55 / 0.06);
+  --shadow-sm: 0 0 0 1px oklch(30% 0.03 55 / 0.04), 0 2px 6px -2px oklch(30% 0.03 55 / 0.1);
+  --shadow-card:
+    0 0 0 1px oklch(30% 0.03 55 / 0.05), 0.5px 1px 1px oklch(30% 0.03 55 / 0.06),
+    3px 8px 14px -6px oklch(30% 0.03 55 / 0.1), 14px 36px 64px -28px oklch(30% 0.03 55 / 0.22);
+  --shadow-lift:
+    0 0 0 1px oklch(30% 0.03 55 / 0.05), 4px 12px 22px -8px oklch(30% 0.03 55 / 0.14),
+    18px 44px 72px -30px oklch(30% 0.03 55 / 0.3);
+  --shadow-drawer: 0 0 0 1px oklch(30% 0.03 55 / 0.05), 0 30px 60px -20px oklch(30% 0.03 55 / 0.32);
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   --breakpoint-xs: 26rem;
 }

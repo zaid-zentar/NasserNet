@@ -11,7 +11,7 @@ import { AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const control =
-  'w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink placeholder:text-subtle transition-[border-color,box-shadow] outline-none hover:border-muted focus:border-brand-600 focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-sale-100 disabled:bg-mist'
+  'w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink placeholder:text-subtle transition-[border-color,box-shadow] outline-none hover:border-muted focus:border-ink focus:ring-4 focus:ring-paper-3 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-sale-100 disabled:bg-mist'
 
 interface FieldProps {
   label: ReactNode
