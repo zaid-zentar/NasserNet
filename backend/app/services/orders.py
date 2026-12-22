@@ -155,14 +155,15 @@ def format_public_code(year: int, number: int) -> str:
 
 
 def _search_matcher(search: str | None) -> Callable[[Order], bool]:
-    """Match the customer name (case-insensitive) or phone (any typed format)."""
+    """Match the order code, name or city (any case), or the phone (any typed format)."""
     if not search or not search.strip():
         return lambda _order: True
     text = search.strip().casefold()
     digits = phone_search_digits(search)
 
     def matches(order: Order) -> bool:
-        if text in order.customer.full_name.casefold():
+        fields = (order.public_code, order.customer.full_name, order.customer.city)
+        if any(text in field.casefold() for field in fields):
             return True
         return len(digits) >= 4 and digits in order.customer.phone
 

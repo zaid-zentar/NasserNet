@@ -28,6 +28,7 @@ import { api, errorMessage } from '@/lib/api'
 import { ORDER_STATUSES } from '@/lib/orderStatus'
 import { cn } from '@/lib/utils'
 import { newOrders, useNewOrders } from '@/store/newOrdersStore'
+import { changedFields } from '@/lib/changes'
 import { formatDate, formatPrice, pick } from '@/lib/formatters'
 import type { Order, OrderStatus } from '@/lib/types'
 import { confirmMessage, customerWhatsapp } from '@/lib/whatsapp'
@@ -55,7 +56,11 @@ function OrderDrawer({
     }
   }
   const save = useMutation({
-    mutationFn: () => api.admin.updateOrder(order!.id, { status, adminNotes: notes }),
+    mutationFn: async () => {
+      // Only what was edited: another admin may have moved the order since.
+      const changes = changedFields(order!, { status, adminNotes: notes })
+      return Object.keys(changes).length ? api.admin.updateOrder(order!.id, changes) : order!
+    },
     onSuccess: () => {
       toast.success(t('admin.orders.updated'))
       void qc.invalidateQueries({ queryKey: ['admin'] })

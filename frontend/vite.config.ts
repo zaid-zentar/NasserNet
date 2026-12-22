@@ -69,7 +69,7 @@ const origin = (url: string | undefined) => {
  * the browser can only call the API, Cloudinary uploads and Firebase sign-in.
  * Headers a <meta> cannot carry (frame-ancestors, HSTS) are in vercel.json.
  */
-function contentSecurityPolicy(apiUrl: string | undefined): Plugin {
+function contentSecurityPolicy(apiUrl: string | undefined, emulator?: string): Plugin {
   return {
     name: 'nn-csp',
     apply: 'build',
@@ -86,6 +86,7 @@ function contentSecurityPolicy(apiUrl: string | undefined): Plugin {
           'https://api.cloudinary.com',
           'https://identitytoolkit.googleapis.com',
           'https://securetoken.googleapis.com',
+          emulator ? `http://${emulator}` : '',
         ]
         const policy = [
           "default-src 'self'",
@@ -109,35 +110,42 @@ function contentSecurityPolicy(apiUrl: string | undefined): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
-  plugins: [
-    react(),
-    tailwindcss(),
-    preloadRouteChunks([
-      [/^\/$/, 'HomePage'],
-      [/^\/(shop|category)/, 'ShopPage'],
-      [/^\/product\//, 'ProductPage'],
-      [/^\/checkout/, 'CheckoutPage'],
-    ]),
-    preloadFonts([
-      /hanken-grotesk-latin-400-normal.*\.woff2$/,
-      /fraunces-latin-300-normal.*\.woff2$/,
-    ]),
-    // Last: it hashes the inline scripts added above.
-    contentSecurityPolicy(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      preloadRouteChunks([
+        [/^\/$/, 'HomePage'],
+        [/^\/(shop|category)/, 'ShopPage'],
+        [/^\/product\//, 'ProductPage'],
+        [/^\/checkout/, 'CheckoutPage'],
+      ]),
+      preloadFonts([
+        /hanken-grotesk-latin-400-normal.*\.woff2$/,
+        /fraunces-latin-300-normal.*\.woff2$/,
+      ]),
+      // Last: it hashes the inline scripts added above.
+      contentSecurityPolicy(
+        env.VITE_API_URL,
+        mode === 'e2e' ? env.VITE_FIREBASE_AUTH_EMULATOR_HOST : undefined,
+      ),
+    ],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
     },
-  },
-  build: {
-    // Keep the font files as separate assets (never inlined) so they cache and preload.
-    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
-  },
-  test: {
-    environment: 'jsdom',
-    setupFiles: './src/test/setup.ts',
-    env: { VITE_USE_MOCK: 'true' },
-  },
-}))
+    build: {
+      // Keep the font files as separate assets (never inlined) so they cache and preload.
+      assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
+    },
+    test: {
+      environment: 'jsdom',
+      include: ['src/**/*.test.{ts,tsx}'],
+      setupFiles: './src/test/setup.ts',
+      env: { VITE_USE_MOCK: 'true' },
+    },
+  }
+})

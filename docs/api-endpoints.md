@@ -41,7 +41,7 @@ nothing was saved and the request can be sent again.
 | --- | --- | --- | --- |
 | POST | `/api/v1/orders` | public, 5 per 10 min | Place a COD order: server-side prices, stock reserved in one transaction; returns `{ publicCode, total }`. |
 | POST | `/api/v1/orders/track` | public, 10 per 10 min | Status, items and amounts of the order matching `{ code, phone }`; no personal data. Same 404 for a wrong code or phone. |
-| GET | `/api/v1/admin/orders` | admin | List orders newest first: `status`, `from`, `to`, name or phone `search`, cursor pages. |
+| GET | `/api/v1/admin/orders` | admin | List orders newest first: `status`, `from`, `to`, code, name, city or phone `search`, cursor pages. |
 | GET | `/api/v1/admin/orders/export.csv` | admin | The same filters as a UTF-8 CSV download. |
 | GET | `/api/v1/admin/orders/summary` | admin | `since=<ISO time>`: count and latest 5 orders placed after it, plus `serverTime` for the next poll. |
 | GET | `/api/v1/admin/orders/{order_id}` | admin | One order, internal notes included. |

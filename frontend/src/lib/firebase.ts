@@ -14,10 +14,11 @@ const config = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-/** Dev server only: the Auth emulator used by the end-to-end tests. */
-const EMULATOR_HOST = import.meta.env.DEV
-  ? import.meta.env.VITE_FIREBASE_AUTH_EMULATOR_HOST
-  : undefined
+/** Dev server and the `--mode e2e` test build only: never in a production build. */
+const EMULATOR_HOST =
+  import.meta.env.DEV || import.meta.env.MODE === 'e2e'
+    ? import.meta.env.VITE_FIREBASE_AUTH_EMULATOR_HOST
+    : undefined
 
 export const firebaseConfigured = Boolean(config.apiKey && !config.apiKey.startsWith('your-'))
 

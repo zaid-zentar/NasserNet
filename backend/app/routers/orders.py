@@ -44,7 +44,7 @@ ToFilter = Annotated[
 ]
 SearchFilter = Annotated[
     str | None,
-    Query(max_length=100, description="Part of the customer name or phone (any format)."),
+    Query(max_length=100, description="Part of the order code, customer name, city or phone."),
 ]
 
 

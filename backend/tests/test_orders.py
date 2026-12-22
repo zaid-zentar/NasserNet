@@ -610,6 +610,21 @@ def test_new_orders_summary_requires_admin_and_since(client: TestClient) -> None
     assert client.get(url, params={"since": "yesterday"}, headers=ADMIN).status_code == 422
 
 
+def test_admin_search_finds_the_order_code_and_city(
+    client: TestClient, orders: FakeOrderRepository
+) -> None:
+    _seed(orders, "o1", publicCode="NN-2026-000041", customer=_customer(city="Agadir"))
+    _seed(orders, "o2", publicCode="NN-2026-000042", customer=_customer(city="Oujda"))
+
+    def ids(search: str) -> list[str]:
+        response = client.get("/api/v1/admin/orders", params={"search": search}, headers=ADMIN)
+        return [o["id"] for o in response.json()["items"]]
+
+    assert ids("nn-2026-000042") == ["o2"]
+    assert ids("agad") == ["o1"]
+    assert ids("NN-2026-000099") == []
+
+
 def test_admin_list_filters_search_and_pages(
     client: TestClient, orders: FakeOrderRepository
 ) -> None:
