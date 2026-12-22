@@ -7,6 +7,7 @@ from typing import Any, Protocol
 from google.cloud.firestore_v1 import Client, DocumentSnapshot, FieldFilter, Query
 
 from app.schemas import Product
+from app.utils.ids import is_document_id
 
 COLLECTION = "products"
 
@@ -77,6 +78,8 @@ class FirestoreProductRepository:
         self._collection = db.collection(COLLECTION)
 
     def get(self, product_id: str) -> Product | None:
+        if not is_document_id(product_id):
+            return None
         snapshot = self._collection.document(product_id).get()
         return product_from_snapshot(snapshot) if snapshot.exists else None
 
@@ -109,6 +112,8 @@ class FirestoreProductRepository:
         firestore_query = firestore_query.order_by(field_path, direction=direction)
 
         if query.cursor:
+            if not is_document_id(query.cursor):
+                raise InvalidCursorError(query.cursor)
             cursor_snapshot = self._collection.document(query.cursor).get()
             if not cursor_snapshot.exists:
                 raise InvalidCursorError(query.cursor)

@@ -11,16 +11,18 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from google.api_core import exceptions as google_errors
 from pydantic import BaseModel
 from slowapi.errors import RateLimitExceeded
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import Settings, get_settings
-from app.core.firebase import ping_firestore
+from app.core.firebase import FirebaseNotConfiguredError, ping_firestore
 from app.core.logging import RequestLoggingMiddleware, configure_logging
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import general_rate_limit, limiter, retry_after_seconds
-from app.routers import analytics, categories, orders, products, reviews, uploads
+from app.repositories.firestore import TransactionContentionError
+from app.routers import analytics, blacklist, categories, orders, products, reviews, uploads
 from app.routers import settings as settings_routes
 from app.services.errors import ServiceError
 
@@ -185,6 +187,40 @@ async def service_exception_handler(request: Request, exc: Exception) -> JSONRes
     )
 
 
+# Firestore is unreachable, overloaded or too contended: worth retrying, unlike a bug
+# (missing index, wrong argument), which stays a 500.
+_TEMPORARY_ERRORS: tuple[type[Exception], ...] = (
+    FirebaseNotConfiguredError,
+    TransactionContentionError,
+    google_errors.Aborted,
+    google_errors.DeadlineExceeded,
+    google_errors.GatewayTimeout,
+    google_errors.ResourceExhausted,
+    google_errors.RetryError,
+    google_errors.ServiceUnavailable,
+    google_errors.TooManyRequests,
+)
+
+
+async def database_unavailable_handler(request: Request, exc: Exception) -> JSONResponse:
+    logger.error(
+        "Database temporarily unavailable",
+        extra={
+            "event": "database_unavailable",
+            "method": request.method,
+            "path": request.url.path,
+            "error_type": type(exc).__name__,
+        },
+    )
+    return _error_response(
+        request,
+        status_code=503,
+        code="service_unavailable",
+        message="The service is temporarily unavailable. Please try again.",
+        headers={"Retry-After": "5"},
+    )
+
+
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     request_id = getattr(request.state, "request_id", None)
     logger.error(
@@ -267,6 +303,8 @@ def create_app(
     application.add_exception_handler(RequestValidationError, validation_exception_handler)
     application.add_exception_handler(ServiceError, service_exception_handler)
     application.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
+    for temporary_error in _TEMPORARY_ERRORS:
+        application.add_exception_handler(temporary_error, database_unavailable_handler)
     application.add_exception_handler(Exception, unhandled_exception_handler)
 
     # Every API route lives under /api/v1 (set VITE_API_URL to <backend>/api/v1);
@@ -277,6 +315,7 @@ def create_app(
     application.include_router(settings_routes.router, prefix=API_PREFIX)
     application.include_router(settings_routes.admin_router, prefix=API_PREFIX)
     application.include_router(uploads.admin_router, prefix=API_PREFIX)
+    application.include_router(blacklist.admin_router, prefix=API_PREFIX)
 
     @application.get(
         "/health",

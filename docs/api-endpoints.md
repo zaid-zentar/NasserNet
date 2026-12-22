@@ -7,12 +7,15 @@ Base URL: the backend origin, e.g. `https://api.example.com`. Every API route is
 of a user with the custom claim `admin=true` (missing or invalid token → 401, not an
 admin → 403).
 
-**Limits**: every public route shares 120 requests per minute per IP. Placing an order
-has its own limit (5 per IP per 10 minutes), and so does submitting a review (3 per IP
-per hour). Admin routes, `/health` and `/ready` are not rate limited.
+**Limits**: every public route shares 120 requests per minute per IP. Some routes
+have their own limit per IP: placing an order (5 per 10 minutes), tracking one (10 per 10
+minutes) and submitting a review (3 per hour). Admin routes, `/health` and `/ready` are not rate limited.
 
 **Errors** always look like `{ "error": { "code", "message", "details" }, "request_id" }`,
 including validation errors (422), unknown routes (404) and wrong methods (405).
+
+A `503` (`service_unavailable`, with `Retry-After`) means Firestore is unreachable or busy:
+nothing was saved and the request can be sent again.
 
 ## System
 
@@ -37,12 +40,24 @@ including validation errors (422), unknown routes (404) and wrong methods (405).
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
 | POST | `/api/v1/orders` | public, 5 per 10 min | Place a COD order: server-side prices, stock reserved in one transaction; returns `{ publicCode, total }`. |
+| POST | `/api/v1/orders/track` | public, 10 per 10 min | Status, items and amounts of the order matching `{ code, phone }`; no personal data. Same 404 for a wrong code or phone. |
 | GET | `/api/v1/admin/orders` | admin | List orders newest first: `status`, `from`, `to`, name or phone `search`, cursor pages. |
 | GET | `/api/v1/admin/orders/export.csv` | admin | The same filters as a UTF-8 CSV download. |
 | GET | `/api/v1/admin/orders/summary` | admin | `since=<ISO time>`: count and latest 5 orders placed after it, plus `serverTime` for the next poll. |
 | GET | `/api/v1/admin/orders/{order_id}` | admin | One order, internal notes included. |
-| PATCH | `/api/v1/admin/orders/{order_id}` | admin | Change status or admin notes; cancelling puts the stock back. |
+| PATCH | `/api/v1/admin/orders/{order_id}` | admin | Change status or admin notes; `cancelled` and `returned` put the stock back and are final. |
+| POST | `/api/v1/admin/orders/{order_id}/calls` | admin | Log a confirmation call `{ outcome, nextCallAt, note }`; 409 when the order no longer waits for a call. |
 | DELETE | `/api/v1/admin/orders/{order_id}` | admin | Delete an order permanently. |
+
+## Blacklist
+
+Flagged numbers can still order: the admin sees the flag and decides on the phone.
+
+| Method | Path | Auth | Description |
+| --- | --- | --- | --- |
+| GET | `/api/v1/admin/blacklist` | admin | Flagged phone numbers, newest first. |
+| POST | `/api/v1/admin/blacklist` | admin | Flag `{ phone, reason }`; 409 `already_blacklisted` when listed. |
+| DELETE | `/api/v1/admin/blacklist/{entry_id}` | admin | Remove a number. |
 
 ## Reviews
 

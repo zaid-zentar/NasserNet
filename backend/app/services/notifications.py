@@ -18,14 +18,14 @@ from typing import Protocol
 import httpx
 
 from app.core.config import Settings
-from app.schemas import Order, Review
+from app.schemas import Language, Order, Review, localized
 
 logger = logging.getLogger(__name__)
 
 TELEGRAM_API = "https://api.telegram.org"
 TELEGRAM_TIMEOUT_SECONDS = 5.0
 # Admins read item titles in this language.
-ADMIN_LANGUAGE = "fr"
+ADMIN_LANGUAGE: Language = "fr"
 
 
 # A real bot token is "<bot id>:<35-ish chars>"; a chat ID is a (negative) number
@@ -63,8 +63,8 @@ def format_new_order_message(order: Order) -> str:
     for item in order.items:
         options = [v for v in (item.variant.size, item.variant.color) if v] if item.variant else []
         suffix = f" ({' / '.join(options)})" if options else ""
-        title = getattr(item.title, ADMIN_LANGUAGE)
-        lines.append(f"• {item.qty} × {title}{suffix} — {item.price * item.qty} MAD")
+        title = localized(item.title, ADMIN_LANGUAGE)
+        lines.append(f"• {item.qty} × {title}{suffix} — {item.amount} MAD")
     return "\n".join(lines)
 
 

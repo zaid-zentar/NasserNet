@@ -3,7 +3,7 @@
 | Step | Status | Tests | Security check |
 | --- | --- | --- | --- |
 | 1. Analyze | done, see [audit.md](audit.md) | baseline: 553 backend and 28 frontend tests pass | no critical or high finding; S1 to S7 planned for step 2 |
-| 2. Backend | next | | |
+| 2. Backend | done, except the emulator suite which needs Java | 612 unit and API tests pass, ruff clean; `tests_emulator` written, not run yet | PASS: S1, S4, S5, S6, S7 fixed; S2 and S3 belong to steps 3 and 5 |
 | 3. Link frontend and backend | | | |
 | 4. End-to-end tests | | | |
 | 5. Final review | | | |

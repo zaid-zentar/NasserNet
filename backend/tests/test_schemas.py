@@ -93,8 +93,15 @@ def test_product_round_trips_camel_case_and_defaults_variants() -> None:
     assert product.category_id == "cat_electronics"
     assert product.variants == []
     dumped = product.model_dump()
-    # deletedAt and ratingCounts are internal and default to null / {}.
-    assert set(dumped) == set(_product_payload()) | {"deletedAt", "ratingCounts"}
+    # deletedAt and ratingCounts are internal and default to null / {}; the offers
+    # and pairs default to [] for products stored before they existed.
+    assert set(dumped) == set(_product_payload()) | {
+        "deletedAt",
+        "ratingCounts",
+        "quantityOffers",
+        "boughtTogether",
+    }
+    assert dumped["quantityOffers"] == dumped["boughtTogether"] == []
     assert dumped["deletedAt"] is None
     assert dumped["categoryId"] == "cat_electronics"
     assert dumped["priceBefore"] == 299
@@ -178,8 +185,16 @@ def test_order_round_trip_and_nested_shapes() -> None:
     assert isinstance(order.items[0], OrderItem)
     assert isinstance(order.items[0].variant, ProductVariant)
     dumped = order.model_dump()
-    # productIds is internal and defaults to [] for orders stored before it existed.
-    assert set(dumped) == set(_order_payload()) | {"productIds"}
+    # Fields added later have defaults, so older orders still load.
+    assert set(dumped) == set(_order_payload()) | {
+        "productIds",
+        "callAttempts",
+        "lastCallAt",
+        "nextCallAt",
+        "attribution",
+    }
+    assert (dumped["callAttempts"], dumped["nextCallAt"]) == (0, None)
+    assert order.items[0].amount == order.items[0].price * order.items[0].qty
     assert dumped["publicCode"] == "NN-2026-000123"
     assert dumped["paymentMethod"] == "cod"
     assert dumped["adminNotes"] == ""

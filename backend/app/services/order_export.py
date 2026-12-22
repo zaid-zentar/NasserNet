@@ -6,7 +6,7 @@ import csv
 import io
 from collections.abc import Iterable
 
-from app.schemas import Order
+from app.schemas import Order, localized
 
 # Excel needs the BOM to read UTF-8, otherwise Arabic and accents come out garbled.
 UTF8_BOM = "\ufeff"
@@ -44,8 +44,10 @@ def _items_cell(order: Order) -> str:
     for item in order.items:
         options = [v for v in (item.variant.size, item.variant.color) if v] if item.variant else []
         suffix = f" ({' / '.join(options)})" if options else ""
-        title = getattr(item.title, order.lang)
-        parts.append(f"{item.qty} x {title}{suffix} @ {item.price}")
+        title = localized(item.title, order.lang)
+        # Shown only when a quantity offer made the line cheaper than qty x price.
+        offer = f" = {item.amount}" if item.amount != item.price * item.qty else ""
+        parts.append(f"{item.qty} x {title}{suffix} @ {item.price}{offer}")
     return "; ".join(parts)
 
 

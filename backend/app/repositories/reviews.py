@@ -10,11 +10,13 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 from typing import Any, Protocol, TypeVar
 
-from google.cloud.firestore_v1 import Client, DocumentSnapshot, FieldFilter, Query, transactional
+from google.cloud.firestore_v1 import Client, DocumentSnapshot, FieldFilter, Query
 
+from app.repositories.firestore import run_in_transaction
 from app.repositories.products import COLLECTION as PRODUCTS
 from app.repositories.products import InvalidCursorError, product_from_snapshot
 from app.schemas import Product, Review, ReviewStatus
+from app.utils.ids import is_document_id
 
 COLLECTION = "reviews"
 
@@ -64,6 +66,8 @@ class _FirestoreReviewTransaction:
         self._writes: list[Callable[[], None]] = []
 
     def get_review(self, review_id: str) -> Review | None:
+        if not is_document_id(review_id):
+            return None
         ref = self._db.collection(COLLECTION).document(review_id)
         snapshot = ref.get(transaction=self._transaction)
         return review_from_snapshot(snapshot) if snapshot.exists else None
@@ -101,6 +105,8 @@ class FirestoreReviewRepository:
         return Review.model_validate({**data, "id": ref.id})
 
     def get(self, review_id: str) -> Review | None:
+        if not is_document_id(review_id):
+            return None
         snapshot = self._collection.document(review_id).get()
         return review_from_snapshot(snapshot) if snapshot.exists else None
 
@@ -123,19 +129,19 @@ class FirestoreReviewRepository:
         yield from self._stream(query, after_id)
 
     def run_transaction(self, work: Callable[[ReviewTransaction], T]) -> T:
-        @transactional
         def attempt(transaction: Any) -> T:
             unit = _FirestoreReviewTransaction(self._db, transaction)
             result = work(unit)
             unit.flush()
             return result
 
-        result: T = attempt(self._db.transaction())
-        return result
+        return run_in_transaction(self._db, attempt)
 
     def _stream(self, query: Any, after_id: str | None) -> Iterator[Review]:
         query = query.order_by("createdAt", direction=Query.DESCENDING)
         if after_id:
+            if not is_document_id(after_id):
+                raise InvalidCursorError(after_id)
             cursor_snapshot = self._collection.document(after_id).get()
             if not cursor_snapshot.exists:
                 raise InvalidCursorError(after_id)

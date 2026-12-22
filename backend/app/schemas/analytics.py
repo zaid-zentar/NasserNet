@@ -6,6 +6,7 @@ from typing import Literal, Self
 from pydantic import Field, model_validator
 
 from app.schemas.common import ApiModel, Language, LocalizedText
+from app.utils.ids import DocumentId
 
 # What the storefront may send. order_placed is written by POST /orders itself.
 PublicEventType = Literal["product_view", "product_click", "add_to_cart", "checkout_start"]
@@ -18,7 +19,7 @@ Severity = Literal["high", "medium", "low"]
 
 class EventInput(ApiModel):
     type: PublicEventType
-    product_id: str | None = Field(default=None, min_length=1, max_length=128)
+    product_id: DocumentId | None = None
 
     @model_validator(mode="after")
     def product_required(self) -> Self:
@@ -48,8 +49,8 @@ class EventsAccepted(ApiModel):
 
 class DashboardKpis(ApiModel):
     orders: int = Field(description="Orders placed in the range, any status.")
-    revenue: int = Field(description="MAD, orders that are not cancelled.")
-    average_order_value: int = Field(description="Revenue / orders that are not cancelled.")
+    revenue: int = Field(description="MAD, orders neither cancelled nor returned.")
+    average_order_value: int = Field(description="Revenue / those orders.")
     new_orders_waiting: int = Field(description='All orders with status "new", any date.')
     conversion_rate: float = Field(description="Orders / sessions with a product view, 0..1.")
     cancellation_rate: float = Field(description="Cancelled / orders, 0..1.")

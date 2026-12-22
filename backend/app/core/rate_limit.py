@@ -2,7 +2,7 @@
 
 * Every public route shares one budget of :data:`GENERAL_LIMIT` per client IP,
   enforced by :func:`general_rate_limit`, an app-wide dependency.
-* Placing an order and submitting a review have their own, stricter budgets.
+* Placing or tracking an order and submitting a review have their own, stricter budgets.
   Decorate the route handler, which must take a ``request: Request`` argument::
 
       @router.post("/orders", status_code=201)
@@ -33,6 +33,8 @@ from app.core.security import require_admin
 GENERAL_LIMIT = "120/minute"
 ORDER_CREATE_LIMIT = "5 per 10 minutes"
 REVIEW_SUBMIT_LIMIT = "3/hour"
+# Strict because order codes are sequential: it stops guessing the phone of an order.
+ORDER_TRACK_LIMIT = "10 per 10 minutes"
 
 
 def client_ip(request: Request) -> str:
@@ -65,6 +67,11 @@ order_create_limit: Callable[[Callable[..., Any]], Callable[..., Any]] = limiter
 )
 review_submit_limit: Callable[[Callable[..., Any]], Callable[..., Any]] = limiter.limit(
     REVIEW_SUBMIT_LIMIT, error_message="Too many reviews from this address. Try again later."
+)
+
+
+order_track_limit: Callable[[Callable[..., Any]], Callable[..., Any]] = limiter.limit(
+    ORDER_TRACK_LIMIT, error_message="Too many tracking requests. Try again later."
 )
 
 

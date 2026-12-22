@@ -1,0 +1,5 @@
+{
+  "_comment": "Accounts created only in the local Firebase Auth emulator by scripts/seed.py --emulator-users. They do not exist in any real project.",
+  "admin": { "email": "admin@nassernet.test", "password": "emulator-admin-only" },
+  "customer": { "email": "customer@nassernet.test", "password": "emulator-customer-only" }
+}

@@ -11,7 +11,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, status
 
 from app.core.security import require_admin
-from app.routers.deps import CatalogServiceDep, ProductServiceDep, public_cache
+from app.routers.deps import CatalogServiceDep, ProductServiceDep, no_store, public_cache
 from app.schemas import (
     Language,
     Page,
@@ -41,7 +41,7 @@ router = APIRouter(
 admin_router = APIRouter(
     prefix="/admin/products",
     tags=["admin: products"],
-    dependencies=[Depends(require_admin)],
+    dependencies=[Depends(require_admin), Depends(no_store)],
 )
 
 

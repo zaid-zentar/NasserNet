@@ -167,7 +167,14 @@ def test_place_order(
     assert stored["paymentMethod"] == "cod"
     assert stored["customer"]["phone"] == "+212612345678"
     assert stored["items"] == [
-        {"productId": "prod_buds", "title": EARBUDS, "price": 199, "qty": 2, "variant": None}
+        {
+            "productId": "prod_buds",
+            "title": EARBUDS,
+            "price": 199,
+            "qty": 2,
+            "lineTotal": 398,
+            "variant": None,
+        }
     ]
     assert (stored["subtotal"], stored["deliveryFee"], stored["total"]) == (398, 30, 428)
     assert products.docs["prod_buds"]["stock"] == 3

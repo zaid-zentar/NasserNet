@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any, Protocol, TypeVar
 
 from google.cloud.firestore_v1 import (
@@ -24,18 +24,22 @@ from google.cloud.firestore_v1 import (
     FieldFilter,
     Increment,
     Query,
-    transactional,
 )
 
+from app.repositories.firestore import run_in_transaction
 from app.repositories.products import COLLECTION as PRODUCTS
 from app.repositories.products import InvalidCursorError, product_from_snapshot
 from app.schemas import Order, OrderStatus, Product
+from app.utils.ids import is_document_id
 
 COLLECTION = "orders"
 COUNTERS = "counters"
 LOCKS = "orderLocks"
 DAILY_STATS = "dailyStats"
 EVENTS = "events"
+
+# Locks only matter for minutes; a Firestore TTL policy on ``expiresAt`` deletes them.
+LOCK_RETENTION = timedelta(days=1)
 
 
 def as_increments(delta: dict[str, Any]) -> dict[str, Any]:
@@ -98,6 +102,8 @@ class OrderRepository(Protocol):
 
     def get(self, order_id: str) -> Order | None: ...
 
+    def get_by_public_code(self, public_code: str) -> Order | None: ...
+
     def iter_orders(self, filters: OrderFilters, *, after_id: str | None = None) -> Iterator[Order]:
         """Matching orders, newest first, starting after the order ``after_id``."""
         ...
@@ -137,6 +143,8 @@ class _FirestoreOrderTransaction:
         return {s.id: product_from_snapshot(s) for s in snapshots if s.exists}
 
     def get_order(self, order_id: str) -> Order | None:
+        if not is_document_id(order_id):
+            return None
         ref = self._db.collection(COLLECTION).document(order_id)
         snapshot = ref.get(transaction=self._transaction)
         return order_from_snapshot(snapshot) if snapshot.exists else None
@@ -165,7 +173,11 @@ class _FirestoreOrderTransaction:
 
     def set_duplicate_lock(self, key: str, *, created_at: datetime, order_id: str) -> None:
         ref = self._db.collection(LOCKS).document(key)
-        data = {"createdAt": created_at, "orderId": order_id}
+        data = {
+            "createdAt": created_at,
+            "expiresAt": created_at + LOCK_RETENTION,
+            "orderId": order_id,
+        }
         self._writes.append(lambda: self._transaction.set(ref, data))
 
     def create_order(self, data: dict[str, Any]) -> str:
@@ -204,7 +216,6 @@ class FirestoreOrderRepository:
     def run_transaction(self, work: Callable[[OrderTransaction], T]) -> T:
         """Run ``work`` in a Firestore transaction (retried on contention)."""
 
-        @transactional
         def attempt(transaction: Any) -> T:
             # A fresh buffer per attempt: a retried attempt starts from scratch.
             unit = _FirestoreOrderTransaction(self._db, transaction)
@@ -212,12 +223,20 @@ class FirestoreOrderRepository:
             unit.flush()
             return result
 
-        result: T = attempt(self._db.transaction())
-        return result
+        return run_in_transaction(self._db, attempt)
 
     def get(self, order_id: str) -> Order | None:
+        if not is_document_id(order_id):
+            return None
         snapshot = self._collection.document(order_id).get()
         return order_from_snapshot(snapshot) if snapshot.exists else None
+
+    def get_by_public_code(self, public_code: str) -> Order | None:
+        """Codes are unique: the yearly counter is part of the checkout transaction."""
+        query = self._collection.where(filter=FieldFilter("publicCode", "==", public_code)).limit(1)
+        for snapshot in query.stream():
+            return order_from_snapshot(snapshot)
+        return None
 
     def iter_orders(self, filters: OrderFilters, *, after_id: str | None = None) -> Iterator[Order]:
         """Stream matching orders newest first; Firestore fetches them in batches.
@@ -235,6 +254,8 @@ class FirestoreOrderRepository:
         query = query.order_by("createdAt", direction=Query.DESCENDING)
 
         if after_id:
+            if not is_document_id(after_id):
+                raise InvalidCursorError(after_id)
             cursor_snapshot = self._collection.document(after_id).get()
             if not cursor_snapshot.exists:
                 raise InvalidCursorError(after_id)

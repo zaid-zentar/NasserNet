@@ -17,8 +17,9 @@ from collections.abc import Callable, Sequence
 from datetime import datetime
 from typing import Any, Protocol, TypeVar
 
-from google.cloud.firestore_v1 import Client, FieldFilter, Increment, transactional
+from google.cloud.firestore_v1 import Client, FieldFilter, Increment
 
+from app.repositories.firestore import run_in_transaction
 from app.repositories.orders import COLLECTION as ORDERS
 from app.repositories.orders import DAILY_STATS, EVENTS, as_increments
 from app.repositories.products import COLLECTION as PRODUCTS
@@ -103,15 +104,13 @@ class FirestoreAnalyticsRepository:
         return {s.id for s in self._db.get_all(refs) if s.exists}
 
     def run_transaction(self, work: Callable[[EventTransaction], T]) -> T:
-        @transactional
         def attempt(transaction: Any) -> T:
             unit = _FirestoreEventTransaction(self._db, transaction)
             result = work(unit)
             unit.flush()
             return result
 
-        result: T = attempt(self._db.transaction())
-        return result
+        return run_in_transaction(self._db, attempt)
 
     def get_daily_stats(self, days: Sequence[str]) -> dict[str, dict[str, Any]]:
         """One batched read of up to 90 small documents."""

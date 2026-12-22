@@ -16,6 +16,14 @@ from app.schemas.common import (
     ProductVariant,
     TitleInput,
 )
+from app.utils.ids import DocumentId
+
+
+class QuantityOffer(ApiModel):
+    """ "Buy ``qty`` units for ``price``": the total price in integer MAD."""
+
+    qty: int = Field(ge=2, le=10)
+    price: int = Field(ge=1, le=1_000_000)
 
 
 class PublicProduct(ApiModel):
@@ -43,6 +51,12 @@ class PublicProduct(ApiModel):
     variants: list[ProductVariant] = Field(
         default_factory=list,
         description="Optional size/color variants; empty when the product has none.",
+    )
+    quantity_offers: list[QuantityOffer] = Field(
+        default_factory=list, description="Quantity prices, applied by the server at checkout."
+    )
+    bought_together: list[str] = Field(
+        default_factory=list, description="IDs of products the admin pairs with this one."
     )
     is_active: bool
     is_featured: bool
@@ -88,6 +102,8 @@ class ProductDetail(PublicProduct):
 
 MAX_IMAGES = 10
 MAX_VARIANTS = 50
+MAX_OFFERS = 3
+MAX_PAIRED = 3
 MAX_PRICE = 1_000_000
 MAX_STOCK = 100_000
 
@@ -95,6 +111,8 @@ Price = Annotated[int, Field(ge=0, le=MAX_PRICE)]
 Stock = Annotated[int, Field(ge=0, le=MAX_STOCK)]
 Images = Annotated[list[HttpsUrl], Field(max_length=MAX_IMAGES)]
 Variants = Annotated[list[ProductVariant], Field(max_length=MAX_VARIANTS)]
+Offers = Annotated[list[QuantityOffer], Field(max_length=MAX_OFFERS)]
+PairedIds = Annotated[list[DocumentId], Field(max_length=MAX_PAIRED)]
 
 
 def _check_variants(variants: list[ProductVariant] | None) -> None:
@@ -105,6 +123,11 @@ def _check_variants(variants: list[ProductVariant] | None) -> None:
         raise ValueError("variants must not repeat the same size and color")
     if (None, None) in seen:
         raise ValueError("a variant needs a size or a color")
+
+
+def _check_offers(offers: list[QuantityOffer] | None) -> None:
+    if offers and len({o.qty for o in offers}) != len(offers):
+        raise ValueError("quantityOffers must not repeat the same quantity")
 
 
 class _ProductWrite(ApiModel):
@@ -118,18 +141,21 @@ class _ProductWrite(ApiModel):
     )
     title: TitleInput
     description: DescriptionInput
-    category_id: str = Field(min_length=1, max_length=128)
+    category_id: DocumentId
     images: Images = Field(default_factory=list, description="Ordered https image URLs.")
     price_before: Price
     price_after: Price
     stock: Stock
     variants: Variants = Field(default_factory=list)
+    quantity_offers: Offers = Field(default_factory=list)
+    bought_together: PairedIds = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_product(self) -> Self:
         if self.price_after > self.price_before:
             raise ValueError("priceAfter must be less than or equal to priceBefore")
         _check_variants(self.variants)
+        _check_offers(self.quantity_offers)
         return self
 
 
@@ -157,18 +183,21 @@ class ProductUpdate(PartialUpdateModel):
     slug: str | None = Field(default=None, min_length=1, max_length=80, pattern=SLUG_PATTERN)
     title: TitleInput | None = None
     description: DescriptionInput | None = None
-    category_id: str | None = Field(default=None, min_length=1, max_length=128)
+    category_id: DocumentId | None = None
     images: Images | None = None
     price_before: Price | None = None
     price_after: Price | None = None
     stock: Stock | None = None
     variants: Variants | None = None
+    quantity_offers: Offers | None = None
+    bought_together: PairedIds | None = None
     is_active: bool | None = None
     is_featured: bool | None = None
 
     @model_validator(mode="after")
     def validate_variants(self) -> Self:
         _check_variants(self.variants)
+        _check_offers(self.quantity_offers)
         return self
 
 
