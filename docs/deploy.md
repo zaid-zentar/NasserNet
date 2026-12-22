@@ -14,14 +14,14 @@ console steps in [firebase-setup.md](firebase-setup.md).
 
 ## 1. Test locally first
 
-Java 21 runs the Firestore emulator, the only way to test real transactions and rules
+Java 25 runs the Firestore emulator, the only way to test real transactions and rules
 without a real database:
 
 ```powershell
-winget install --id EclipseAdoptium.Temurin.21.JRE -e
+winget install --id EclipseAdoptium.Temurin.25.JRE -e
 ```
 
-In a **new** terminal, `java -version` must print 21. Then:
+In a **new** terminal, `java -version` must print 25 or newer. Then:
 
 ```powershell
 npm --prefix frontend run test:emulator

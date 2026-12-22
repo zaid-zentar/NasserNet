@@ -3,7 +3,7 @@
 ## Not verified yet
 
 - **Firestore emulator tests** (`npm --prefix frontend run test:emulator` and
-  `test:e2e:firestore`) have never run: they need Java 21, which is not installed on the
+  `test:e2e:firestore`) have never run: they need Java 25, which is not installed on the
   development PC. Transactions, indexes, the rules and the seed script are therefore only
   tested against in-memory stand-ins. Run both before going live.
 - **The Docker image** has not been built: Docker Desktop was not running.

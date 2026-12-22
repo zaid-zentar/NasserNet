@@ -81,7 +81,7 @@ for revocation, `admin=true` claim). No route trusts client prices.
 
 | What | Why | Blocks |
 | --- | --- | --- |
-| Java 21 | the Firestore emulator needs it | emulator and end-to-end tests |
+| Java 25 | the Firestore emulator needs it | emulator and end-to-end tests |
 | Admin account with the `admin` claim | real login check | your manual test only |
 | Publish the Firestore rules and indexes | S1, and admin filters need the indexes | production only |
 | Telegram token and chat ID | notifications (optional) | nothing |

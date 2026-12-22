@@ -7,7 +7,7 @@ import { defineConfig, devices } from '@playwright/test'
  * End-to-end tests: the real UI and the real API, never a real Firebase project.
  *
  *   npm run test:e2e             in-memory store, Auth emulator (no Java)
- *   npm run test:e2e:firestore   Firestore and Auth emulators (needs Java 21)
+ *   npm run test:e2e:firestore   Firestore and Auth emulators (needs Java 25)
  *
  * Every server below uses its own port, so a running `npm run dev` is left alone.
  */

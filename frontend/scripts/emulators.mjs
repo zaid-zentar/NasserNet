@@ -1,5 +1,5 @@
 /**
- * Runs a test suite against the Firestore and Auth emulators (needs Java 21).
+ * Runs a test suite against the Firestore and Auth emulators (needs Java 25).
  *
  *   npm run test:emulator        backend/tests_emulator: transactions, rules, seed
  *   npm run test:e2e:firestore   the Playwright suite on the Firestore emulator
@@ -13,7 +13,7 @@ const run = (command, options = {}) =>
   spawnSync(command, { stdio: 'inherit', shell: true, ...options }).status ?? 1
 
 if (run('java -version', { stdio: 'ignore' }) !== 0) {
-  console.error('Java 21 is needed by the Firestore emulator. See docs/deploy.md.')
+  console.error('Java 25 is needed by the Firestore emulator. See docs/deploy.md.')
   process.exit(1)
 }
 
