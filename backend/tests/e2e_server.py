@@ -1,4 +1,4 @@
-"""The real API for the Playwright tests, never connected to a real project.
+"""The real API for the Playwright tests and `npm run demo`, never on a real project.
 
 ``python -m tests.e2e_server`` (from ``backend/``) serves the app on port 8100 with the
 seed data. Only the storage differs from production:
@@ -24,7 +24,7 @@ from typing import Any
 os.environ.update(
     {
         "ENV": "test",
-        "ALLOWED_ORIGINS": "http://127.0.0.1:5181",
+        "ALLOWED_ORIGINS": os.environ.get("E2E_ORIGIN", "http://127.0.0.1:5181"),
         "FIRESTORE_EMULATOR_HOST": "127.0.0.1:8080",
         "FIREBASE_AUTH_EMULATOR_HOST": "127.0.0.1:9099",
         "FIREBASE_PROJECT_ID": "",
@@ -50,7 +50,7 @@ from app.main import app  # noqa: E402
 from app.routers import deps  # noqa: E402
 from tests import fakes  # noqa: E402
 
-PORT = 8100
+PORT = int(os.environ.get("E2E_PORT", "8100"))
 
 
 class OneAtATime:

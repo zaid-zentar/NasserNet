@@ -33,6 +33,12 @@ npm run dev
 
 Runs at http://localhost:5173. See `frontend/README.md` for scripts and conventions.
 
+### Everything at once, without any account
+
+After installing both parts below, `npm --prefix frontend run demo` starts the storefront
+(http://127.0.0.1:5173), the API (port 8000) and a local sign-in with sample products in
+memory. The test accounts are in `scripts/emulator_users.json`.
+
 ### Backend (Python 3.11)
 
 ```powershell

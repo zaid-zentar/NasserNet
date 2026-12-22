@@ -1,0 +1,30 @@
+# Known issues
+
+## Not verified yet
+
+- **Firestore emulator tests** (`npm --prefix frontend run test:emulator` and
+  `test:e2e:firestore`) have never run: they need Java 21, which is not installed on the
+  development PC. Transactions, indexes, the rules and the seed script are therefore only
+  tested against in-memory stand-ins. Run both before going live.
+- **The Docker image** has not been built: Docker Desktop was not running.
+- **A real Cloudinary upload** has not been tried. The browser tests answer in its place.
+
+## Accepted limits
+
+- Rate-limit counters live in memory. With several API instances each one counts
+  separately, until `RATE_LIMIT_STORAGE_URI` points to Redis.
+- The contact form and review photos stay hidden with the real API: there is no admin
+  screen for messages, and anonymous uploads would invite abuse. The contact page offers
+  WhatsApp instead.
+- Searching orders by phone puts the number in the request address
+  (`GET /admin/orders?search=`). The API does not log it, but the hosting platform's own
+  access log may.
+- Demo products use pictures bundled with the storefront. The API accepts only `https`
+  pictures, so adding one to a demo product means removing the bundled ones first.
+- `npm run build` warns about a chunk above 500 kB: the main bundle every shopper loads
+  (613 kB, about 200 kB compressed). Worth splitting later for slow phones.
+
+## Development PC
+
+- Windows Smart App Control blocks `grpcio` 1.86.1. `backend/requirements-dev.txt` pins
+  1.74.0 on Windows only; production on Linux is not affected.
