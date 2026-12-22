@@ -1,8 +1,9 @@
+import { createHash } from 'node:crypto'
 import { fileURLToPath, URL } from 'node:url'
 
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import type { Plugin } from 'vite'
+import { loadEnv, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
 /**
@@ -54,8 +55,61 @@ function preloadRouteChunks(routes: [RegExp, string][]): Plugin {
   }
 }
 
+const origin = (url: string | undefined) => {
+  try {
+    return url ? new URL(url).origin : ''
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Content-Security-Policy for builds, as a <meta> tag. Only the app's own
+ * files and the inline scripts of this very index.html (by hash) can run, and
+ * the browser can only call the API, Cloudinary uploads and Firebase sign-in.
+ * Headers a <meta> cannot carry (frame-ancestors, HSTS) are in vercel.json.
+ */
+function contentSecurityPolicy(apiUrl: string | undefined): Plugin {
+  return {
+    name: 'nn-csp',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+          ([, code]) => `'sha256-${createHash('sha256').update(code!).digest('base64')}'`,
+        )
+        const connect = [
+          "'self'",
+          origin(apiUrl),
+          'https://api.cloudinary.com',
+          'https://identitytoolkit.googleapis.com',
+          'https://securetoken.googleapis.com',
+        ]
+        const policy = [
+          "default-src 'self'",
+          `script-src 'self' ${hashes.join(' ')}`,
+          // Style attributes set by the UI libraries.
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data: blob: https:",
+          "font-src 'self'",
+          `connect-src ${connect.filter(Boolean).join(' ')}`,
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'self'",
+        ].join('; ')
+        return html.replace(
+          /(<meta charset="UTF-8"\s*\/?>)/i,
+          `$1\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`,
+        )
+      },
+    },
+  }
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
@@ -69,6 +123,8 @@ export default defineConfig({
       /hanken-grotesk-latin-400-normal.*\.woff2$/,
       /fraunces-latin-300-normal.*\.woff2$/,
     ]),
+    // Last: it hashes the inline scripts added above.
+    contentSecurityPolicy(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL),
   ],
   resolve: {
     alias: {
@@ -84,4 +140,4 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     env: { VITE_USE_MOCK: 'true' },
   },
-})
+}))

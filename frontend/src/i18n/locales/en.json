@@ -543,7 +543,21 @@
       "chart": "Orders, last 14 days",
       "top": "Top products",
       "byStatus": "Orders by status",
-      "recent": "Latest orders"
+      "recent": "Latest orders",
+      "toReview": "Worth a look, last 30 days",
+      "nothingToReview": "Nothing to flag right now.",
+      "lowStock": "Low stock",
+      "stockOk": "No product is low on stock.",
+      "mostViewed": "Most viewed products",
+      "noViews": "No visits measured yet.",
+      "conversion": "Conversion: {{rate}} of {{sessions}} measured visits",
+      "recommendations": {
+        "reviewPriceOrPhotos": "Many views ({{views}}) but few sales: {{conversionRate}} against {{medianConversionRate}} usually. Review the price or the photos.",
+        "restockNow": "Only {{stock}} left and {{sold}} sold. Restock soon.",
+        "featureOnHome": "Rated {{ratingAvg}} from {{ratingCount}} reviews. Feature it on the home page.",
+        "promoteOrArchive": "No views in {{days}} days. Promote it or take it down.",
+        "checkCityDelivery": "{{city}}: of {{orders}} orders, {{cancellationRate}} cancelled and {{noAnswerRate}} without an answer. Check delivery in this city."
+      }
     },
     "orders": {
       "search": "Search code, name, phone or city",

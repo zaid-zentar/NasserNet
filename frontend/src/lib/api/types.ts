@@ -5,6 +5,8 @@ import type {
   Category,
   CategoryCreate,
   CategoryUpdate,
+  DashboardInsights,
+  DashboardRange,
   Order,
   OrderItem,
   OrderStatus,
@@ -17,6 +19,7 @@ import type {
   ReviewCreate,
   ReviewStatus,
   Settings,
+  TrackedOrder,
 } from '@/lib/types'
 
 export interface ProductQuery {
@@ -48,6 +51,7 @@ export interface PlaceOrderInput {
   items: Pick<OrderItem, 'productId' | 'qty' | 'variant'>[]
   customer: Customer
   lang: Order['lang']
+  /** Ad source of the visit; null without analytics consent. */
   attribution: Attribution | null
   /** Anonymous analytics session, sent only with analytics consent. */
   sessionId?: string | null
@@ -123,10 +127,12 @@ export interface Api {
   uploadReviewPhoto(file: File): Promise<string>
   searchSuggestions(q: string): Promise<{ products: Product[]; categories: Category[] }>
   placeOrder(input: PlaceOrderInput): Promise<PlacedOrder>
-  trackOrder(code: string, phone: string): Promise<Order>
+  trackOrder(code: string, phone: string): Promise<TrackedOrder>
   sendContact(input: { name: string; phone: string; message: string }): Promise<void>
 
   admin: {
+    /** Views, conversion, low stock and recommendations over the range. */
+    dashboard(range: DashboardRange): Promise<DashboardInsights>
     orders(q: OrderFilters): Promise<Order[]>
     /** CSV of the orders matching the filters (UTF-8 with BOM). */
     exportOrders(q: OrderFilters): Promise<Blob>

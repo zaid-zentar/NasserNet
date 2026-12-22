@@ -1,6 +1,6 @@
 # Frontend API contract
 
-The frontend calls the FastAPI backend at `VITE_API_URL` (the backend URL ending in `/api`) through `frontend/src/lib/api/client.ts`. Paths below are relative to it.
+The frontend calls the FastAPI backend at `VITE_API_URL` (the backend URL ending in `/api/v1`) through `frontend/src/lib/api/client.ts`. Paths below are relative to it.
 JSON is camelCase, the same as the backend's `ApiModel`. Money is integer MAD and dates are ISO 8601 UTC.
 Errors use the backend's envelope: `{ "error": { "code", "message", "details" }, "request_id" }`.
 

@@ -5,7 +5,7 @@ vi.mock('@/lib/env', () => ({ API_URL: 'http://api.test/api/v1', USE_MOCK: false
 const { track, flush, analyticsSessionId, FLUSH_MS } = await import('./analytics')
 const { saveConsent } = await import('./consent')
 
-const beacon = vi.fn((_url: string, _body: Blob) => true)
+const beacon = vi.fn<(url: string, body: Blob) => boolean>(() => true)
 
 async function sentBodies() {
   return Promise.all(beacon.mock.calls.map(async ([, blob]) => JSON.parse(await blob.text())))

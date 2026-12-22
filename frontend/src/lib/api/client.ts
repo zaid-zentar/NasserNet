@@ -9,7 +9,17 @@
 import axios from 'axios'
 
 import { queryCatalog, relatedProducts, suggest } from '@/lib/catalog'
-import type { Category, Order, Page, Product, Review, Settings } from '@/lib/types'
+import type {
+  BlacklistEntry,
+  Category,
+  DashboardInsights,
+  Order,
+  Page,
+  Product,
+  Review,
+  Settings,
+  TrackedOrder,
+} from '@/lib/types'
 
 import { get, send, toApiError } from './http'
 import {
@@ -177,12 +187,12 @@ const notSupported = () =>
 
 export const httpApi: Api = {
   features: {
-    trackOrder: false,
+    trackOrder: true,
     contactForm: false,
     reviewPhotos: false,
-    blacklist: false,
-    productExtras: false,
-    callLog: false,
+    blacklist: true,
+    productExtras: true,
+    callLog: true,
   },
 
   async getSettings() {
@@ -234,22 +244,25 @@ export const httpApi: Api = {
     const [products, categories] = await Promise.all([catalog(), categoryList()])
     return suggest(products, categories, q)
   },
-  async placeOrder({ items, customer, lang, sessionId, website }) {
+  async placeOrder({ items, customer, lang, attribution, sessionId, website }) {
     const placed = await send<{ publicCode: string; total: number }>('post', '/orders', {
       items,
       customer,
       lang,
       // Only with analytics consent; never personal data.
       ...(sessionId ? { sessionId } : {}),
+      ...(attribution ? { attribution } : {}),
       website: website ?? '',
     })
     catalog.clear() // stock changed
     return placed
   },
-  trackOrder: notSupported,
+  trackOrder: (code, phone) =>
+    send<TrackedOrder>('post', '/orders/track', { code: code.trim(), phone }),
   sendContact: notSupported,
 
   admin: {
+    dashboard: (range) => get<DashboardInsights>('/admin/dashboard', { params: { range } }),
     // The backend pages orders by cursor; the dashboard computes over the whole list.
     orders: ({ status, search }: OrderFilters) =>
       allPages<Order>('/admin/orders', {
@@ -266,21 +279,17 @@ export const httpApi: Api = {
     newOrders: (since) => get<NewOrdersSummary>('/admin/orders/summary', { params: { since } }),
     updateOrder: (id, patch) =>
       send<Order>('patch', `/admin/orders/${encodeURIComponent(id)}`, patch),
-    /**
-     * The backend stores no call log yet: the outcome becomes the status and
-     * the note is appended to the admin notes (see `features.callLog`).
-     */
-    async logCall(id, input) {
-      const order = await get<Order>(`/admin/orders/${encodeURIComponent(id)}`)
-      const note = input.note?.trim()
-      return send<Order>('patch', `/admin/orders/${encodeURIComponent(id)}`, {
-        status: input.outcome,
-        ...(note ? { adminNotes: [order.adminNotes, note].filter(Boolean).join('\n') } : {}),
-      })
+    logCall: (id, { outcome, nextCallAt, note }) =>
+      send<Order>('post', `/admin/orders/${encodeURIComponent(id)}/calls`, {
+        outcome,
+        nextCallAt: nextCallAt ?? null,
+        note: note?.trim() ?? '',
+      }),
+    blacklist: () => get<BlacklistEntry[]>('/admin/blacklist'),
+    addToBlacklist: (input) => send<BlacklistEntry>('post', '/admin/blacklist', input),
+    async removeFromBlacklist(id) {
+      await send('delete', `/admin/blacklist/${encodeURIComponent(id)}`)
     },
-    blacklist: async () => [],
-    addToBlacklist: notSupported,
-    removeFromBlacklist: notSupported,
     async products({ search, categoryId }) {
       const all = await allPages<Product>('/admin/products', { categoryId })
       return search ? queryCatalog(all, [], { q: search, pageSize: all.length || 1 }).items : all

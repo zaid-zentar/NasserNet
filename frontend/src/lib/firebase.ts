@@ -33,7 +33,15 @@ export function loadFirebaseAuth(): Promise<FirebaseAuth> {
   if (!firebaseConfigured) return Promise.reject(new Error('firebase_not_configured'))
   pending ??= Promise.all([import('firebase/app'), import('firebase/auth')]).then(([app, mod]) => {
     const firebase = app.getApps()[0] ?? app.initializeApp(config)
-    const auth = mod.getAuth(firebase)
+    // Email and password only: without the popup resolver that getAuth() adds,
+    // no Google script or iframe is ever loaded (and the CSP needs no exception).
+    const auth = mod.initializeAuth(firebase, {
+      persistence: [
+        mod.indexedDBLocalPersistence,
+        mod.browserLocalPersistence,
+        mod.browserSessionPersistence,
+      ],
+    })
     if (EMULATOR_HOST) {
       mod.connectAuthEmulator(auth, `http://${EMULATOR_HOST}`, { disableWarnings: true })
     }

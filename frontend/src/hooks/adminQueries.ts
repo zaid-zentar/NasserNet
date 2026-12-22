@@ -17,6 +17,14 @@ export const useAdminOrders = () =>
     staleTime: 60_000,
   })
 
+/** Views, conversion, low stock and recommendations, computed by the backend. */
+export const useDashboardInsights = () =>
+  useQuery({
+    queryKey: ['admin', 'dashboard', '30d'],
+    queryFn: () => api.admin.dashboard('30d'),
+    staleTime: 5 * 60_000,
+  })
+
 export const useBlacklist = () =>
   useQuery({
     queryKey: ['admin', 'blacklist'],

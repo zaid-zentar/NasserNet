@@ -567,7 +567,21 @@
       "chart": "الطلبات، آخر 14 يومًا",
       "top": "المنتجات الأكثر مبيعًا",
       "byStatus": "الطلبات حسب الحالة",
-      "recent": "آخر الطلبات"
+      "recent": "آخر الطلبات",
+      "toReview": "يستحق المراجعة، آخر 30 يومًا",
+      "nothingToReview": "لا شيء يستدعي الانتباه حاليًا.",
+      "lowStock": "مخزون منخفض",
+      "stockOk": "لا يوجد منتج بمخزون منخفض.",
+      "mostViewed": "المنتجات الأكثر مشاهدة",
+      "noViews": "لم تُسجَّل أي زيارة بعد.",
+      "conversion": "التحويل: {{rate}} من {{sessions}} زيارة مقيسة",
+      "recommendations": {
+        "reviewPriceOrPhotos": "مشاهدات كثيرة ({{views}}) ومبيعات قليلة: {{conversionRate}} مقابل {{medianConversionRate}} عادةً. راجع السعر أو الصور.",
+        "restockNow": "بقي {{stock}} فقط في المخزون وبيع {{sold}}. أعد التزويد قريبًا.",
+        "featureOnHome": "التقييم {{ratingAvg}} من {{ratingCount}} مراجعة. اعرضه في الصفحة الرئيسية.",
+        "promoteOrArchive": "لا مشاهدات منذ {{days}} يومًا. روّج له أو أزله.",
+        "checkCityDelivery": "{{city}}: من {{orders}} طلبًا، {{cancellationRate}} ملغاة و{{noAnswerRate}} دون رد. تحقق من التوصيل في هذه المدينة."
+      }
     },
     "orders": {
       "search": "ابحث بالرقم أو الاسم أو الهاتف أو المدينة",

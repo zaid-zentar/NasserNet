@@ -154,6 +154,51 @@ export interface CallLogInput {
   note?: string
 }
 
+/** `POST /orders/track`: what a shopper sees, without any personal data. */
+export type TrackedOrder = Pick<
+  Order,
+  'publicCode' | 'status' | 'items' | 'subtotal' | 'deliveryFee' | 'total' | 'createdAt'
+>
+
+/** One product and a count, in the dashboard lists. */
+export interface ProductMetric {
+  productId: string
+  /** null when the product no longer exists. */
+  title: LocalizedText | null
+  value: number
+}
+
+/** Something the admin should look at, found by the backend's rules. */
+export interface Recommendation {
+  type: string
+  /** null for rules about a city. */
+  productId: string | null
+  /** Translation key under `admin.`, e.g. `dashboard.recommendations.restockNow`. */
+  messageKey: string
+  params: Record<string, string | number>
+  severity: 'high' | 'medium' | 'low'
+}
+
+/** `GET /admin/dashboard`: figures the orders list alone cannot give. */
+export interface DashboardInsights {
+  kpis: {
+    orders: number
+    revenue: number
+    averageOrderValue: number
+    newOrdersWaiting: number
+    /** Orders / sessions with a product view, 0 to 1. */
+    conversionRate: number
+    cancellationRate: number
+    /** Only visitors who accepted analytics cookies are counted. */
+    sessionsWithViews: number
+  }
+  mostViewed: ProductMetric[]
+  lowStock: { productId: string; title: LocalizedText; stock: number }[]
+  recommendations: Recommendation[]
+}
+
+export type DashboardRange = '7d' | '30d' | '90d'
+
 /** A phone number whose orders are blocked or flagged. */
 export interface BlacklistEntry {
   id: string

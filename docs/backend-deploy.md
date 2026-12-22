@@ -39,7 +39,7 @@ On Vercel, set the same values for **Production** and, if you use them, **Previe
    `requirements.txt` (runtime dependencies only; test tools are in
    `requirements-dev.txt`).
 3. Add the environment variables above, then deploy.
-4. Point the storefront's `VITE_API_URL` to `https://<your-backend>.vercel.app/api`.
+4. Point the storefront's `VITE_API_URL` to `https://<your-backend>.vercel.app/api/v1`.
 
 How it is wired:
 

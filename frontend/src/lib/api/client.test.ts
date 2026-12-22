@@ -149,12 +149,7 @@ describe('error normalization', () => {
     [429, 'too_many_requests', undefined, 'too_many_requests'],
     [503, 'service_unavailable', undefined, 'server_unavailable'],
     [500, 'internal_server_error', undefined, 'server_unavailable'],
-    [
-      422,
-      'validation_error',
-      [{ field: 'body.customer.phone', message: 'bad' }],
-      'invalid_phone',
-    ],
+    [422, 'validation_error', [{ field: 'body.customer.phone', message: 'bad' }], 'invalid_phone'],
     [422, 'validation_error', [{ field: 'body.customer.address', message: 'short' }], 'validation'],
   ])('%i %s becomes reason %s', async (status, code, details, reason) => {
     serve(() => [status, { error: { code, message: 'internal detail', details } }])
@@ -201,9 +196,10 @@ describe('backend shapes', () => {
 
   it('posts an order with the honeypot and only the session ID it was given', async () => {
     const calls = serve(() => [201, { publicCode: 'NN-2026-000001', total: 135 }])
-    await expect(httpApi.placeOrder({ ...order, sessionId: 'abcdef0123456789' })).resolves.toEqual(
-      { publicCode: 'NN-2026-000001', total: 135 },
-    )
+    await expect(httpApi.placeOrder({ ...order, sessionId: 'abcdef0123456789' })).resolves.toEqual({
+      publicCode: 'NN-2026-000001',
+      total: 135,
+    })
     const body = JSON.parse(calls[0]!.data as string)
     expect(calls[0]!.url).toBe('/orders')
     expect(body).toMatchObject({ sessionId: 'abcdef0123456789', website: '' })
@@ -276,5 +272,58 @@ describe('backend shapes', () => {
       message: 'file_too_large',
     })
     expect(calls).toHaveLength(0)
+  })
+})
+
+describe('routes added for the admin and tracking', () => {
+  it('tracks an order with the code and phone in the body, never in the URL', async () => {
+    const calls = serve(() => [200, { publicCode: 'NN-2026-000001', status: 'new', items: [] }])
+    await httpApi.trackOrder(' NN-2026-000001 ', '0612345678')
+    expect(calls[0]!.url).toBe('/orders/track')
+    expect(JSON.parse(calls[0]!.data as string)).toEqual({
+      code: 'NN-2026-000001',
+      phone: '0612345678',
+    })
+    expect(calls[0]!.headers.Authorization).toBeUndefined()
+  })
+
+  it('logs a call on the order', async () => {
+    const calls = serve(() => [200, {}])
+    await httpApi.admin.logCall('o1', { outcome: 'confirmed', note: ' ok ' })
+    expect([calls[0]!.method, calls[0]!.url]).toEqual(['post', '/admin/orders/o1/calls'])
+    expect(JSON.parse(calls[0]!.data as string)).toEqual({
+      outcome: 'confirmed',
+      nextCallAt: null,
+      note: 'ok',
+    })
+  })
+
+  it('reports a number that is already on the blacklist', async () => {
+    serve(() => [409, { error: { code: 'already_blacklisted', message: 'x', details: null } }])
+    await expect(
+      httpApi.admin.addToBlacklist({ phone: '0612345678', reason: '' }),
+    ).rejects.toMatchObject({ message: 'already_blacklisted', reason: 'conflict' })
+  })
+
+  it('sends the ad source only when there is one', async () => {
+    const calls = serve(() => [201, { publicCode: 'NN-2026-000001', total: 10 }])
+    const attribution = {
+      source: 'facebook',
+      medium: null,
+      campaign: null,
+      content: null,
+      landingPath: '/',
+    }
+    await httpApi.placeOrder(order)
+    await httpApi.placeOrder({ ...order, attribution })
+    expect(JSON.parse(calls[0]!.data as string)).not.toHaveProperty('attribution')
+    expect(JSON.parse(calls[1]!.data as string)).toMatchObject({ attribution })
+  })
+
+  it('reads the dashboard for a range with the admin token', async () => {
+    const calls = serve(() => [200, { recommendations: [] }])
+    await httpApi.admin.dashboard('30d')
+    expect(calls[0]).toMatchObject({ url: '/admin/dashboard', params: { range: '30d' } })
+    expect(calls[0]!.headers.Authorization).toBe('Bearer token-123')
   })
 })

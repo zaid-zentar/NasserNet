@@ -19,7 +19,7 @@ import { analyticsSessionId, track } from '@/lib/analytics'
 import { api, errorMessage } from '@/lib/api'
 import { CITIES } from '@/lib/cities'
 import { formatPrice, normalizeMoroccanPhone, pick } from '@/lib/formatters'
-import { getAttribution } from '@/lib/attribution'
+import { orderAttribution } from '@/lib/attribution'
 import { saveReceipt } from '@/lib/orders'
 import { cart, cartLineTotal, useCartLines, useCartSubtotal } from '@/store/cartStore'
 
@@ -80,7 +80,7 @@ export default function CheckoutPage() {
           notes: v.notes ?? '',
         },
         lang,
-        attribution: getAttribution(),
+        attribution: orderAttribution(),
         sessionId: analyticsSessionId(),
         website: v.website ?? '',
       }),

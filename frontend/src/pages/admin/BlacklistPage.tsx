@@ -12,7 +12,8 @@ import { EmptyState, ErrorState } from '@/components/ui/States'
 import { useBlacklist, useRisk } from '@/hooks/adminQueries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api, ApiError } from '@/lib/api'
+import { api, ApiError, errorMessage } from '@/lib/api'
+import { phoneKey } from '@/lib/codStats'
 import { formatDate, normalizeMoroccanPhone } from '@/lib/formatters'
 
 /** Phones refusing this many parcels or more are suggested for the blacklist. */
@@ -42,7 +43,7 @@ export default function BlacklistPage() {
       setError(
         e instanceof ApiError && e.message === 'already_blacklisted'
           ? t('admin.blacklist.exists')
-          : t('admin.blacklist.failed'),
+          : errorMessage(t, e),
       ),
   })
   const remove = useMutation({
@@ -51,6 +52,7 @@ export default function BlacklistPage() {
       toast.success(t('admin.blacklist.removed'))
       refresh()
     },
+    onError: (e) => toast.error(errorMessage(t, e)),
   })
 
   const submit = (e: React.FormEvent) => {
@@ -79,7 +81,7 @@ export default function BlacklistPage() {
           ) : (
             <ul className="divide-y divide-line">
               {list.data?.map((b) => {
-                const h = risk.histories.get(b.phone)
+                const h = risk.histories.get(phoneKey(b.phone))
                 return (
                   <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div className="min-w-0">

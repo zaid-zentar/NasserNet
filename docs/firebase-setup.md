@@ -170,7 +170,7 @@ Fill in `frontend/.env` from `firebaseConfig`:
 | Frontend variable | Where the value comes from |
 | --- | --- |
 | `VITE_SITE_URL` | `http://localhost:5173` locally; your deployed frontend URL in production. |
-| `VITE_API_URL` | `http://localhost:8000/api` locally; your deployed backend URL ending in `/api` in production. |
+| `VITE_API_URL` | `http://localhost:8000/api/v1` locally; your deployed backend URL ending in `/api/v1` in production. |
 | `VITE_FIREBASE_API_KEY` | `firebaseConfig.apiKey` |
 | `VITE_FIREBASE_AUTH_DOMAIN` | `firebaseConfig.authDomain` (usually `<project-id>.firebaseapp.com`) |
 | `VITE_FIREBASE_PROJECT_ID` | `firebaseConfig.projectId` |

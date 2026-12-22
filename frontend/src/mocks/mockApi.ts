@@ -177,6 +177,38 @@ export const mockApi: Api = {
   },
 
   admin: {
+    async dashboard() {
+      await latency()
+      const live = db.products.filter((p) => p.isActive)
+      const byStock = [...live].sort((a, b) => a.stock - b.stock).filter((p) => p.stock <= 5)
+      const sold = db.orders.filter((o) => o.status !== 'cancelled' && o.status !== 'returned')
+      const revenue = sold.reduce((s, o) => s + o.total, 0)
+      return {
+        kpis: {
+          orders: db.orders.length,
+          revenue,
+          averageOrderValue: sold.length ? Math.round(revenue / sold.length) : 0,
+          newOrdersWaiting: db.orders.filter((o) => o.status === 'new').length,
+          conversionRate: 0.031,
+          cancellationRate:
+            db.orders.filter((o) => o.status === 'cancelled').length /
+            Math.max(1, db.orders.length),
+          sessionsWithViews: 1840,
+        },
+        mostViewed: [...live]
+          .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))
+          .slice(0, 5)
+          .map((p) => ({ productId: p.id, title: p.title, value: p.views ?? 0 })),
+        lowStock: byStock.map((p) => ({ productId: p.id, title: p.title, stock: p.stock })),
+        recommendations: byStock.slice(0, 2).map((p) => ({
+          type: 'restock_now',
+          productId: p.id,
+          messageKey: 'dashboard.recommendations.restockNow',
+          params: { stock: p.stock, sold: p.soldCount, averageSold: 4 },
+          severity: 'high' as const,
+        })),
+      }
+    },
     async orders({ status, search }) {
       await latency()
       return db.orders.filter((o) => {

@@ -15,6 +15,7 @@ import { useCategories } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api, ApiError, errorMessage } from '@/lib/api'
+import { changedFields } from '@/lib/changes'
 import { pick } from '@/lib/formatters'
 import type { Category, CategoryCreate } from '@/lib/types'
 
@@ -44,13 +45,14 @@ export default function CategoriesPage() {
     void qc.invalidateQueries({ queryKey: ['admin'] })
   }
   const save = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       // An empty slug: generated from the French name (create) or kept (update).
       const { slug, ...rest } = draft
       const body = slug.trim() ? { ...draft, slug: slug.trim() } : rest
-      return editing === 'new'
-        ? api.admin.createCategory(body as CategoryCreate)
-        : api.admin.updateCategory((editing as Category).id, body)
+      if (editing === 'new') return api.admin.createCategory(body as CategoryCreate)
+      const before = editing as Category
+      const changes = changedFields(before, body)
+      return Object.keys(changes).length ? api.admin.updateCategory(before.id, changes) : before
     },
     onSuccess: () => {
       toast.success(t('admin.categories.saved'))

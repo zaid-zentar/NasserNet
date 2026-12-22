@@ -19,6 +19,7 @@ import { useCategories } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api, errorMessage } from '@/lib/api'
+import { changedFields } from '@/lib/changes'
 import { pick } from '@/lib/formatters'
 import type { Language, Product, ProductCreate, QuantityOffer } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -287,7 +288,7 @@ export default function ProductFormPage() {
   const priceAfter = Number(useWatch({ control, name: 'priceAfter' })) || 0
 
   const save = useMutation({
-    mutationFn: (v: Values) => {
+    mutationFn: async (v: Values) => {
       const body: ProductCreate = {
         title: v.title,
         description: v.description,
@@ -304,7 +305,7 @@ export default function ProductFormPage() {
           .map((size) => ({ size, color: null })),
         isActive: v.isActive,
         isFeatured: v.isFeatured,
-        // Only where the data layer stores them (the backend does not yet).
+        // Only where the data layer stores them.
         ...(api.features.productExtras && (offers.length || existing.data?.quantityOffers)
           ? { quantityOffers: offers.filter((o) => o.qty >= 2 && o.price > 0) }
           : {}),
@@ -313,9 +314,13 @@ export default function ProductFormPage() {
           : {}),
       }
       if (isNew) return api.admin.createProduct(body)
+      const before = existing.data!
+      const changes = changedFields(before, body)
       // An empty slug keeps the current one (PATCH refuses an empty value).
-      const { slug, ...rest } = body
-      return api.admin.updateProduct(id!, slug ? body : rest)
+      if (!changes.slug) delete changes.slug
+      // The form edits sizes only: colours stay unless the sizes were changed.
+      if (v.sizes === toValues(before).sizes) delete changes.variants
+      return Object.keys(changes).length ? api.admin.updateProduct(id!, changes) : before
     },
     onSuccess: () => {
       toast.success(t('admin.form.saved'))

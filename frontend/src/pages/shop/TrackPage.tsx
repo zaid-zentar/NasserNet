@@ -10,7 +10,7 @@ import { Field, Input } from '@/components/ui/Field'
 import { useSettings } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api } from '@/lib/api'
+import { api, ApiError, errorMessage } from '@/lib/api'
 import { formatDate, formatPrice, pick } from '@/lib/formatters'
 import type { OrderStatus } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -36,8 +36,7 @@ export default function TrackPage() {
   const { data: settings } = useSettings()
   const step = order ? FLOW.indexOf(order.status) : -1
 
-  // Online tracking needs a backend route that does not exist yet: the order
-  // code goes to the store on WhatsApp instead.
+  // A data layer without tracking: the order code goes to the store on WhatsApp.
   if (!api.features.trackOrder)
     return (
       <Container className="max-w-3xl py-10 sm:py-14">
@@ -124,7 +123,9 @@ export default function TrackPage() {
 
       {track.isError && (
         <p role="alert" className="mt-6 rounded-2xl bg-sale-50 p-4 font-medium text-danger">
-          {t('track.notFound')}
+          {track.error instanceof ApiError && track.error.code === 'not_found'
+            ? t('track.notFound')
+            : errorMessage(t, track.error)}
         </p>
       )}
 
@@ -186,8 +187,8 @@ export default function TrackPage() {
 
           <h2 className="mt-8 mb-3 font-semibold">{t('track.items')}</h2>
           <ul className="flex flex-col gap-2 text-sm">
-            {order.items.map((it) => (
-              <li key={it.productId} className="flex justify-between gap-4">
+            {order.items.map((it, i) => (
+              <li key={i} className="flex justify-between gap-4">
                 <span>
                   {it.qty} × {pick(it.title, lang)}
                 </span>

@@ -543,7 +543,21 @@
       "chart": "Commandes, 14 derniers jours",
       "top": "Produits phares",
       "byStatus": "Commandes par statut",
-      "recent": "Dernières commandes"
+      "recent": "Dernières commandes",
+      "toReview": "À examiner, 30 derniers jours",
+      "nothingToReview": "Rien à signaler pour l’instant.",
+      "lowStock": "Stock faible",
+      "stockOk": "Aucun produit en stock faible.",
+      "mostViewed": "Produits les plus vus",
+      "noViews": "Aucune visite mesurée pour l’instant.",
+      "conversion": "Conversion : {{rate}} de {{sessions}} visites mesurées",
+      "recommendations": {
+        "reviewPriceOrPhotos": "Beaucoup de vues ({{views}}) mais peu de ventes : {{conversionRate}} contre {{medianConversionRate}} en général. Revoyez le prix ou les photos.",
+        "restockNow": "Plus que {{stock}} en stock et {{sold}} vendus. Réapprovisionnez vite.",
+        "featureOnHome": "Noté {{ratingAvg}} sur {{ratingCount}} avis. Mettez-le en avant sur l’accueil.",
+        "promoteOrArchive": "Aucune vue en {{days}} jours. Faites-le connaître ou retirez-le.",
+        "checkCityDelivery": "{{city}} : sur {{orders}} commandes, {{cancellationRate}} annulées et {{noAnswerRate}} sans réponse. Vérifiez la livraison dans cette ville."
+      }
     },
     "orders": {
       "search": "Rechercher code, nom, téléphone ou ville",

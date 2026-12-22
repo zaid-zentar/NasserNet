@@ -119,6 +119,7 @@ const BY_BACKEND_CODE: Record<string, [ApiErrorCode, ApiErrorReason]> = {
   unauthorized: ['unauthorized', 'unauthorized'],
   forbidden: ['unauthorized', 'forbidden'],
   conflict: ['invalid', 'conflict'],
+  already_blacklisted: ['invalid', 'conflict'],
   bad_request: ['invalid', 'validation'],
   payload_too_large: ['invalid', 'validation'],
   method_not_allowed: ['unavailable', 'not_supported'],

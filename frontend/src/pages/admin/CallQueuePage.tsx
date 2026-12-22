@@ -23,7 +23,7 @@ import { EmptyState, ErrorState } from '@/components/ui/States'
 import { useAdminOrders, useRisk } from '@/hooks/adminQueries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api } from '@/lib/api'
+import { api, errorMessage } from '@/lib/api'
 import { AWAITING_CALL } from '@/lib/codStats'
 import { formatDate, formatPrice, pick } from '@/lib/formatters'
 import type { CallOutcome, Order } from '@/lib/types'
@@ -77,7 +77,7 @@ function CallCard({ order, onHistory }: { order: Order; onHistory: (o: Order) =>
       toast.success(t(`admin.calls.logged.${outcome}`, { code: order.publicCode }))
       void qc.invalidateQueries({ queryKey: ['admin'] })
     },
-    onError: () => toast.error(t('admin.calls.failed')),
+    onError: (e) => toast.error(errorMessage(t, e)),
   })
 
   const phone = order.customer.phone
