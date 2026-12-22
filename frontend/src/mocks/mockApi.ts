@@ -345,6 +345,10 @@ export const mockApi: Api = {
       // The real backend uploads to Cloudinary; the mock keeps a local object URL.
       return URL.createObjectURL(file)
     },
+    async categories() {
+      await latency()
+      return structuredClone(db.categories).sort((a, b) => a.order - b.order)
+    },
     async createCategory(body) {
       await latency()
       const c = { id: `cat-${body.slug}`, ...body }

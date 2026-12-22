@@ -256,3 +256,115 @@ test('a review waits for approval before anyone sees it', async ({ page, admin, 
   await openReviews()
   await expect(page.getByText(visible)).toBeVisible()
 })
+
+test('a phone photo is made smaller, loses its location, and blocks saving until sent', async ({
+  page,
+  admin,
+  openIn,
+}) => {
+  await openIn('fr')
+  const product = await admin.createProduct()
+  await adminLogin(page, 'admin', `/admin/products/${product.id}`)
+  await expect(page.getByTestId('product-image')).toHaveCount(1)
+
+  // A 4000 x 3000 photo with hidden data (EXIF) such as phones write.
+  const photo = Buffer.from(
+    await page.evaluate(async () => {
+      const canvas = document.createElement('canvas')
+      canvas.width = 4000
+      canvas.height = 3000
+      const c = canvas.getContext('2d')!
+      for (let i = 0; i < 4000; i++) {
+        c.fillStyle = `hsl(${(i * 47) % 360} 70% 50%)`
+        c.fillRect((i * 131) % 4000, (i * 71) % 3000, 90, 60)
+      }
+      return canvas.toDataURL('image/jpeg', 0.95).split(',')[1]!
+    }),
+    'base64',
+  )
+  const secret = Buffer.from('Exif\0\0GPS-33.5731-7.5898')
+  const size = Buffer.from([(secret.length + 2) >> 8, (secret.length + 2) & 255])
+  const withLocation = Buffer.concat([
+    photo.subarray(0, 2),
+    Buffer.from([0xff, 0xe1]),
+    size,
+    secret,
+    photo.subarray(2),
+  ])
+
+  let release = () => {}
+  const held = new Promise<void>((done) => (release = done))
+  let sent: Buffer = Buffer.alloc(0)
+  await page.route('https://api.cloudinary.com/**', async (route) => {
+    sent = route.request().postDataBuffer() ?? sent
+    await held
+    await route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: { secure_url: 'https://res.cloudinary.com/e2e/image/upload/phone.jpg' },
+    })
+  })
+  await page.getByTestId('image-input').setInputFiles({
+    name: 'IMG_1.jpg',
+    mimeType: 'image/jpeg',
+    buffer: withLocation,
+  })
+  const save = button(page, 'fr', 'common.save').first()
+  await expect.poll(() => sent.length).toBeGreaterThan(0)
+  await page.getByLabel(text('fr', 'admin.form.stock'), { exact: true }).fill('9')
+  await expect(save).toBeDisabled()
+  expect(sent.length).toBeLessThan(withLocation.length / 2)
+  expect(sent.includes('GPS-33.5731')).toBe(false)
+
+  release()
+  await expect(page.getByTestId('product-image')).toHaveCount(2)
+  await save.click()
+  await expect(page).toHaveURL(/\/admin\/products$/)
+  expect(await admin.product(product.id)).toMatchObject({
+    stock: 9,
+    images: [
+      'https://res.cloudinary.com/e2e/image/upload/bag.jpg',
+      'https://res.cloudinary.com/e2e/image/upload/phone.jpg',
+    ],
+  })
+})
+
+test('a category is created with an uploaded picture', async ({ page, admin, openIn }) => {
+  await openIn('fr')
+  await adminLogin(page, 'admin', '/admin/categories')
+  await button(page, 'fr', 'admin.categories.new').click()
+  const sheet = page.getByRole('dialog')
+  const name = `Jeux ${unique()}`
+  for (const lang of ['FR', 'AR', 'EN'])
+    await sheet.getByLabel(`${text('fr', 'admin.categories.name')} (${lang})`).fill(name)
+  await page.getByTestId('single-image-input').setInputFiles({
+    name: 'jeux.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('png'),
+  })
+  await expect(sheet.getByLabel(text('fr', 'admin.categories.image'))).toHaveValue(/uploaded\.png$/)
+  await button(sheet, 'fr', 'common.save').click()
+  await expect(page.getByText(name)).toBeVisible()
+
+  const all = await admin.call<{ id: string; name: { fr: string } }[]>('GET', '/admin/categories')
+  await admin.call('DELETE', `/admin/categories/${all.find((c) => c.name.fr === name)!.id}`)
+})
+
+test('the seller details saved in the settings appear on the legal pages', async ({
+  page,
+  openIn,
+}) => {
+  await openIn('fr')
+  await page.goto('/terms')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByTestId('seller')).toHaveCount(0)
+
+  await adminLogin(page, 'admin', '/admin/settings')
+  await page.getByLabel(text('fr', 'business.legalName'), { exact: true }).fill('Boutique Essai')
+  await page.getByLabel(text('fr', 'business.ice'), { exact: true }).fill('001234567000089')
+  await button(page, 'fr', 'common.save').click()
+  await expect(page.getByText(text('fr', 'admin.settings.saved'))).toBeVisible()
+
+  await page.goto('/terms')
+  await expect(page.getByTestId('seller')).toContainText('Boutique Essai')
+  await expect(page.getByTestId('seller')).toContainText('001234567000089')
+})

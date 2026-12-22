@@ -25,6 +25,14 @@ export const useDashboardInsights = () =>
     staleTime: 5 * 60_000,
   })
 
+/** The saved categories: the storefront's list is cached for a minute by the CDN. */
+export const useAdminCategories = () =>
+  useQuery({
+    queryKey: ['admin', 'categories'],
+    queryFn: () => api.admin.categories(),
+    staleTime: 60_000,
+  })
+
 export const useBlacklist = () =>
   useQuery({
     queryKey: ['admin', 'blacklist'],

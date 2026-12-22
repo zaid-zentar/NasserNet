@@ -28,7 +28,11 @@ from google.cloud.firestore_v1 import (
 
 from app.repositories.firestore import run_in_transaction
 from app.repositories.products import COLLECTION as PRODUCTS
-from app.repositories.products import InvalidCursorError, product_from_snapshot
+from app.repositories.products import (
+    InvalidCursorError,
+    active_products_cache,
+    product_from_snapshot,
+)
 from app.schemas import Order, OrderStatus, Product
 from app.utils.ids import is_document_id
 
@@ -223,7 +227,9 @@ class FirestoreOrderRepository:
             unit.flush()
             return result
 
-        return run_in_transaction(self._db, attempt)
+        result = run_in_transaction(self._db, attempt)
+        active_products_cache.clear()  # the stock may have changed
+        return result
 
     def get(self, order_id: str) -> Order | None:
         if not is_document_id(order_id):

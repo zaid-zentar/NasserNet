@@ -33,6 +33,7 @@ export const settings: Settings = {
     tiktok: 'https://tiktok.com/',
     youtube: null,
   },
+  business: { legalName: '', email: '', address: '', ice: '', rc: '' },
 }
 
 export const categories: Category[] = [

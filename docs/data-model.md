@@ -323,6 +323,7 @@ the admin dashboard updates it through FastAPI.
 | `freeDeliveryThreshold` | integer | Required, `>= 0` | Order subtotal in MAD at or above which delivery is free |
 | `announcementBanner` | `LocalizedText` | Required | Banner text for each of `ar`, `fr`, `en`; empty string hides the banner for that language |
 | `socialLinks` | `SocialLinks` | Required | Social profile URLs |
+| `business` | `BusinessInfo` | Default: empty texts | Seller identity for the legal pages: `legalName`, `email`, `address`, `ice` (15 digits), `rc`. Public. |
 
 `SocialLinks`:
 

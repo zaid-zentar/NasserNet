@@ -113,5 +113,6 @@ and to the Identity Toolkit and Token Service APIs.
 ## Going back
 
 Vercel keeps earlier deployments: Deployments → the last good one → Promote. The database
-format only gained optional fields, so the previous version can still read it. The exception
-is an order marked `returned`, a status the previous API does not know.
+format only gained optional fields, so the previous version can still read it. The exceptions
+are an order marked `returned` and the seller identity in the settings, which a version
+older than them cannot read.

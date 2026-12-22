@@ -13,7 +13,7 @@ import { Price } from '@/components/ui/Price'
 import { Sheet } from '@/components/ui/Sheet'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/States'
-import { useCategories } from '@/hooks/queries'
+import { useAdminCategories } from '@/hooks/adminQueries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api, errorMessage } from '@/lib/api'
@@ -29,7 +29,7 @@ export default function ProductsPage() {
   const [search, setSearch] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [toDelete, setToDelete] = useState<Product | null>(null)
-  const { data: categories } = useCategories()
+  const { data: categories } = useAdminCategories()
   const list = useQuery({
     queryKey: ['admin', 'products', search, categoryId],
     queryFn: () => api.admin.products({ search, categoryId: categoryId || undefined }),

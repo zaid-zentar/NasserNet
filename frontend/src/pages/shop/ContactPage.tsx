@@ -65,16 +65,18 @@ export default function ContactPage() {
             <Clock className="size-6 shrink-0 text-brand-600" aria-hidden />
             <span className="font-medium">{t('contact.hours')}</span>
           </div>
-          <a
-            href="mailto:contact@nassernet.ma"
-            className="flex items-center gap-4 rounded-3xl bg-mist p-6 hover:bg-line"
-          >
-            <Mail className="size-6 shrink-0 text-brand-600" aria-hidden />
-            <span>
-              <span className="block text-sm text-muted">{t('contact.email')}</span>
-              <span className="font-medium">contact@nassernet.ma</span>
-            </span>
-          </a>
+          {settings?.business.email && (
+            <a
+              href={`mailto:${settings.business.email}`}
+              className="flex items-center gap-4 rounded-3xl bg-mist p-6 hover:bg-line"
+            >
+              <Mail className="size-6 shrink-0 text-brand-600" aria-hidden />
+              <span>
+                <span className="block text-sm text-muted">{t('contact.email')}</span>
+                <span className="font-medium">{settings.business.email}</span>
+              </span>
+            </a>
+          )}
         </div>
         {/* The contact form needs a backend route that does not exist yet: WhatsApp then. */}
         {api.features.contactForm && (

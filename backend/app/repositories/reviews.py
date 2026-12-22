@@ -14,7 +14,11 @@ from google.cloud.firestore_v1 import Client, DocumentSnapshot, FieldFilter, Que
 
 from app.repositories.firestore import run_in_transaction
 from app.repositories.products import COLLECTION as PRODUCTS
-from app.repositories.products import InvalidCursorError, product_from_snapshot
+from app.repositories.products import (
+    InvalidCursorError,
+    active_products_cache,
+    product_from_snapshot,
+)
 from app.schemas import Product, Review, ReviewStatus
 from app.utils.ids import is_document_id
 
@@ -101,8 +105,9 @@ class FirestoreReviewRepository:
 
     def create(self, data: dict[str, Any]) -> Review:
         ref = self._collection.document()
+        review = Review.model_validate({**data, "id": ref.id})  # never store what we cannot read
         ref.set(data)
-        return Review.model_validate({**data, "id": ref.id})
+        return review
 
     def get(self, review_id: str) -> Review | None:
         if not is_document_id(review_id):
@@ -135,7 +140,9 @@ class FirestoreReviewRepository:
             unit.flush()
             return result
 
-        return run_in_transaction(self._db, attempt)
+        result = run_in_transaction(self._db, attempt)
+        active_products_cache.clear()  # the product's rating may have changed
+        return result
 
     def _stream(self, query: Any, after_id: str | None) -> Iterator[Review]:
         query = query.order_by("createdAt", direction=Query.DESCENDING)

@@ -25,8 +25,11 @@
   access log may.
 - Demo products use pictures bundled with the storefront. The API accepts only `https`
   pictures, so adding one to a demo product means removing the bundled ones first.
-- `npm run build` warns about a chunk above 500 kB: the main bundle every shopper loads
-  (613 kB, about 200 kB compressed). Worth splitting later for slow phones.
+- A first visit loads about 200 kB of compressed scripts. About 150 kB of it (the
+  libraries) stays cached when a new version is published.
+- The catalog is kept in each API process for 30 seconds. With several instances, a price
+  or stock change can take that long to reach all of them, plus the CDN's cache. Orders
+  always use the current price and stock.
 
 ## Development PC
 

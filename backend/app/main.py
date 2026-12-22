@@ -10,6 +10,7 @@ from typing import Any, Literal
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from google.api_core import exceptions as google_errors
 from pydantic import BaseModel
@@ -280,6 +281,8 @@ def create_app(
     # Logging is outermost so every line (and every error body) carries the
     # request ID; CORS wraps the 413/429 rejections so browsers can read them.
     # Rate limits are checked in dependencies (see app.core.rate_limit).
+    # Innermost: product lists and exports are several times smaller compressed.
+    application.add_middleware(GZipMiddleware, minimum_size=1000)
     application.add_middleware(
         BodySizeLimitMiddleware, max_bytes=app_settings.max_request_body_bytes
     )

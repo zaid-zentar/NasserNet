@@ -267,6 +267,17 @@ export interface SocialLinks {
   youtube: string | null
 }
 
+/** Who sells, for the contact and legal pages; empty text hides a line. */
+export interface BusinessInfo {
+  legalName: string
+  email: string
+  address: string
+  /** Identifiant commun de l'entreprise, 15 digits. */
+  ice: string
+  /** Trade register number and city. */
+  rc: string
+}
+
 /** Store settings stored in the single document `settings/store`. */
 export interface Settings {
   storeName: string
@@ -278,6 +289,7 @@ export interface Settings {
   /** Announcement banner text per language; empty strings hide the banner. */
   announcementBanner: LocalizedText
   socialLinks: SocialLinks
+  business: BusinessInfo
 }
 
 // ---------------------------------------------------------------------------

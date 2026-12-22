@@ -138,6 +138,20 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                // Changes only on a library update, so returning shoppers keep it cached
+                // when a new version of the store is published.
+                name: 'vendor',
+                test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|@tanstack|i18next|react-i18next|axios)[\\/]/,
+              },
+            ],
+          },
+        },
+      },
       // Keep the font files as separate assets (never inlined) so they cache and preload.
       assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
     },

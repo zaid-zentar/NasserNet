@@ -17,6 +17,16 @@ class SocialLinks(ApiModel):
     youtube: str | None = None
 
 
+class BusinessInfo(ApiModel):
+    """Who sells: shown on the contact and legal pages. Empty text hides a line."""
+
+    legal_name: str = ""
+    email: str = ""
+    address: str = ""
+    ice: str = Field(default="", description="Identifiant commun de l'entreprise, 15 digits.")
+    rc: str = Field(default="", description="Trade register number and city.")
+
+
 class Settings(ApiModel):
     """Store settings stored in the single document ``settings/store``."""
 
@@ -31,6 +41,7 @@ class Settings(ApiModel):
         description="Announcement banner text per language; empty strings hide the banner."
     )
     social_links: SocialLinks
+    business: BusinessInfo = Field(default_factory=BusinessInfo)
 
 
 class PublicSettings(ApiModel):
@@ -49,6 +60,7 @@ class PublicSettings(ApiModel):
     )
     announcement_banner: LocalizedText
     social_links: SocialLinks
+    business: BusinessInfo
 
 
 class SocialLinksInput(ApiModel):
@@ -66,6 +78,14 @@ class BannerInput(ApiModel):
     en: TrimmedStr = Field(default="", max_length=200)
 
 
+class BusinessInput(ApiModel):
+    legal_name: TrimmedStr = Field(default="", max_length=120)
+    email: TrimmedStr = Field(default="", max_length=120, pattern=r"^$|^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    address: TrimmedStr = Field(default="", max_length=250)
+    ice: TrimmedStr = Field(default="", pattern=r"^$|^[0-9]{15}$")
+    rc: TrimmedStr = Field(default="", max_length=60)
+
+
 class SettingsUpdate(ApiModel):
     """``PUT /api/v1/admin/settings``: the whole ``settings/store`` document."""
 
@@ -77,3 +97,4 @@ class SettingsUpdate(ApiModel):
     free_delivery_threshold: int = Field(ge=0, le=1_000_000)
     announcement_banner: BannerInput = Field(default_factory=BannerInput)
     social_links: SocialLinksInput = Field(default_factory=SocialLinksInput)
+    business: BusinessInput = Field(default_factory=BusinessInput)

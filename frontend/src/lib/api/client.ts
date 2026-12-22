@@ -9,6 +9,7 @@
 import axios from 'axios'
 
 import { queryCatalog, relatedProducts, suggest } from '@/lib/catalog'
+import { MAX_SOURCE_BYTES, prepareImage } from '@/lib/prepareImage'
 import type {
   BlacklistEntry,
   Category,
@@ -45,6 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
   freeDeliveryThreshold: 499,
   announcementBanner: { ar: '', fr: '', en: '' },
   socialLinks: { facebook: null, instagram: null, tiktok: null, youtube: null },
+  business: { legalName: '', email: '', address: '', ice: '', rc: '' },
 }
 
 type Query = Record<string, string | number | boolean | null | undefined>
@@ -140,10 +142,14 @@ export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
  * signs the request (folder, formats, timestamp), so the API secret never
  * reaches the browser and the file never goes through the API.
  */
-async function uploadToCloudinary(file: File, onProgress?: UploadProgress): Promise<string> {
-  if (!IMAGE_TYPES.includes(file.type)) {
+async function uploadToCloudinary(picked: File, onProgress?: UploadProgress): Promise<string> {
+  if (!IMAGE_TYPES.includes(picked.type)) {
     throw new ApiError('invalid', 'file_type', { reason: 'validation' })
   }
+  if (picked.size > MAX_SOURCE_BYTES) {
+    throw new ApiError('invalid', 'file_too_large', { reason: 'validation' })
+  }
+  const file = await prepareImage(picked)
   if (file.size > MAX_IMAGE_BYTES) {
     throw new ApiError('invalid', 'file_too_large', { reason: 'validation' })
   }
@@ -276,6 +282,7 @@ export const httpApi: Api = {
         timeout: 60_000,
       })
     },
+    categories: () => get<Category[]>('/admin/categories'),
     newOrders: (since) => get<NewOrdersSummary>('/admin/orders/summary', { params: { since } }),
     updateOrder: (id, patch) =>
       send<Order>('patch', `/admin/orders/${encodeURIComponent(id)}`, patch),

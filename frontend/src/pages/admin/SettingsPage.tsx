@@ -10,7 +10,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { ErrorState } from '@/components/ui/States'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { api, errorMessage } from '@/lib/api'
-import type { Settings, SocialLinks } from '@/lib/types'
+import type { BusinessInfo, Settings, SocialLinks } from '@/lib/types'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
@@ -70,6 +70,28 @@ export default function SettingsPage() {
               />
             )}
           </Field>
+        </div>
+      </Panel>
+      <Panel title={t('admin.settings.business')}>
+        <p className="-mt-2 mb-4 text-sm text-muted">{t('admin.settings.businessHint')}</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {(['legalName', 'email', 'address', 'ice', 'rc'] as (keyof BusinessInfo)[]).map((k) => (
+            <Field key={k} label={t(`business.${k}`)}>
+              {(p) => (
+                <Input
+                  {...p}
+                  type={k === 'email' ? 'email' : 'text'}
+                  dir={k === 'legalName' || k === 'address' ? 'auto' : 'ltr'}
+                  pattern={k === 'ice' ? '[0-9]{15}' : undefined}
+                  title={k === 'ice' ? t('business.iceHint') : undefined}
+                  value={s.business[k]}
+                  onChange={(e) =>
+                    setS({ ...s, business: { ...s.business, [k]: e.target.value.trimStart() } })
+                  }
+                />
+              )}
+            </Field>
+          ))}
         </div>
       </Panel>
       <Panel title={t('admin.settings.delivery')}>

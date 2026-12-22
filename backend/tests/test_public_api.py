@@ -252,6 +252,7 @@ def test_public_settings(client: TestClient) -> None:
             "tiktok": None,
             "youtube": None,
         },
+        "business": {"legalName": "", "email": "", "address": "", "ice": "", "rc": ""},
     }
 
 

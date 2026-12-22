@@ -26,6 +26,8 @@ export interface ProductQuery {
   category?: string
   q?: string
   sort?: ProductSort
+  /** Products marked "featured" in the admin come before the others. */
+  featuredFirst?: boolean
   minPrice?: number
   maxPrice?: number
   onSale?: boolean
@@ -148,6 +150,8 @@ export interface Api {
     createProduct(body: ProductCreate): Promise<Product>
     updateProduct(id: string, body: ProductUpdate): Promise<Product>
     deleteProduct(id: string): Promise<void>
+    /** The saved list, never a cached copy. */
+    categories(): Promise<Category[]>
     uploadImage(file: File, onProgress?: UploadProgress): Promise<string>
     createCategory(body: CategoryCreate): Promise<Category>
     updateCategory(id: string, body: CategoryUpdate): Promise<Category>

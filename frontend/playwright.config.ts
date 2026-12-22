@@ -48,6 +48,8 @@ export default defineConfig({
       command: `npx --yes firebase-tools@16.0.1 emulators:start --project demo-nassernet --only ${FIRESTORE ? 'auth,firestore' : 'auth'}`,
       cwd: root,
       url: 'http://127.0.0.1:9099/',
+      // `npm run demo` may be open: it uses the same local accounts.
+      reuseExistingServer: !FIRESTORE,
       timeout: 180_000,
     },
     {

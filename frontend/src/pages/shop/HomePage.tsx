@@ -174,11 +174,16 @@ function DailyDeals() {
 
 function BestSellers() {
   const { t } = useTranslation()
-  const { data, isLoading, isError, refetch } = useProducts({ sort: 'best_selling', pageSize: 10 })
+  const { data, isLoading, isError, refetch } = useProducts({
+    sort: 'best_selling',
+    featuredFirst: true,
+    pageSize: 10,
+  })
+  const title = data?.items.some((p) => p.isFeatured) ? 'home.ourSelection' : 'home.bestSellers'
   return (
     <section aria-labelledby="best-title">
       <Container>
-        <Head id="best-title" title={t('home.bestSellers')} to="/shop?sort=best_selling" />
+        <Head id="best-title" title={t(title)} to="/shop?sort=best_selling" />
         {isError ? (
           <ErrorState onRetry={() => void refetch()} />
         ) : (
@@ -201,19 +206,22 @@ function Stories() {
     text: string
     cta: string
   }[]
-  const items = [
-    { to: '/category/beauty', image: 'local:photos/banner-beauty', frame: 'aspect-[4/3]' },
+  const { data: categories } = useCategories()
+  const stories = [
+    { slug: 'beauty', image: 'local:photos/banner-beauty', frame: 'aspect-[4/3]' },
     {
-      to: '/category/bags',
+      slug: 'bags',
       image: 'local:photos/banner-bags',
       frame: 'aspect-[4/3] md:aspect-[5/6]',
     },
   ]
+  // The pictures sell two given categories: without both, they would lead nowhere.
+  if (categories && !stories.every((s) => categories.some((c) => c.slug === s.slug))) return null
   return (
     <section>
       <Container className="grid items-end gap-x-8 gap-y-14 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-12">
-        {items.map((b, i) => (
-          <Link key={b.to} to={b.to} className="group block">
+        {stories.map((b, i) => (
+          <Link key={b.slug} to={`/category/${b.slug}`} className="group block">
             <Img
               src={b.image}
               alt=""

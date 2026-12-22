@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import builtins
+import threading
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any, Protocol
@@ -71,6 +75,37 @@ def product_from_snapshot(snapshot: DocumentSnapshot) -> Product:
     return Product.model_validate({**(snapshot.to_dict() or {}), "id": snapshot.id})
 
 
+class ActiveProductsCache:
+    """The active catalog, kept in this process for a few seconds.
+
+    Every shop page needs the whole list, so without this each visit costs one Firestore
+    read per product. Orders never use it: they read stock and prices in a transaction.
+    """
+
+    def __init__(self, ttl_seconds: float, *, clock: Callable[[], float] = time.monotonic) -> None:
+        self._ttl = ttl_seconds
+        self._clock = clock
+        self._products: list[Product] | None = None
+        self._expires_at = 0.0
+        self._lock = threading.Lock()
+
+    def get(self, load: Callable[[], list[Product]]) -> list[Product]:
+        # Loading under the lock: simultaneous visitors share one read.
+        with self._lock:
+            if self._products is None or self._clock() >= self._expires_at:
+                self._products = load()
+                self._expires_at = self._clock() + self._ttl
+            return list(self._products)
+
+    def clear(self) -> None:
+        """Called after every product change made by this process."""
+        with self._lock:
+            self._products = None
+
+
+active_products_cache = ActiveProductsCache(ttl_seconds=30)
+
+
 class FirestoreProductRepository:
     """``products/{id}`` in Firestore. ``data`` dicts use camelCase field names."""
 
@@ -125,7 +160,7 @@ class FirestoreProductRepository:
         next_cursor = products[-1].id if len(snapshots) > query.limit else None
         return products, next_cursor
 
-    def list_active(self) -> list[Product]:
+    def list_active(self) -> builtins.list[Product]:
         """Every product with ``isActive == true``, in no particular order.
 
         One equality filter, served by Firestore's automatic single-field index.
@@ -133,7 +168,7 @@ class FirestoreProductRepository:
         ``app.services.catalog``), which no set of composite indexes could cover.
         """
         query = self._collection.where(filter=FieldFilter("isActive", "==", True))
-        return [product_from_snapshot(s) for s in query.stream()]
+        return active_products_cache.get(lambda: [product_from_snapshot(s) for s in query.stream()])
 
     def has_products_in_category(self, category_id: str) -> bool:
         """Whether a product that is not soft-deleted still uses the category.
@@ -147,10 +182,13 @@ class FirestoreProductRepository:
     def create(self, data: dict[str, Any]) -> Product:
         ref = self._collection.document()
         ref.set(data)
+        active_products_cache.clear()
         return Product.model_validate({**data, "id": ref.id})
 
     def update(self, product_id: str, changes: dict[str, Any]) -> None:
         self._collection.document(product_id).update(changes)
+        active_products_cache.clear()
 
     def delete(self, product_id: str) -> None:
         self._collection.document(product_id).delete()
+        active_products_cache.clear()

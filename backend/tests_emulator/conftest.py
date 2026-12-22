@@ -38,6 +38,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app.core.firebase import EMULATOR_PROJECT_ID, get_db  # noqa: E402
 from app.core.rate_limit import limiter  # noqa: E402
 from app.main import app  # noqa: E402
+from app.repositories.products import active_products_cache  # noqa: E402
 from app.services.dashboard import dashboard_cache  # noqa: E402
 from tests.fakes import category_data, product_data, settings_data  # noqa: E402
 
@@ -55,6 +56,7 @@ def clean_store() -> Iterator[None]:
     limiter.reset()
     limiter.enabled = False
     dashboard_cache.clear()
+    active_products_cache.clear()
     db = get_db()
     db.collection("settings").document("store").set(
         settings_data(deliveryFee=30, freeDeliveryThreshold=5000)

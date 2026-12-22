@@ -12,7 +12,6 @@
     "allCategories": "Toutes les catégories",
     "deals": "Promos",
     "newArrivals": "Nouveautés",
-    "bestSellers": "Meilleures ventes",
     "trackOrder": "Suivre ma commande",
     "help": "Aide",
     "menu": "Menu",
@@ -21,10 +20,8 @@
     "search": "Rechercher",
     "language": "Langue",
     "viewAll": "Tout voir",
-    "seeMore": "Voir plus",
     "back": "Retour",
     "retry": "Réessayer",
-    "loading": "Chargement",
     "save": "Enregistrer",
     "cancel": "Annuler",
     "delete": "Supprimer",
@@ -72,41 +69,11 @@
     }
   },
   "home": {
-    "hero": [
-      {
-        "title": "Des caftans pour la saison des fêtes",
-        "text": "Finitions à la main, du S au XXL. Essayez chez vous, payez le livreur.",
-        "cta": "Voir la mode"
-      },
-      {
-        "title": "Audio et high-tech jusqu’à -35 %",
-        "text": "Casques, téléphones et montres garantis 12 mois.",
-        "cta": "Voir le high-tech"
-      },
-      {
-        "title": "Le plateau à thé, au complet",
-        "text": "Berrads ciselés, tajines de Safi et lanternes en laiton faits au Maroc.",
-        "cta": "Voir la maison"
-      }
-    ],
-    "heroAside": [
-      {
-        "title": "Babouches dès 199 MAD",
-        "cta": "Voir les chaussures"
-      },
-      {
-        "title": "Soins à l’argan pressé à froid",
-        "cta": "Voir la beauté"
-      }
-    ],
-    "slide": "Diapositive {{n}} sur {{total}}",
-    "goToSlide": "Aller à la diapositive {{n}}",
-    "pause": "Mettre en pause",
-    "play": "Lancer le diaporama",
     "shopByCategory": "Acheter par catégorie",
     "flashDeals": "Ventes flash",
     "flashEnds": "Se termine dans",
     "flashHint": "Nouvelles offres chaque nuit à minuit",
+    "ourSelection": "Notre sélection",
     "bestSellers": "Meilleures ventes du mois",
     "newArrivals": "Tout juste arrivés",
     "banners": [
@@ -129,17 +96,8 @@
       "caption": "Lanternes du souk Haddadine, Marrakech"
     }
   },
-  "time": {
-    "h": "h",
-    "m": "min",
-    "s": "s",
-    "hours": "Heures",
-    "minutes": "Minutes",
-    "seconds": "Secondes"
-  },
   "product": {
     "addToCart": "Ajouter au panier",
-    "adding": "Ajout…",
     "added": "Ajouté au panier",
     "quickAdd": "Ajouter {{name}} au panier",
     "buyNow": "Commander",
@@ -165,7 +123,6 @@
     "gallery": "Images du produit",
     "image": "Image {{n}}",
     "zoom": "Agrandir l’image",
-    "closeZoom": "Fermer l’agrandissement",
     "description": "Description",
     "details": "Livraison et retours",
     "reviewsTab": "Avis",
@@ -188,7 +145,6 @@
     "noReviews": "Pas encore d’avis. Les clients peuvent noter après la livraison.",
     "verified": "Achat vérifié",
     "notFound": "Ce produit n’est plus disponible.",
-    "share": "Partager",
     "breadcrumb": "Fil d’Ariane",
     "total": "Total"
   },
@@ -610,7 +566,7 @@
       "priceAfter": "Prix de vente (MAD)",
       "stock": "Stock",
       "images": "Images",
-      "imagesHint": "JPG, PNG ou WebP, 5 Mo max. La première image sert de couverture.",
+      "imagesHint": "JPG, PNG ou WebP, 25 Mo max. Les photos sont réduites automatiquement. La première image sert de couverture.",
       "upload": "Ajouter des images",
       "uploading": "Envoi…",
       "removeImage": "Retirer l’image {{n}}",
@@ -627,11 +583,12 @@
         "priceAfter": "Doit être inférieur ou égal au prix d’origine",
         "number": "Indiquez un nombre entier",
         "fileType": "{{name}} : images JPG, PNG ou WebP uniquement",
-        "fileSize": "{{name}} : plus de 5 Mo",
+        "fileSize": "{{name}} : plus de 25 Mo",
         "tooMany": "{{max}} images maximum par produit",
         "uploadFailed": "{{name}} n’a pas été envoyée : {{reason}}"
       },
-      "uploadingFile": "Envoi de {{name}}"
+      "uploadingFile": "Envoi de {{name}}",
+      "uploadOne": "Envoyer une image"
     },
     "categories": {
       "new": "Nouvelle catégorie",
@@ -664,7 +621,9 @@
       "announcement": "Bandeau d’annonce",
       "announcementHint": "Laissez vide pour masquer le bandeau dans cette langue.",
       "social": "Réseaux sociaux",
-      "saved": "Paramètres enregistrés"
+      "saved": "Paramètres enregistrés",
+      "business": "Identité du vendeur",
+      "businessHint": "Affichée sur les pages Contact, Conditions, Retours et Confidentialité. La loi demande au vendeur en ligne de s’identifier. Une ligne vide est masquée."
     },
     "notifications": {
       "title": "Notifications",
@@ -844,8 +803,7 @@
       "upload": "La photo n’a pas pu être envoyée. Réessayez.",
       "name": "Entrez votre nom",
       "rating": "Choisissez une note",
-      "comment": "Écrivez au moins 10 caractères",
-      "failed": "L’avis n’a pas été envoyé. Réessayez dans un instant."
+      "comment": "Écrivez au moins 10 caractères"
     }
   },
   "landing": {
@@ -853,5 +811,19 @@
     "orderTitle": "Commandez, payez à la livraison",
     "confirm": "Confirmer ma commande",
     "orderNow": "Commander"
+  },
+  "business": {
+    "title": "Le vendeur",
+    "legalName": "Nom ou raison sociale",
+    "email": "E-mail",
+    "address": "Adresse",
+    "ice": "ICE",
+    "rc": "Registre du commerce",
+    "iceHint": "15 chiffres"
+  },
+  "time": {
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "seconds": "Secondes"
   }
 }

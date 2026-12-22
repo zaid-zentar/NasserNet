@@ -69,7 +69,9 @@ export function queryCatalog(
   const priceRange: [number, number] = prices.length
     ? [Math.min(...prices), Math.max(...prices)]
     : [0, 0]
-  const list = sortProducts(filterProducts(products, categories, q, true), q.sort)
+  let list = sortProducts(filterProducts(products, categories, q, true), q.sort)
+  if (q.featuredFirst)
+    list = [...list.filter((p) => p.isFeatured), ...list.filter((p) => !p.isFeatured)]
   const pageSize = q.pageSize ?? 12
   const pageCount = Math.max(1, Math.ceil(list.length / pageSize))
   const page = Math.min(Math.max(1, q.page ?? 1), pageCount)

@@ -267,10 +267,15 @@ describe('backend shapes', () => {
     const calls = serve(() => [200, {}])
     const file = new File(['x'], 'doc.pdf', { type: 'application/pdf' })
     await expect(httpApi.admin.uploadImage(file)).rejects.toMatchObject({ message: 'file_type' })
-    const big = new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'big.jpg', { type: 'image/jpeg' })
-    await expect(httpApi.admin.uploadImage(big)).rejects.toMatchObject({
-      message: 'file_too_large',
-    })
+    // Not made smaller here (jsdom cannot decode pictures), so 5 MB is still the most sent.
+    for (const megabytes of [5, 25]) {
+      const big = new File([new Uint8Array(megabytes * 1024 * 1024 + 1)], 'big.jpg', {
+        type: 'image/jpeg',
+      })
+      await expect(httpApi.admin.uploadImage(big)).rejects.toMatchObject({
+        message: 'file_too_large',
+      })
+    }
     expect(calls).toHaveLength(0)
   })
 })

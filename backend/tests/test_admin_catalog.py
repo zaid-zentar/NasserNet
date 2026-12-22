@@ -418,6 +418,7 @@ def _settings(**overrides: Any) -> dict[str, Any]:
         "freeDeliveryThreshold": 500,
         "announcementBanner": {"fr": "Livraison gratuite dès 500 MAD"},
         "socialLinks": {"instagram": "https://instagram.com/nassernet", "facebook": ""},
+        "business": {"legalName": " Nasser SARL ", "ice": "001234567000089"},
     }
     body.update(overrides)
     return body
@@ -446,6 +447,13 @@ def test_settings_are_created_then_read_back(
         "tiktok": None,
         "youtube": None,
     }
+    assert body["business"] == {
+        "legalName": "Nasser SARL",
+        "email": "",
+        "address": "",
+        "ice": "001234567000089",
+        "rc": "",
+    }
     assert client.get("/api/v1/admin/settings", headers=ADMIN).json() == body
     assert client.get("/api/v1/settings/public").json() == body
     assert store_settings.data is not None
@@ -463,6 +471,9 @@ def test_settings_are_created_then_read_back(
         {"announcementBanner": {"fr": "x" * 201}},
         {"socialLinks": {"tiktok": "http://tiktok.com/@x"}},
         {"socialLinks": {"youtube": "javascript:alert(1)"}},
+        {"business": {"ice": "123"}},
+        {"business": {"email": "not an email"}},
+        {"business": {"unknown": "x"}},
         {"extra": True},
     ],
 )

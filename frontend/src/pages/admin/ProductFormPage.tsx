@@ -15,12 +15,13 @@ import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/Field'
 import { Img } from '@/components/ui/Img'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { ErrorState } from '@/components/ui/States'
-import { useCategories } from '@/hooks/queries'
+import { useAdminCategories } from '@/hooks/adminQueries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api, errorMessage } from '@/lib/api'
 import { changedFields } from '@/lib/changes'
 import { pick } from '@/lib/formatters'
+import { MAX_SOURCE_BYTES } from '@/lib/prepareImage'
 import type { Language, Product, ProductCreate, QuantityOffer } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -55,7 +56,6 @@ const schema = z
   .refine((v) => v.priceAfter <= v.priceBefore, { path: ['priceAfter'], message: 'priceAfter' })
 type Values = z.infer<typeof schema>
 
-const MAX_BYTES = 5 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp']
 /** Backend MAX_IMAGES. */
 const MAX_IMAGES = 10
@@ -88,8 +88,10 @@ interface Upload {
 function ImagesField({
   images,
   setImages,
+  onBusy,
 }: {
   images: string[]
+  onBusy: (busy: boolean) => void
   setImages: (update: (prev: string[]) => string[]) => void
 }) {
   const { t } = useTranslation()
@@ -106,7 +108,7 @@ function ImagesField({
         problems.push(t('admin.form.errors.fileType', { name: f.name }))
         return false
       }
-      if (f.size > MAX_BYTES) {
+      if (f.size > MAX_SOURCE_BYTES) {
         problems.push(t('admin.form.errors.fileSize', { name: f.name }))
         return false
       }
@@ -125,6 +127,7 @@ function ImagesField({
       ...u,
       ...batch.map((b) => ({ key: b.key, name: b.file.name, preview: b.preview, progress: 0 })),
     ])
+    onBusy(true)
     // One at a time keeps the order the admin picked and the progress readable.
     for (const b of batch) {
       try {
@@ -142,6 +145,7 @@ function ImagesField({
         setUploads((u) => u.filter((x) => x.key !== b.key))
       }
     }
+    onBusy(false)
   }
 
   return (
@@ -256,7 +260,9 @@ export default function ProductFormPage() {
   const qc = useQueryClient()
   const [tab, setTab] = useState<Language>(lang)
   const [images, setImages] = useState<string[]>([])
-  const { data: categories } = useCategories()
+  // Batches still uploading: saving now would lose their pictures.
+  const [uploading, setUploading] = useState(0)
+  const { data: categories } = useAdminCategories()
   const existing = useQuery({
     queryKey: ['admin', 'product', id],
     queryFn: () => api.admin.product(id!),
@@ -367,7 +373,7 @@ export default function ProductFormPage() {
           <Button
             type="submit"
             loading={save.isPending}
-            disabled={!isNew && !isDirty && images === existing.data?.images}
+            disabled={uploading > 0 || (!isNew && !isDirty && images === existing.data?.images)}
           >
             {t('common.save')}
           </Button>
@@ -411,7 +417,11 @@ export default function ProductFormPage() {
             ))}
           </Panel>
           <Panel title={t('admin.form.images')}>
-            <ImagesField images={images} setImages={setImages} />
+            <ImagesField
+              images={images}
+              setImages={setImages}
+              onBusy={(busy) => setUploading((n) => n + (busy ? 1 : -1))}
+            />
           </Panel>
         </div>
 

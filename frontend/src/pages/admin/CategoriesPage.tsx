@@ -4,6 +4,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 
+import { ImageUploadButton } from '@/components/admin/ImageUploadButton'
 import { Panel } from '@/components/admin/Panel'
 import { Button } from '@/components/ui/Button'
 import { Field, Input } from '@/components/ui/Field'
@@ -11,7 +12,7 @@ import { Img } from '@/components/ui/Img'
 import { Sheet } from '@/components/ui/Sheet'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/States'
-import { useCategories } from '@/hooks/queries'
+import { useAdminCategories } from '@/hooks/adminQueries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { api, ApiError, errorMessage } from '@/lib/api'
@@ -26,13 +27,14 @@ export default function CategoriesPage() {
   const lang = useLang()
   const qc = useQueryClient()
   useDocumentMeta(t('admin.nav.categories'))
-  const { data: categories, isLoading } = useCategories()
+  const { data: categories, isLoading } = useAdminCategories()
   const products = useQuery({
     queryKey: ['admin', 'products', '', ''],
     queryFn: () => api.admin.products({}),
   })
   const [editing, setEditingState] = useState<Category | 'new' | null>(null)
   const [draft, setDraft] = useState<CategoryCreate>(empty)
+  const [uploading, setUploading] = useState(false)
   const setEditing = (next: Category | 'new' | null) => {
     if (next === 'new') setDraft({ ...empty, order: (categories?.length ?? 0) + 1 })
     else if (next)
@@ -148,7 +150,12 @@ export default function CategoriesPage() {
             <Button variant="secondary" onClick={() => setEditing(null)}>
               {t('common.cancel')}
             </Button>
-            <Button block disabled={!valid} loading={save.isPending} onClick={() => save.mutate()}>
+            <Button
+              block
+              disabled={!valid || uploading}
+              loading={save.isPending}
+              onClick={() => save.mutate()}
+            >
               {t('common.save')}
             </Button>
           </div>
@@ -190,6 +197,10 @@ export default function CategoriesPage() {
               />
             )}
           </Field>
+          <ImageUploadButton
+            onUploaded={(image) => setDraft((d) => ({ ...d, image }))}
+            onBusy={setUploading}
+          />
           <Field label={t('admin.categories.order')}>
             {(p) => (
               <Input
