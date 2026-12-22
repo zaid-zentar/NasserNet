@@ -17,15 +17,17 @@ const tone: Record<OrderStatus, string> = {
 
 export function StatusBadge({ status, className }: { status: OrderStatus; className?: string }) {
   const { t } = useTranslation()
+  const label = t(`track.status.${status}`)
   return (
     <span
+      title={label}
       className={cn(
         'inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-caption font-semibold',
         tone[status],
         className,
       )}
     >
-      {t(`track.status.${status}`)}
+      <span className="truncate">{label}</span>
     </span>
   )
 }
