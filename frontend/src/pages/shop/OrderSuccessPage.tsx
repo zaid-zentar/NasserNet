@@ -9,13 +9,11 @@ import { Container } from '@/components/ui/Container'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { formatPrice, pick } from '@/lib/formatters'
-import type { Order } from '@/lib/types'
+import { LAST_ORDER_KEY, type OrderReceipt } from '@/lib/orders'
 
-import { LAST_ORDER_KEY } from '@/lib/orders'
-
-function readOrder(code: string | undefined): Order | null {
+function readOrder(code: string | undefined): OrderReceipt | null {
   try {
-    const o = JSON.parse(sessionStorage.getItem(LAST_ORDER_KEY) ?? 'null') as Order | null
+    const o = JSON.parse(sessionStorage.getItem(LAST_ORDER_KEY) ?? 'null') as OrderReceipt | null
     return o && o.publicCode === code ? o : null
   } catch {
     return null
@@ -86,14 +84,12 @@ export default function OrderSuccessPage() {
       {order && (
         <div className="mt-6 rounded-3xl bg-mist p-5">
           <ul className="flex flex-col gap-2 text-sm">
-            {order.items.map((it) => (
-              <li key={it.productId} className="flex justify-between gap-4">
+            {order.items.map((it, i) => (
+              <li key={`${it.productId}-${i}`} className="flex justify-between gap-4">
                 <span>
                   {it.qty} × {pick(it.title, lang)}
                 </span>
-                <span className="tabular font-medium">
-                  {formatPrice(it.lineTotal ?? it.price * it.qty, lang)}
-                </span>
+                <span className="tabular font-medium">{formatPrice(it.lineTotal, lang)}</span>
               </li>
             ))}
           </ul>

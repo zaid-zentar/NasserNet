@@ -17,9 +17,8 @@ import { useLang } from '@/hooks/useLang'
 import { api, ApiError } from '@/lib/api'
 import { CITIES } from '@/lib/cities'
 import { formatPrice, normalizeMoroccanPhone, pick } from '@/lib/formatters'
-import type { Order } from '@/lib/types'
 import { getAttribution } from '@/lib/attribution'
-import { LAST_ORDER_KEY } from '@/lib/orders'
+import { saveReceipt } from '@/lib/orders'
 import { cart, cartLineTotal, useCartLines, useCartSubtotal } from '@/store/cartStore'
 
 import { Breadcrumbs } from './Breadcrumbs'
@@ -36,8 +35,6 @@ const schema = z.object({
   notes: z.string().max(300).optional(),
 })
 type FormValues = z.infer<typeof schema>
-
-export { LAST_ORDER_KEY }
 
 export default function CheckoutPage() {
   const { t } = useTranslation()
@@ -71,10 +68,19 @@ export default function CheckoutPage() {
         lang,
         attribution: getAttribution(),
       }),
-    onSuccess: (order: Order) => {
-      sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order))
+    onSuccess: (placed, v) => {
+      saveReceipt({
+        ...placed,
+        customer: { fullName: v.fullName.trim(), phone: normalizeMoroccanPhone(v.phone)! },
+        items: lines.map((l) => ({
+          productId: l.productId,
+          title: l.title,
+          qty: l.qty,
+          lineTotal: cartLineTotal(l),
+        })),
+      })
       cart.clear()
-      navigate(`/order/success/${order.publicCode}`, { replace: true })
+      navigate(`/order/success/${placed.publicCode}`, { replace: true })
     },
   })
 

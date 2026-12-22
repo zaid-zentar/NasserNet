@@ -93,7 +93,9 @@ def test_product_round_trips_camel_case_and_defaults_variants() -> None:
     assert product.category_id == "cat_electronics"
     assert product.variants == []
     dumped = product.model_dump()
-    assert set(dumped) == set(_product_payload())
+    # deletedAt and ratingCounts are internal and default to null / {}.
+    assert set(dumped) == set(_product_payload()) | {"deletedAt", "ratingCounts"}
+    assert dumped["deletedAt"] is None
     assert dumped["categoryId"] == "cat_electronics"
     assert dumped["priceBefore"] == 299
     assert dumped["variants"] == []
@@ -176,7 +178,8 @@ def test_order_round_trip_and_nested_shapes() -> None:
     assert isinstance(order.items[0], OrderItem)
     assert isinstance(order.items[0].variant, ProductVariant)
     dumped = order.model_dump()
-    assert set(dumped) == set(_order_payload())
+    # productIds is internal and defaults to [] for orders stored before it existed.
+    assert set(dumped) == set(_order_payload()) | {"productIds"}
     assert dumped["publicCode"] == "NN-2026-000123"
     assert dumped["paymentMethod"] == "cod"
     assert dumped["adminNotes"] == ""
@@ -230,6 +233,7 @@ def test_review_and_event_round_trip() -> None:
             "sessionId": "sess_123",
             "lang": "ar",
             "createdAt": NOW,
+            "expiresAt": NOW,
         }
     )
 

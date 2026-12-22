@@ -54,6 +54,8 @@ class ProductRepository(Protocol):
 
     def list(self, query: ProductQuery) -> tuple[list[Product], str | None]: ...
 
+    def list_active(self) -> list[Product]: ...
+
     def has_products_in_category(self, category_id: str) -> bool: ...
 
     def create(self, data: dict[str, Any]) -> Product: ...
@@ -118,9 +120,24 @@ class FirestoreProductRepository:
         next_cursor = products[-1].id if len(snapshots) > query.limit else None
         return products, next_cursor
 
+    def list_active(self) -> list[Product]:
+        """Every product with ``isActive == true``, in no particular order.
+
+        One equality filter, served by Firestore's automatic single-field index.
+        The storefront filters, sorts and searches this list in memory (see
+        ``app.services.catalog``), which no set of composite indexes could cover.
+        """
+        query = self._collection.where(filter=FieldFilter("isActive", "==", True))
+        return [product_from_snapshot(s) for s in query.stream()]
+
     def has_products_in_category(self, category_id: str) -> bool:
+        """Whether a product that is not soft-deleted still uses the category.
+
+        Soft-deleted products are ignored: they are hidden for good, so they should
+        not keep an empty category alive. The stream stops at the first live one.
+        """
         query = self._collection.where(filter=FieldFilter("categoryId", "==", category_id))
-        return any(True for _ in query.limit(1).stream())
+        return any(not (s.to_dict() or {}).get("deletedAt") for s in query.stream())
 
     def create(self, data: dict[str, Any]) -> Product:
         ref = self._collection.document()

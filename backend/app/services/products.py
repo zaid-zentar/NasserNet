@@ -9,11 +9,19 @@ from pydantic import ValidationError
 from app.repositories import (
     CategoryRepository,
     InvalidCursorError,
+    OrderRepository,
     ProductQuery,
     ProductRepository,
     ProductSort,
 )
-from app.schemas import Page, Product, ProductCreate, ProductUpdate
+from app.schemas import (
+    Page,
+    Product,
+    ProductCreate,
+    ProductDeleted,
+    ProductReplace,
+    ProductUpdate,
+)
 from app.services.errors import (
     BusinessRuleError,
     ConflictError,
@@ -21,6 +29,7 @@ from app.services.errors import (
     InvalidRequestError,
     NotFoundError,
 )
+from app.utils.slugs import slugify, unique_slug
 
 MAX_PAGE_SIZE = 100
 
@@ -51,64 +60,20 @@ def _utcnow() -> datetime:
 
 
 class ProductService:
-    """Product use cases for the storefront and the admin dashboard."""
+    """Admin product use cases. Storefront reads live in ``CatalogService``."""
 
     def __init__(
         self,
         products: ProductRepository,
         categories: CategoryRepository,
+        orders: OrderRepository,
         *,
         clock: Callable[[], datetime] = _utcnow,
     ) -> None:
         self._products = products
         self._categories = categories
+        self._orders = orders
         self._clock = clock
-
-    # --- Storefront -------------------------------------------------------
-
-    def list_public(
-        self,
-        *,
-        category_slug: str | None = None,
-        featured: bool | None = None,
-        sort: ProductSort = ProductSort.NEWEST,
-        limit: int = 20,
-        cursor: str | None = None,
-    ) -> Page[Product]:
-        """Active products only. Unknown category slugs are a 404."""
-        category_id: str | None = None
-        if category_slug is not None:
-            category = self._categories.get_by_slug(category_slug)
-            if category is None:
-                raise NotFoundError("Category not found.")
-            category_id = category.id
-
-        # Only these combinations have composite indexes in firestore.indexes.json.
-        if category_id is not None and featured is not None:
-            raise InvalidRequestError("Filter by category or by featured, not both.")
-        if featured is not None and sort is not ProductSort.NEWEST:
-            raise InvalidRequestError("Featured products can only be sorted by newest.")
-        if category_id is not None and sort is ProductSort.BEST_SELLING:
-            raise InvalidRequestError("Best-selling sort is not available within a category.")
-
-        return self._list(
-            ProductQuery(
-                is_active=True,
-                category_id=category_id,
-                is_featured=featured,
-                sort=sort,
-                limit=limit,
-                cursor=cursor,
-            )
-        )
-
-    def get_public_by_slug(self, slug: str) -> Product:
-        product = self._products.get_by_slug(slug)
-        if product is None or not product.is_active:
-            raise NotFoundError("Product not found.")
-        return product
-
-    # --- Admin --------------------------------------------------------------
 
     def list_admin(
         self,
@@ -118,7 +83,7 @@ class ProductService:
         limit: int = 20,
         cursor: str | None = None,
     ) -> Page[Product]:
-        """All products, newest first, optionally filtered by status and category."""
+        """All products (soft-deleted ones included, with ``deletedAt``), newest first."""
         return self._list(
             ProductQuery(
                 is_active=is_active,
@@ -136,24 +101,49 @@ class ProductService:
         return product
 
     def create(self, payload: ProductCreate) -> Product:
-        self._ensure_slug_available(payload.slug)
+        """New product. Without a slug, one is made from the French title."""
         self._ensure_category_exists(payload.category_id)
+        if payload.slug is None:
+            slug = unique_slug(slugify(payload.title.fr, fallback="produit"), self._slug_taken)
+        else:
+            self._ensure_slug_available(payload.slug)
+            slug = payload.slug
 
         now = self._clock()
         data = payload.model_dump(mode="python")
         data.update(_INITIAL_COUNTERS)
+        data["slug"] = slug
         data["discountPercent"] = compute_discount_percent(
             payload.price_before, payload.price_after
         )
+        data["deletedAt"] = None
         data["createdAt"] = now
         data["updatedAt"] = now
         return self._products.create(data)
 
+    def replace(self, product_id: str, payload: ProductReplace) -> Product:
+        """PUT: overwrite every admin-editable field. Counters and ``createdAt`` stay.
+
+        Omitting ``slug`` keeps the current one, so a renamed product keeps its URL.
+        """
+        current = self._get_editable(product_id)
+        changes = payload.model_dump(mode="python")
+        changes["slug"] = payload.slug or current.slug
+        if changes["slug"] != current.slug:
+            self._ensure_slug_available(changes["slug"], exclude_id=product_id)
+        if payload.category_id != current.category_id:
+            self._ensure_category_exists(payload.category_id)
+        changes["discountPercent"] = compute_discount_percent(
+            payload.price_before, payload.price_after
+        )
+        changes["updatedAt"] = self._clock()
+        return self._save(product_id, current, changes)
+
     def update(self, product_id: str, payload: ProductUpdate) -> Product:
-        """Apply a partial update. Writes only changed fields, so counters that other
-        requests increment (views, clicks, ...) are never overwritten."""
-        current = self.get(product_id)
-        changes = payload.model_dump(mode="python", exclude_unset=True)
+        """PATCH: write only the fields sent, so counters that other requests
+        increment (views, clicks, ...) are never overwritten."""
+        current = self._get_editable(product_id)
+        changes = payload.sent_fields()
 
         if "slug" in changes and changes["slug"] != current.slug:
             self._ensure_slug_available(changes["slug"], exclude_id=product_id)
@@ -167,22 +157,30 @@ class ProductService:
             merged["priceBefore"], merged["priceAfter"]
         )
         changes["updatedAt"] = self._clock()
-        merged.update(changes)
+        return self._save(product_id, current, changes)
 
-        try:
-            updated = Product.model_validate(merged)
-        except ValidationError as exc:
-            raise BusinessRuleError(f"Updated product is invalid: {exc}") from exc
-        self._products.update(product_id, changes)
-        return updated
+    def set_active(self, product_id: str, is_active: bool) -> Product:
+        current = self._get_editable(product_id)
+        return self._save(product_id, current, {"isActive": is_active, "updatedAt": self._clock()})
 
-    def delete(self, product_id: str) -> None:
-        """Hard delete. Orders keep their own snapshots of the product.
+    def delete(self, product_id: str) -> ProductDeleted:
+        """Remove the product, or hide it for good if past orders contain it.
 
-        To hide a product but keep it, set ``isActive`` to false instead.
+        Orders keep their own snapshot of title and price, but the admin can still
+        open the product from an order, so such products are soft-deleted:
+        ``isActive=false``, ``isFeatured=false`` and ``deletedAt`` set.
         """
-        self.get(product_id)
-        self._products.delete(product_id)
+        current = self.get(product_id)
+        if not self._orders.has_orders_for_product(product_id):
+            self._products.delete(product_id)
+            return ProductDeleted(id=product_id, soft_deleted=False)
+        if current.deleted_at is None:
+            now = self._clock()
+            self._products.update(
+                product_id,
+                {"isActive": False, "isFeatured": False, "deletedAt": now, "updatedAt": now},
+            )
+        return ProductDeleted(id=product_id, soft_deleted=True)
 
     # --- Helpers ------------------------------------------------------------
 
@@ -194,6 +192,23 @@ class ProductService:
         except InvalidCursorError as exc:
             raise InvalidRequestError("Invalid cursor.") from exc
         return Page[Product](items=items, next_cursor=next_cursor)
+
+    def _get_editable(self, product_id: str) -> Product:
+        product = self.get(product_id)
+        if product.deleted_at is not None:
+            raise ConflictError("This product was deleted and can no longer be edited.")
+        return product
+
+    def _save(self, product_id: str, current: Product, changes: dict[str, Any]) -> Product:
+        try:
+            updated = Product.model_validate({**current.model_dump(mode="python"), **changes})
+        except ValidationError as exc:
+            raise BusinessRuleError(f"Updated product is invalid: {exc}") from exc
+        self._products.update(product_id, changes)
+        return updated
+
+    def _slug_taken(self, slug: str) -> bool:
+        return self._products.get_by_slug(slug) is not None
 
     def _ensure_slug_available(self, slug: str, *, exclude_id: str | None = None) -> None:
         existing = self._products.get_by_slug(slug)

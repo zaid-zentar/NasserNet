@@ -8,7 +8,7 @@
  */
 import { queryCatalog, relatedProducts, suggest } from '@/lib/catalog'
 import { API_URL } from '@/lib/env'
-import type { Category, Page, Product, Settings } from '@/lib/types'
+import type { Category, Order, Page, Product, Settings } from '@/lib/types'
 
 import { ApiError, type Api, type ApiErrorCode } from './types'
 
@@ -22,7 +22,7 @@ const PAGE_SIZE = 100
 const MAX_PAGES = 50
 const CATALOG_TTL = 60_000
 
-/** Used when `GET /settings` is not available yet, so totals and the header still work. */
+/** Used when `GET /settings/public` is unavailable (503 until the store is configured). */
 export const DEFAULT_SETTINGS: Settings = {
   storeName: 'NasserNet',
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER ?? '',
@@ -81,12 +81,16 @@ async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
   return data as T
 }
 
-async function allPages<T>(path: string, admin = false): Promise<T[]> {
+async function allPages<T>(
+  path: string,
+  admin = false,
+  query: RequestOptions['query'] = {},
+): Promise<T[]> {
   const items: T[] = []
   let cursor: string | null = null
   for (let i = 0; i < MAX_PAGES; i++) {
     const page: Page<T> = await request<Page<T>>(path, {
-      query: { limit: PAGE_SIZE, cursor },
+      query: { ...query, limit: PAGE_SIZE, cursor },
       admin,
     })
     items.push(...page.items)
@@ -115,6 +119,51 @@ function cached<T>(load: () => Promise<T>, ttl = CATALOG_TTL) {
 const catalog = cached(() => allPages<Product>('/products'))
 const categoryList = cached(() => request<Category[]>('/categories'))
 
+/** `POST /admin/uploads/sign`: fields to send to Cloudinary with the file. */
+interface UploadSignature {
+  uploadUrl: string
+  apiKey: string
+  timestamp: number
+  signature: string
+  folder: string
+  allowedFormats: string
+  maxFileSize: number
+}
+
+const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
+
+/**
+ * Admin image upload, straight from the browser to Cloudinary. The backend only
+ * signs the request (folder, formats, timestamp), so the API secret never reaches
+ * the browser and the file never goes through the API.
+ */
+async function uploadToCloudinary(file: File): Promise<string> {
+  if (!IMAGE_TYPES.has(file.type)) throw new ApiError('invalid', 'file_type')
+  const sig = await request<UploadSignature>('/admin/uploads/sign', {
+    method: 'POST',
+    admin: true,
+  })
+  if (file.size > sig.maxFileSize) throw new ApiError('invalid', 'file_too_large')
+
+  const form = new FormData()
+  form.append('file', file)
+  form.append('api_key', sig.apiKey)
+  form.append('timestamp', String(sig.timestamp))
+  form.append('signature', sig.signature)
+  form.append('folder', sig.folder)
+  form.append('allowed_formats', sig.allowedFormats)
+
+  let res: Response
+  try {
+    res = await fetch(sig.uploadUrl, { method: 'POST', body: form })
+  } catch {
+    throw new ApiError('unavailable', 'network')
+  }
+  const data = (await res.json().catch(() => null)) as { secure_url?: string } | null
+  if (!res.ok || !data?.secure_url) throw new ApiError('invalid', 'upload_failed')
+  return data.secure_url
+}
+
 async function upload(path: string, file: File, admin: boolean): Promise<string> {
   const form = new FormData()
   form.append('file', file)
@@ -125,7 +174,7 @@ async function upload(path: string, file: File, admin: boolean): Promise<string>
 export const httpApi: Api = {
   async getSettings() {
     try {
-      return await request<Settings>('/settings')
+      return await request<Settings>('/settings/public')
     } catch (e) {
       if (e instanceof ApiError && e.code === 'unavailable') return DEFAULT_SETTINGS
       throw e
@@ -159,10 +208,11 @@ export const httpApi: Api = {
     login: async (email, password) => (await auth()).signIn(email, password),
     logout: async () => (await auth()).signOut(),
     session: async () => (await auth()).currentAdmin(),
+    // The backend pages orders by cursor; the dashboard computes over the whole list.
     orders: ({ status, search }) =>
-      request('/admin/orders', {
-        query: { status: status === 'all' ? undefined : status, search },
-        admin: true,
+      allPages<Order>('/admin/orders', true, {
+        status: status === 'all' ? undefined : status,
+        search,
       }),
     updateOrder: (id, patch) =>
       request(`/admin/orders/${id}`, { method: 'PATCH', body: patch, admin: true }),
@@ -187,7 +237,7 @@ export const httpApi: Api = {
     updateProduct: (id, body) =>
       request(`/admin/products/${id}`, { method: 'PATCH', body, admin: true }),
     deleteProduct: (id) => request(`/admin/products/${id}`, { method: 'DELETE', admin: true }),
-    uploadImage: (file) => upload('/admin/uploads', file, true),
+    uploadImage: (file) => uploadToCloudinary(file),
     createCategory: (body) => request('/admin/categories', { method: 'POST', body, admin: true }),
     updateCategory: (id, body) =>
       request(`/admin/categories/${id}`, { method: 'PATCH', body, admin: true }),

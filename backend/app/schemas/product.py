@@ -1,21 +1,30 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Self
+from typing import Annotated, Self
 
 from pydantic import Field, model_validator
 
 from app.schemas.common import (
     SLUG_PATTERN,
     ApiModel,
+    DescriptionInput,
+    HttpsUrl,
     LocalizedText,
+    OptionalSlug,
     PartialUpdateModel,
     ProductVariant,
+    TitleInput,
 )
 
 
-class Product(ApiModel):
-    """Product document stored at ``products/{id}``. Prices are whole MAD."""
+class PublicProduct(ApiModel):
+    """The storefront view of a product: every field a shopper may see.
+
+    Internal analytics counters live only on :class:`Product`. Public routes build
+    this model explicitly (never by passing a ``Product`` through), so a field
+    added to ``Product`` stays private until it is added here too.
+    """
 
     id: str = Field(min_length=1, description="Firestore document ID.")
     slug: str = Field(min_length=1, pattern=SLUG_PATTERN, description="Unique URL slug.")
@@ -37,8 +46,6 @@ class Product(ApiModel):
     )
     is_active: bool
     is_featured: bool
-    views: int = Field(ge=0)
-    clicks: int = Field(ge=0)
     sold_count: int = Field(ge=0)
     rating_avg: float = Field(ge=0, le=5)
     rating_count: int = Field(ge=0)
@@ -52,47 +59,132 @@ class Product(ApiModel):
         return self
 
 
-class ProductCreate(ApiModel):
-    """Admin request body to create a product.
+class Product(PublicProduct):
+    """Product document stored at ``products/{id}``. Prices are whole MAD.
 
-    ``id``, ``discountPercent``, the counters (``views``, ``clicks``, ``soldCount``,
-    ``ratingAvg``, ``ratingCount``) and timestamps are set by the backend.
+    Adds the internal analytics counters to :class:`PublicProduct`.
     """
 
-    slug: str = Field(min_length=1, pattern=SLUG_PATTERN)
-    title: LocalizedText
-    description: LocalizedText
-    category_id: str = Field(min_length=1)
-    images: list[str] = Field(default_factory=list)
-    price_before: int = Field(ge=0)
-    price_after: int = Field(ge=0)
-    stock: int = Field(ge=0)
-    variants: list[ProductVariant] = Field(default_factory=list)
-    is_active: bool = True
-    is_featured: bool = False
+    views: int = Field(ge=0, description="Internal: product-view count.")
+    clicks: int = Field(ge=0, description="Internal: product-click count.")
+    rating_counts: dict[str, int] = Field(
+        default_factory=dict,
+        description='Internal: approved reviews per star, {"1": n, ..., "5": n}.',
+    )
+    deleted_at: datetime | None = Field(
+        default=None,
+        description="Internal: set when a product used by past orders is deleted (soft delete).",
+    )
+
+
+class ProductDetail(PublicProduct):
+    """``GET /api/products/{slug}``: the product plus products to show next to it."""
+
+    related: list[PublicProduct] = Field(
+        default_factory=list,
+        description="Active products from the same category first, best sellers first.",
+    )
+
+
+MAX_IMAGES = 10
+MAX_VARIANTS = 50
+MAX_PRICE = 1_000_000
+MAX_STOCK = 100_000
+
+Price = Annotated[int, Field(ge=0, le=MAX_PRICE)]
+Stock = Annotated[int, Field(ge=0, le=MAX_STOCK)]
+Images = Annotated[list[HttpsUrl], Field(max_length=MAX_IMAGES)]
+Variants = Annotated[list[ProductVariant], Field(max_length=MAX_VARIANTS)]
+
+
+def _check_variants(variants: list[ProductVariant] | None) -> None:
+    if not variants:
+        return
+    seen = {(v.size, v.color) for v in variants}
+    if len(seen) != len(variants):
+        raise ValueError("variants must not repeat the same size and color")
+    if (None, None) in seen:
+        raise ValueError("a variant needs a size or a color")
+
+
+class _ProductWrite(ApiModel):
+    """Fields an admin writes. The backend sets ``id``, ``discountPercent``, the
+    counters (``views``, ``clicks``, ``soldCount``, ``ratingAvg``, ``ratingCount``),
+    ``deletedAt`` and the timestamps."""
+
+    slug: OptionalSlug = Field(
+        default=None,
+        description="Leave empty to generate one from the French title (made unique).",
+    )
+    title: TitleInput
+    description: DescriptionInput
+    category_id: str = Field(min_length=1, max_length=128)
+    images: Images = Field(default_factory=list, description="Ordered https image URLs.")
+    price_before: Price
+    price_after: Price
+    stock: Stock
+    variants: Variants = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def validate_prices(self) -> Self:
+    def validate_product(self) -> Self:
         if self.price_after > self.price_before:
             raise ValueError("priceAfter must be less than or equal to priceBefore")
+        _check_variants(self.variants)
         return self
 
 
+class ProductCreate(_ProductWrite):
+    """``POST /api/admin/products``."""
+
+    is_active: bool = True
+    is_featured: bool = False
+
+
+class ProductReplace(_ProductWrite):
+    """``PUT /api/admin/products/{id}``: the whole product. Omitting ``slug`` keeps it."""
+
+    is_active: bool
+    is_featured: bool
+
+
 class ProductUpdate(PartialUpdateModel):
-    """Admin PATCH body for a product. Only the fields sent are changed.
+    """``PATCH /api/admin/products/{id}``. Only the fields sent are changed.
 
     The price rule (``priceAfter <= priceBefore``) is checked against the merged
     product, so either price may be sent on its own.
     """
 
-    slug: str | None = Field(default=None, min_length=1, pattern=SLUG_PATTERN)
-    title: LocalizedText | None = None
-    description: LocalizedText | None = None
-    category_id: str | None = Field(default=None, min_length=1)
-    images: list[str] | None = None
-    price_before: int | None = Field(default=None, ge=0)
-    price_after: int | None = Field(default=None, ge=0)
-    stock: int | None = Field(default=None, ge=0)
-    variants: list[ProductVariant] | None = None
+    slug: str | None = Field(default=None, min_length=1, max_length=80, pattern=SLUG_PATTERN)
+    title: TitleInput | None = None
+    description: DescriptionInput | None = None
+    category_id: str | None = Field(default=None, min_length=1, max_length=128)
+    images: Images | None = None
+    price_before: Price | None = None
+    price_after: Price | None = None
+    stock: Stock | None = None
+    variants: Variants | None = None
     is_active: bool | None = None
     is_featured: bool | None = None
+
+    @model_validator(mode="after")
+    def validate_variants(self) -> Self:
+        _check_variants(self.variants)
+        return self
+
+
+class ProductActiveUpdate(ApiModel):
+    """``PATCH /api/admin/products/{id}/active``."""
+
+    is_active: bool
+
+
+class ProductDeleted(ApiModel):
+    """``DELETE /api/admin/products/{id}`` result."""
+
+    id: str
+    soft_deleted: bool = Field(
+        description=(
+            "true: the product is in past orders, so it was hidden (isActive=false, "
+            "deletedAt set) instead of removed."
+        )
+    )

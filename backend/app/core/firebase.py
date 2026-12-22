@@ -81,3 +81,15 @@ def get_db() -> firestore.Client:
             return _db
         _db = firestore.client(app=get_app())
         return _db
+
+
+READY_TIMEOUT_SECONDS = 3.0
+
+
+def ping_firestore(timeout: float = READY_TIMEOUT_SECONDS) -> None:
+    """Raise unless Firestore answers: one small document read (``settings/store``).
+
+    Billed as one read, so ``/ready`` caches its answer for a few seconds and
+    platform health checks should use ``/health`` instead.
+    """
+    get_db().collection("settings").document("store").get(timeout=timeout)

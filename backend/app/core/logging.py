@@ -6,6 +6,7 @@ import re
 import sys
 import time
 import uuid
+from contextvars import ContextVar
 from datetime import UTC, datetime
 from typing import Any
 
@@ -42,6 +43,57 @@ _STANDARD_RECORD_ATTRS = frozenset(
 
 _REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
+# --- Redaction -----------------------------------------------------------------------
+# Applied to every log line (message, extra fields and tracebacks), so neither
+# secrets nor customer phone numbers can reach the log collector, even through an
+# exception message that echoes request data.
+_SENSITIVE_KEY = re.compile(
+    r"token|secret|password|passwd|authorization|api_?key|credential|private_key|phone",
+    re.IGNORECASE,
+)
+_REDACTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
+    # Telegram bot tokens, also inside https://api.telegram.org/bot<token>/...
+    (re.compile(r"(?<!\d)\d{5,}:[A-Za-z0-9_-]{30,}"), "[redacted-token]"),
+    (re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{8,}"), "Bearer [redacted]"),
+    # Moroccan numbers in any usual format, then any other E.164-looking number.
+    (re.compile(r"(?<![\d+])(?:\+212|00212|0)[\s.-]?[5-7](?:[\s.-]?\d){8}(?!\d)"), "[phone]"),
+    (re.compile(r"(?<![\w+])\+\d{9,15}(?!\d)"), "[phone]"),
+)
+REDACTED = "[redacted]"
+
+
+def redact_text(text: str) -> str:
+    for pattern, replacement in _REDACTIONS:
+        text = pattern.sub(replacement, text)
+    return text
+
+
+def redact(value: Any, key: str | None = None) -> Any:
+    """Redact a log field: sensitive keys entirely, phone numbers and tokens in text."""
+    if key is not None and _SENSITIVE_KEY.search(key) and value not in (None, ""):
+        return REDACTED
+    if isinstance(value, str):
+        return redact_text(value)
+    if isinstance(value, dict):
+        return {k: redact(v, str(k)) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [redact(v) for v in value]
+    return value
+
+
+# The ID of the HTTP request being handled, or None outside a request. Context
+# variables follow the request into FastAPI's thread pool for sync handlers.
+request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
+
+
+class RequestIdFilter(logging.Filter):
+    """Stamp ``request_id`` on every record, so each log line names its request."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if getattr(record, "request_id", None) is None:
+            record.request_id = request_id_var.get()
+        return True
+
 
 class JsonFormatter(logging.Formatter):
     """Format log records as single-line JSON suitable for production log collectors."""
@@ -53,17 +105,17 @@ class JsonFormatter(logging.Formatter):
             .replace("+00:00", "Z"),
             "level": record.levelname,
             "logger": record.name,
-            "message": record.getMessage(),
+            "message": redact_text(record.getMessage()),
         }
 
         for key, value in record.__dict__.items():
             if key not in _STANDARD_RECORD_ATTRS and not key.startswith("_"):
-                payload[key] = value
+                payload[key] = redact(value, key)
 
         if record.exc_info:
-            payload["exception"] = self.formatException(record.exc_info)
+            payload["exception"] = redact_text(self.formatException(record.exc_info))
         if record.stack_info:
-            payload["stack_info"] = self.formatStack(record.stack_info)
+            payload["stack_info"] = redact_text(self.formatStack(record.stack_info))
 
         return json.dumps(payload, default=str)
 
@@ -72,6 +124,9 @@ def configure_logging(level: str | int = logging.INFO) -> None:
     """Route application and Uvicorn logs through the JSON formatter on stdout."""
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JsonFormatter())
+    # On the handler (not a logger) so records propagated from any logger,
+    # including libraries and Uvicorn, get the request ID too.
+    handler.addFilter(RequestIdFilter())
 
     root_logger = logging.getLogger()
     root_logger.handlers.clear()
@@ -89,6 +144,11 @@ def configure_logging(level: str | int = logging.INFO) -> None:
     access_logger = logging.getLogger("uvicorn.access")
     access_logger.handlers.clear()
     access_logger.disabled = True
+
+    # HTTP client libraries log every request URL at INFO; the Telegram URL
+    # contains the bot token. Keep only their warnings (still redacted above).
+    for noisy in ("httpx", "httpcore", "urllib3", "google.auth", "grpc"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
 class RequestLoggingMiddleware:
@@ -110,6 +170,7 @@ class RequestLoggingMiddleware:
             else uuid.uuid4().hex
         )
         scope.setdefault("state", {})["request_id"] = request_id
+        context_token = request_id_var.set(request_id)
 
         method = scope.get("method", "GET")
         path = scope.get("path", "")
@@ -149,3 +210,4 @@ class RequestLoggingMiddleware:
                     "client_ip": client_ip,
                 },
             )
+            request_id_var.reset(context_token)

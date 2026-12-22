@@ -5,14 +5,18 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Response, status
 
 from app.core.security import require_admin
-from app.routers.deps import CategoryServiceDep
+from app.routers.deps import CategoryServiceDep, no_store, public_cache
 from app.schemas import Category, CategoryCreate, CategoryUpdate
 
-router = APIRouter(prefix="/categories", tags=["categories"])
+router = APIRouter(
+    prefix="/categories",
+    tags=["categories"],
+    dependencies=[Depends(public_cache)],
+)
 admin_router = APIRouter(
     prefix="/admin/categories",
     tags=["admin: categories"],
-    dependencies=[Depends(require_admin)],
+    dependencies=[Depends(require_admin), Depends(no_store)],
 )
 
 
@@ -25,6 +29,12 @@ def list_categories(service: CategoryServiceDep) -> list[Category]:
 @router.get("/{slug}", response_model=Category, summary="Get a category by slug")
 def get_category(slug: str, service: CategoryServiceDep) -> Category:
     return service.get_by_slug(slug)
+
+
+@admin_router.get("", response_model=list[Category], summary="List categories (admin)")
+def admin_list_categories(service: CategoryServiceDep) -> list[Category]:
+    """Same as the public list, but never cached."""
+    return service.list()
 
 
 @admin_router.post(
