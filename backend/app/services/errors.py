@@ -7,6 +7,9 @@ class ServiceError(Exception):
     """Base class for business errors. ``app.main`` maps these to JSON error responses."""
 
     status_code = 400
+    # Machine-readable ``error.code``; None means the generic code for the status
+    # (``conflict`` for 409, ...). Set it where the client must tell errors apart.
+    code: str | None = None
 
     def __init__(self, message: str, *, details: Any = None) -> None:
         super().__init__(message)

@@ -4,28 +4,44 @@ import { httpApi } from './client'
 import type { Api } from './types'
 
 export * from './types'
+export { errorKey, errorMessage } from './errors'
 
 /**
- * Dev-only mock layer (`npm run dev:mock`), loaded on first use. Production
- * builds never include it: `import.meta.env.DEV` is false there, so the
- * bundler drops this branch and the mock chunk.
+ * `VITE_USE_MOCK=true` switches every call to the in-browser mock layer
+ * (`npm run dev:mock`), so design work needs no backend. Components never know
+ * which one they talk to. The mock is loaded on first use, and only by the dev
+ * server: `USE_MOCK` is false in builds, so the bundler drops the mock chunk.
  */
 function lazyMock(): Api {
   const pending = import('@/mocks/mockApi').then((m) => m.mockApi)
-  const wrap = (pick: (api: Api) => Record<string, unknown>): ProxyHandler<object> => ({
-    get: (_t, key: string) =>
-      key === 'admin'
-        ? new Proxy(
-            {},
-            wrap((a) => a.admin as unknown as Record<string, unknown>),
-          )
-        : (...args: unknown[]) =>
-            pending.then((a) => (pick(a)[key] as (...x: unknown[]) => unknown)(...args)),
-  })
+  const call =
+    (pick: (api: Api) => Record<string, unknown>, key: string) =>
+    (...args: unknown[]) =>
+      pending.then((a) => (pick(a)[key] as (...x: unknown[]) => unknown)(...args))
+  const admin = new Proxy(
+    {},
+    { get: (_t, key: string) => call((a) => a.admin as unknown as Record<string, unknown>, key) },
+  )
   return new Proxy(
     {},
-    wrap((a) => a as unknown as Record<string, unknown>),
+    {
+      get: (_t, key: string) => {
+        if (key === 'admin') return admin
+        // Every mock feature is on; read synchronously, before the chunk loads.
+        if (key === 'features') return MOCK_FEATURES
+        return call((a) => a as unknown as Record<string, unknown>, key)
+      },
+    },
   ) as Api
 }
 
-export const api: Api = import.meta.env.DEV && USE_MOCK ? lazyMock() : httpApi
+const MOCK_FEATURES: Api['features'] = {
+  trackOrder: true,
+  contactForm: true,
+  reviewPhotos: true,
+  blacklist: true,
+  productExtras: true,
+  callLog: true,
+}
+
+export const api: Api = USE_MOCK ? lazyMock() : httpApi

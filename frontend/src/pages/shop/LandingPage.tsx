@@ -22,7 +22,8 @@ import { EmptyState, ErrorState } from '@/components/ui/States'
 import { useProduct, useSettings } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api, ApiError } from '@/lib/api'
+import { analyticsSessionId } from '@/lib/analytics'
+import { api, ApiError, errorMessage } from '@/lib/api'
 import { getAttribution } from '@/lib/attribution'
 import { CITIES } from '@/lib/cities'
 import { formatPrice, normalizeMoroccanPhone, pick } from '@/lib/formatters'
@@ -41,7 +42,8 @@ const schema = z.object({
     .refine((v) => v.split(/\s+/).length >= 2, 'fullName'),
   phone: z.string().refine((v) => normalizeMoroccanPhone(v) !== null, 'phone'),
   city: z.string().min(1, 'city'),
-  address: z.string().trim().min(8, 'address'),
+  // Same minimum as the backend (CustomerInput.address).
+  address: z.string().trim().min(10, 'address'),
 })
 type FormValues = z.infer<typeof schema>
 
@@ -102,6 +104,7 @@ export default function LandingPage() {
         },
         lang,
         attribution: getAttribution(),
+        sessionId: analyticsSessionId(),
       }),
     onSuccess: (placed, v) => {
       saveReceipt({
@@ -177,19 +180,14 @@ export default function LandingPage() {
   const fee = settings?.deliveryFee ?? 35
   const delivery = subtotal >= threshold ? 0 : fee
   const err = (k: keyof FormValues) => (errors[k] ? t(`checkout.errors.${k}`) : undefined)
-  const failure =
-    place.error instanceof ApiError && place.error.message === 'out_of_stock'
-      ? t('checkout.errors.stock')
-      : place.error
-        ? t('checkout.errors.failed')
-        : null
+  const failure = place.error ? errorMessage(t, place.error) : null
 
   const submit = handleSubmit((v) => {
     if (product.variants.length && !variant) {
       setVariantError(true)
       return
     }
-    place.mutate(v)
+    if (!place.isPending) place.mutate(v)
   })
 
   const toForm = () =>

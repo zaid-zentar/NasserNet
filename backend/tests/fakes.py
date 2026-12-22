@@ -240,6 +240,14 @@ class FakeOrderRepository:
     def has_orders_for_product(self, product_id: str) -> bool:
         return any(product_id in doc.get("productIds", []) for doc in self.docs.values())
 
+    def count_created_after(self, since: datetime) -> int:
+        return sum(1 for doc in self.docs.values() if doc["createdAt"] > since)
+
+    def latest_created_after(self, since: datetime, limit: int) -> list[Order]:
+        newer = [i for i in self.docs if self.docs[i]["createdAt"] > since]
+        newer.sort(key=lambda i: (self.docs[i]["createdAt"], i), reverse=True)
+        return [Order.model_validate({**self.docs[i], "id": i}) for i in newer[:limit]]
+
 
 class _FakeReviewTransaction:
     def __init__(self, repo: FakeReviewRepository) -> None:

@@ -1,4 +1,4 @@
-"""Product catalog: public storefront reads (``/api/products``) and admin management.
+"""Product catalog: public storefront reads (``/api/v1/products``) and admin management.
 
 Handlers are plain ``def`` so FastAPI runs the blocking Firestore calls in its
 thread pool instead of on the event loop.

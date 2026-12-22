@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics'
 import { lineTotal } from '@/lib/offers'
 import type { Product, ProductVariant, QuantityOffer } from '@/lib/types'
 
@@ -48,6 +49,7 @@ export const lineKey = (productId: string, variant: ProductVariant | null) =>
 export const cart = {
   add(product: Product, qty = 1, variant: ProductVariant | null = null) {
     const key = lineKey(product.id, variant)
+    track('add_to_cart', product.id)
     store.set((lines) => {
       const existing = lines.find((l) => l.key === key)
       if (existing) {

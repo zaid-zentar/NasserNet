@@ -14,7 +14,7 @@ import { EmptyState } from '@/components/ui/States'
 import { useCategories } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api, ApiError } from '@/lib/api'
+import { api, ApiError, errorMessage } from '@/lib/api'
 import { pick } from '@/lib/formatters'
 import type { Category, CategoryCreate } from '@/lib/types'
 
@@ -44,15 +44,20 @@ export default function CategoriesPage() {
     void qc.invalidateQueries({ queryKey: ['admin'] })
   }
   const save = useMutation({
-    mutationFn: () =>
-      editing === 'new'
-        ? api.admin.createCategory(draft)
-        : api.admin.updateCategory((editing as Category).id, draft),
+    mutationFn: () => {
+      // An empty slug: generated from the French name (create) or kept (update).
+      const { slug, ...rest } = draft
+      const body = slug.trim() ? { ...draft, slug: slug.trim() } : rest
+      return editing === 'new'
+        ? api.admin.createCategory(body as CategoryCreate)
+        : api.admin.updateCategory((editing as Category).id, body)
+    },
     onSuccess: () => {
       toast.success(t('admin.categories.saved'))
       setEditing(null)
       refresh()
     },
+    onError: (err) => toast.error(errorMessage(t, err)),
   })
   const del = useMutation({
     mutationFn: (id: string) => api.admin.deleteCategory(id),
@@ -62,14 +67,15 @@ export default function CategoriesPage() {
     },
     onError: (err) =>
       toast.error(
-        err instanceof ApiError && err.message === 'category_in_use'
+        err instanceof ApiError && (err.reason === 'conflict' || err.message === 'category_in_use')
           ? t('admin.categories.inUse')
-          : t('errors.text'),
+          : errorMessage(t, err),
       ),
   })
 
   const count = (id: string) => products.data?.filter((p) => p.categoryId === id).length ?? 0
-  const valid = draft.slug && draft.name.fr && draft.name.ar && draft.name.en
+  const valid =
+    draft.name.fr && draft.name.ar && draft.name.en && draft.image.startsWith('https://')
 
   return (
     <div className="flex flex-col gap-4">

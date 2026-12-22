@@ -10,6 +10,7 @@ import { DiscountBadge, Price } from '@/components/ui/Price'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Stars } from '@/components/ui/Stars'
 import { useLang } from '@/hooks/useLang'
+import { track } from '@/lib/analytics'
 import { formatNumber, pick } from '@/lib/formatters'
 import type { Product } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -66,7 +67,13 @@ export function ProductCard({
     'absolute bottom-3 end-3 z-10 grid size-11 place-items-center rounded-full bg-surface text-ink shadow-sm transition-[background-color,color,transform,opacity] duration-300 ease-[var(--ease-out-soft)] hover:bg-ink hover:text-paper active:scale-90 lg:translate-y-1.5 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100'
 
   return (
-    <article className={cn('group relative flex flex-col', className)}>
+    <article
+      className={cn('group relative flex flex-col', className)}
+      // Any link of the card opens the product: one product_click (with consent).
+      onClickCapture={(e) => {
+        if ((e.target as HTMLElement).closest('a')) track('product_click', product.id)
+      }}
+    >
       <div className="relative">
         <Link
           to={href}

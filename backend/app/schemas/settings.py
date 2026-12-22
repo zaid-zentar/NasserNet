@@ -34,7 +34,7 @@ class Settings(ApiModel):
 
 
 class PublicSettings(ApiModel):
-    """``GET /api/settings/public``: what the storefront needs from ``settings/store``.
+    """``GET /api/v1/settings/public``: what the storefront needs from ``settings/store``.
 
     Built field by field from :class:`Settings`, so a private setting added there
     later is never served here by accident.
@@ -67,7 +67,7 @@ class BannerInput(ApiModel):
 
 
 class SettingsUpdate(ApiModel):
-    """``PUT /api/admin/settings``: the whole ``settings/store`` document."""
+    """``PUT /api/v1/admin/settings``: the whole ``settings/store`` document."""
 
     store_name: TrimmedStr = Field(min_length=1, max_length=80)
     whatsapp_number: Annotated[TrimmedStr, AfterValidator(normalize_whatsapp_number)] = Field(

@@ -16,6 +16,8 @@ from app.utils.phone import normalize_moroccan_phone
 from app.utils.sanitize import CleanMultilineStr, CleanStr
 
 PaymentMethod = Literal["cod"]
+# COD flow: new -> (no_answer | postponed) -> confirmed -> shipped -> out_for_delivery
+# -> delivered, or returned (parcel refused at the door) / cancelled at any point.
 OrderStatus = Literal[
     "new",
     "confirmed",
@@ -23,6 +25,9 @@ OrderStatus = Literal[
     "delivered",
     "cancelled",
     "no_answer",
+    "postponed",
+    "out_for_delivery",
+    "returned",
 ]
 
 PUBLIC_CODE_PATTERN = r"^NN-\d{4}-\d{6}$"
@@ -121,7 +126,7 @@ class CustomerInput(CheckoutModel):
 
 
 class OrderCreate(CheckoutModel):
-    """``POST /api/orders`` body."""
+    """``POST /api/v1/orders`` body."""
 
     items: list[OrderItemInput] = Field(min_length=1, max_length=MAX_ORDER_LINES)
     customer: CustomerInput
@@ -141,7 +146,7 @@ class OrderCreate(CheckoutModel):
 
 
 class OrderPlaced(ApiModel):
-    """``POST /api/orders`` response: only what the customer needs, no internal IDs."""
+    """``POST /api/v1/orders`` response: only what the customer needs, no internal IDs."""
 
     public_code: str = Field(pattern=PUBLIC_CODE_PATTERN)
     total: int = Field(ge=0, description="Amount to pay on delivery, integer MAD.")
@@ -150,8 +155,28 @@ class OrderPlaced(ApiModel):
 # --- Admin input ---------------------------------------------------------------
 
 
+class NewOrderBrief(ApiModel):
+    """One recent order in :class:`NewOrdersSummary`: enough for a notification."""
+
+    id: str
+    public_code: str
+    customer_name: str
+    total: int
+    created_at: datetime
+
+
+class NewOrdersSummary(ApiModel):
+    """``GET /api/v1/admin/orders/summary``: orders placed after ``since``."""
+
+    count: int = Field(ge=0, description="Orders created strictly after `since`.")
+    latest: list[NewOrderBrief] = Field(description="The newest of them, newest first.")
+    server_time: datetime = Field(
+        description="Pass this back as the next `since`, so no order is missed or repeated."
+    )
+
+
 class OrderUpdate(PartialUpdateModel):
-    """``PATCH /api/admin/orders/{id}`` body. Cancelling puts the stock back."""
+    """``PATCH /api/v1/admin/orders/{id}`` body. Cancelling puts the stock back."""
 
     status: OrderStatus | None = None
     admin_notes: CleanMultilineStr | None = Field(default=None, max_length=5000)

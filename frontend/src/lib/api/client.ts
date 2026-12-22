@@ -1,28 +1,33 @@
 /**
- * HTTP client for the NasserNet FastAPI backend (VITE_API_URL).
+ * The real data layer: the NasserNet FastAPI backend at `VITE_API_URL`
+ * (`.../api/v1`), through the axios instance in ./http.ts.
  *
- * Routes are documented in docs/api-contract.md. Catalog reads (categories,
- * products) and admin catalog writes exist in the backend today; the other
- * routes are the contract the backend still has to implement. Until it does,
- * those calls fail with `unavailable` and the UI shows its error state.
+ * It adapts the backend's JSON to the UI types where they differ (review pages,
+ * admin review lists without the product, public products without counters) so
+ * components stay the same in mock and real mode. Routes: docs/api-endpoints.md.
  */
+import axios from 'axios'
+
 import { queryCatalog, relatedProducts, suggest } from '@/lib/catalog'
-import { API_URL } from '@/lib/env'
-import type { Category, Order, Page, Product, Settings } from '@/lib/types'
+import type { Category, Order, Page, Product, Review, Settings } from '@/lib/types'
 
-import { ApiError, type Api, type ApiErrorCode } from './types'
+import { get, send, toApiError } from './http'
+import {
+  ApiError,
+  type Api,
+  type NewOrdersSummary,
+  type OrderFilters,
+  type UploadProgress,
+} from './types'
 
-/** Firebase sign-in is loaded only when an admin call needs it, never for shoppers. */
-const auth = () => import('@/lib/auth')
-
-const BASE = API_URL.replace(/\/+$/, '')
-/** Backend MAX_PAGE_SIZE for cursor-paged lists. */
+/** Backend MAX_PAGE_SIZE for cursor-paged lists (reviews allow 50). */
 const PAGE_SIZE = 100
-/** Safety cap when walking cursor pages (100 x 50 = 5,000 products). */
+const REVIEW_PAGE_SIZE = 50
+/** Safety cap when walking cursor pages (100 x 50 = 5,000 items). */
 const MAX_PAGES = 50
 const CATALOG_TTL = 60_000
 
-/** Used when `GET /settings/public` is unavailable (503 until the store is configured). */
+/** Used when `GET /settings/public` answers 503 (the store is not configured yet). */
 export const DEFAULT_SETTINGS: Settings = {
   storeName: 'NasserNet',
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER ?? '',
@@ -32,66 +37,21 @@ export const DEFAULT_SETTINGS: Settings = {
   socialLinks: { facebook: null, instagram: null, tiktok: null, youtube: null },
 }
 
-interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
-  query?: Record<string, string | number | boolean | null | undefined>
-  body?: unknown
-  /** Send the admin's Firebase ID token. */
-  admin?: boolean
+type Query = Record<string, string | number | boolean | null | undefined>
+
+/** Drops empty values so they are not sent as `?status=`. */
+function params(query: Query): Record<string, string | number | boolean> {
+  return Object.fromEntries(
+    Object.entries(query).filter(([, v]) => v !== undefined && v !== null && v !== ''),
+  ) as Record<string, string | number | boolean>
 }
 
-function codeFor(status: number, message: string): ApiErrorCode {
-  // FastAPI answers an unknown route with a bare "Not Found": the endpoint is
-  // not implemented yet, which is different from a missing resource.
-  if (status === 404) return message === 'Not Found' ? 'unavailable' : 'not_found'
-  if (status === 401 || status === 403) return 'unauthorized'
-  if (status === 400 || status === 409 || status === 422 || status === 429) return 'invalid'
-  return 'unavailable'
-}
-
-async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
-  if (!BASE) throw new ApiError('unavailable', 'api_url_not_set')
-  const url = new URL(BASE + path)
-  for (const [k, v] of Object.entries(opts.query ?? {})) {
-    if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v))
-  }
-  const headers: Record<string, string> = { Accept: 'application/json' }
-  let body: BodyInit | undefined
-  if (opts.body instanceof FormData) body = opts.body
-  else if (opts.body !== undefined) {
-    headers['Content-Type'] = 'application/json'
-    body = JSON.stringify(opts.body)
-  }
-  if (opts.admin) headers.Authorization = `Bearer ${await (await auth()).idToken()}`
-
-  let res: Response
-  try {
-    res = await fetch(url, { method: opts.method ?? 'GET', headers, body })
-  } catch {
-    throw new ApiError('unavailable', 'network')
-  }
-  if (res.status === 204) return undefined as T
-  const data = (await res.json().catch(() => null)) as {
-    error?: { code?: string; message?: string }
-  } | null
-  if (!res.ok) {
-    const message = data?.error?.message ?? res.statusText
-    throw new ApiError(codeFor(res.status, message), data?.error?.code ?? message)
-  }
-  return data as T
-}
-
-async function allPages<T>(
-  path: string,
-  admin = false,
-  query: RequestOptions['query'] = {},
-): Promise<T[]> {
+async function allPages<T>(path: string, query: Query = {}, pageSize = PAGE_SIZE): Promise<T[]> {
   const items: T[] = []
   let cursor: string | null = null
   for (let i = 0; i < MAX_PAGES; i++) {
-    const page: Page<T> = await request<Page<T>>(path, {
-      query: { ...query, limit: PAGE_SIZE, cursor },
-      admin,
+    const page: Page<T> = await get<Page<T>>(path, {
+      params: params({ ...query, limit: pageSize, cursor }),
     })
     items.push(...page.items)
     cursor = page.nextCursor
@@ -100,11 +60,11 @@ async function allPages<T>(
   return items
 }
 
-/** The active catalog, loaded once and reused for a minute. */
+/** A value loaded once and reused for `ttl` ms; a failure is not cached. */
 function cached<T>(load: () => Promise<T>, ttl = CATALOG_TTL) {
   let value: Promise<T> | null = null
   let at = 0
-  return () => {
+  const read = () => {
     if (!value || Date.now() - at > ttl) {
       at = Date.now()
       value = load().catch((e: unknown) => {
@@ -114,10 +74,42 @@ function cached<T>(load: () => Promise<T>, ttl = CATALOG_TTL) {
     }
     return value
   }
+  read.clear = () => {
+    value = null
+  }
+  return read
 }
 
+/** Public products have no internal counters; the UI types allow that. */
 const catalog = cached(() => allPages<Product>('/products'))
-const categoryList = cached(() => request<Category[]>('/categories'))
+const categoryList = cached(() => get<Category[]>('/categories'))
+/** Admin product list, used to show each review's product. */
+const adminCatalog = cached(() => allPages<Product>('/admin/products'), 30_000)
+
+/** After an admin write, the storefront lists must not serve the old copy. */
+export function invalidateCatalog() {
+  catalog.clear()
+  categoryList.clear()
+  adminCatalog.clear()
+}
+
+// --- Reviews ----------------------------------------------------------------
+
+/** `GET /products/{id}/reviews` item: an approved review. */
+interface PublicReview {
+  id: string
+  authorName: string
+  rating: number
+  comment: string
+  createdAt: string
+}
+
+interface ProductReviewsPage {
+  items: PublicReview[]
+  nextCursor: string | null
+}
+
+// --- Uploads ----------------------------------------------------------------
 
 /** `POST /admin/uploads/sign`: fields to send to Cloudinary with the file. */
 interface UploadSignature {
@@ -130,20 +122,25 @@ interface UploadSignature {
   maxFileSize: number
 }
 
-const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
+export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 /**
  * Admin image upload, straight from the browser to Cloudinary. The backend only
- * signs the request (folder, formats, timestamp), so the API secret never reaches
- * the browser and the file never goes through the API.
+ * signs the request (folder, formats, timestamp), so the API secret never
+ * reaches the browser and the file never goes through the API.
  */
-async function uploadToCloudinary(file: File): Promise<string> {
-  if (!IMAGE_TYPES.has(file.type)) throw new ApiError('invalid', 'file_type')
-  const sig = await request<UploadSignature>('/admin/uploads/sign', {
-    method: 'POST',
-    admin: true,
-  })
-  if (file.size > sig.maxFileSize) throw new ApiError('invalid', 'file_too_large')
+async function uploadToCloudinary(file: File, onProgress?: UploadProgress): Promise<string> {
+  if (!IMAGE_TYPES.includes(file.type)) {
+    throw new ApiError('invalid', 'file_type', { reason: 'validation' })
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    throw new ApiError('invalid', 'file_too_large', { reason: 'validation' })
+  }
+  const sig = await send<UploadSignature>('post', '/admin/uploads/sign')
+  if (file.size > sig.maxFileSize) {
+    throw new ApiError('invalid', 'file_too_large', { reason: 'validation' })
+  }
 
   const form = new FormData()
   form.append('file', file)
@@ -153,30 +150,48 @@ async function uploadToCloudinary(file: File): Promise<string> {
   form.append('folder', sig.folder)
   form.append('allowed_formats', sig.allowedFormats)
 
-  let res: Response
   try {
-    res = await fetch(sig.uploadUrl, { method: 'POST', body: form })
-  } catch {
-    throw new ApiError('unavailable', 'network')
+    // A plain axios call: Cloudinary must not receive the admin's token.
+    const { data } = await axios.post<{ secure_url?: string }>(sig.uploadUrl, form, {
+      timeout: 120_000,
+      onUploadProgress: (e) => {
+        if (onProgress && e.total) onProgress(Math.min(1, e.loaded / e.total))
+      },
+    })
+    if (!data.secure_url) throw new ApiError('invalid', 'upload_failed', { reason: 'unknown' })
+    onProgress?.(1)
+    return data.secure_url
+  } catch (e) {
+    if (e instanceof ApiError) throw e
+    const err = toApiError(e)
+    // Cloudinary's own 4xx (wrong format, too large): not a backend validation.
+    throw err.status && err.status < 500
+      ? new ApiError('invalid', 'upload_rejected', { reason: 'validation', status: err.status })
+      : err
   }
-  const data = (await res.json().catch(() => null)) as { secure_url?: string } | null
-  if (!res.ok || !data?.secure_url) throw new ApiError('invalid', 'upload_failed')
-  return data.secure_url
 }
 
-async function upload(path: string, file: File, admin: boolean): Promise<string> {
-  const form = new FormData()
-  form.append('file', file)
-  const { url } = await request<{ url: string }>(path, { method: 'POST', body: form, admin })
-  return url
-}
+/** Not served by this backend: the UI hides the feature (see `features`). */
+const notSupported = () =>
+  Promise.reject(new ApiError('unavailable', 'not_supported', { reason: 'not_supported' }))
 
 export const httpApi: Api = {
+  features: {
+    trackOrder: false,
+    contactForm: false,
+    reviewPhotos: false,
+    blacklist: false,
+    productExtras: false,
+    callLog: false,
+  },
+
   async getSettings() {
     try {
-      return await request<Settings>('/settings/public')
+      return await get<Settings>('/settings/public')
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'unavailable') return DEFAULT_SETTINGS
+      if (e instanceof ApiError && e.reason === 'server_unavailable' && e.status === 503) {
+        return DEFAULT_SETTINGS
+      }
       throw e
     }
   },
@@ -185,7 +200,7 @@ export const httpApi: Api = {
     const [products, categories] = await Promise.all([catalog(), categoryList()])
     return queryCatalog(products, categories, q)
   },
-  getProduct: (slug) => request<Product>(`/products/${encodeURIComponent(slug)}`),
+  getProduct: (slug) => get<Product>(`/products/${encodeURIComponent(slug)}`),
   async getProductsByIds(ids) {
     const products = await catalog()
     return ids.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p)
@@ -193,62 +208,145 @@ export const httpApi: Api = {
   async getRelated(product, limit) {
     return relatedProducts(await catalog(), product, limit)
   },
-  getReviews: (productId) => request(`/products/${encodeURIComponent(productId)}/reviews`),
-  submitReview: (input) => request('/reviews', { method: 'POST', body: input }),
-  uploadReviewPhoto: (file) => upload('/reviews/photos', file, false),
+  async getReviews(productId) {
+    const page = await get<ProductReviewsPage>(
+      `/products/${encodeURIComponent(productId)}/reviews`,
+      { params: { limit: REVIEW_PAGE_SIZE } },
+    )
+    return page.items.map((r): Review => ({
+      ...r,
+      productId,
+      status: 'approved',
+      photos: [],
+      verifiedBuyer: false,
+    }))
+  },
+  async submitReview({ productId, authorName, rating, comment, website }) {
+    await send('post', `/products/${encodeURIComponent(productId)}/reviews`, {
+      authorName,
+      rating,
+      comment,
+      website: website ?? '',
+    })
+  },
+  uploadReviewPhoto: notSupported,
   async searchSuggestions(q) {
     const [products, categories] = await Promise.all([catalog(), categoryList()])
     return suggest(products, categories, q)
   },
-  placeOrder: (input) => request('/orders', { method: 'POST', body: input }),
-  trackOrder: (code, phone) => request('/orders/track', { method: 'POST', body: { code, phone } }),
-  sendContact: (input) => request('/contact', { method: 'POST', body: input }),
+  async placeOrder({ items, customer, lang, sessionId, website }) {
+    const placed = await send<{ publicCode: string; total: number }>('post', '/orders', {
+      items,
+      customer,
+      lang,
+      // Only with analytics consent; never personal data.
+      ...(sessionId ? { sessionId } : {}),
+      website: website ?? '',
+    })
+    catalog.clear() // stock changed
+    return placed
+  },
+  trackOrder: notSupported,
+  sendContact: notSupported,
 
   admin: {
-    login: async (email, password) => (await auth()).signIn(email, password),
-    logout: async () => (await auth()).signOut(),
-    session: async () => (await auth()).currentAdmin(),
     // The backend pages orders by cursor; the dashboard computes over the whole list.
-    orders: ({ status, search }) =>
-      allPages<Order>('/admin/orders', true, {
+    orders: ({ status, search }: OrderFilters) =>
+      allPages<Order>('/admin/orders', {
         status: status === 'all' ? undefined : status,
         search,
       }),
+    async exportOrders({ status, search }: OrderFilters) {
+      return get<Blob>('/admin/orders/export.csv', {
+        params: params({ status: status === 'all' ? undefined : status, search }),
+        responseType: 'blob',
+        timeout: 60_000,
+      })
+    },
+    newOrders: (since) => get<NewOrdersSummary>('/admin/orders/summary', { params: { since } }),
     updateOrder: (id, patch) =>
-      request(`/admin/orders/${id}`, { method: 'PATCH', body: patch, admin: true }),
-    logCall: (id, input) =>
-      request(`/admin/orders/${id}/calls`, { method: 'POST', body: input, admin: true }),
-    blacklist: () => request('/admin/blacklist', { admin: true }),
-    addToBlacklist: (input) =>
-      request('/admin/blacklist', { method: 'POST', body: input, admin: true }),
-    removeFromBlacklist: (id) =>
-      request(`/admin/blacklist/${id}`, { method: 'DELETE', admin: true }),
+      send<Order>('patch', `/admin/orders/${encodeURIComponent(id)}`, patch),
+    /**
+     * The backend stores no call log yet: the outcome becomes the status and
+     * the note is appended to the admin notes (see `features.callLog`).
+     */
+    async logCall(id, input) {
+      const order = await get<Order>(`/admin/orders/${encodeURIComponent(id)}`)
+      const note = input.note?.trim()
+      return send<Order>('patch', `/admin/orders/${encodeURIComponent(id)}`, {
+        status: input.outcome,
+        ...(note ? { adminNotes: [order.adminNotes, note].filter(Boolean).join('\n') } : {}),
+      })
+    },
+    blacklist: async () => [],
+    addToBlacklist: notSupported,
+    removeFromBlacklist: notSupported,
     async products({ search, categoryId }) {
-      const all = await allPages<Product>(
-        categoryId
-          ? `/admin/products?categoryId=${encodeURIComponent(categoryId)}`
-          : '/admin/products',
-        true,
-      )
+      const all = await allPages<Product>('/admin/products', { categoryId })
       return search ? queryCatalog(all, [], { q: search, pageSize: all.length || 1 }).items : all
     },
-    product: (id) => request(`/admin/products/${id}`, { admin: true }),
-    createProduct: (body) => request('/admin/products', { method: 'POST', body, admin: true }),
-    updateProduct: (id, body) =>
-      request(`/admin/products/${id}`, { method: 'PATCH', body, admin: true }),
-    deleteProduct: (id) => request(`/admin/products/${id}`, { method: 'DELETE', admin: true }),
-    uploadImage: (file) => uploadToCloudinary(file),
-    createCategory: (body) => request('/admin/categories', { method: 'POST', body, admin: true }),
-    updateCategory: (id, body) =>
-      request(`/admin/categories/${id}`, { method: 'PATCH', body, admin: true }),
-    deleteCategory: (id) => request(`/admin/categories/${id}`, { method: 'DELETE', admin: true }),
-    reviews: (status) =>
-      request('/admin/reviews', {
-        query: { status: status === 'all' ? undefined : status },
-        admin: true,
-      }),
-    setReviewStatus: (id, status) =>
-      request(`/admin/reviews/${id}`, { method: 'PATCH', body: { status }, admin: true }),
-    updateSettings: (body) => request('/admin/settings', { method: 'PUT', body, admin: true }),
+    product: (id) => get<Product>(`/admin/products/${encodeURIComponent(id)}`),
+    async createProduct(body) {
+      const created = await send<Product>('post', '/admin/products', body)
+      invalidateCatalog()
+      return created
+    },
+    async updateProduct(id, body) {
+      const updated = await send<Product>(
+        'patch',
+        `/admin/products/${encodeURIComponent(id)}`,
+        body,
+      )
+      invalidateCatalog()
+      return updated
+    },
+    async deleteProduct(id) {
+      await send('delete', `/admin/products/${encodeURIComponent(id)}`)
+      invalidateCatalog()
+    },
+    uploadImage: (file, onProgress) => uploadToCloudinary(file, onProgress),
+    async createCategory(body) {
+      const created = await send<Category>('post', '/admin/categories', body)
+      invalidateCatalog()
+      return created
+    },
+    async updateCategory(id, body) {
+      const updated = await send<Category>(
+        'patch',
+        `/admin/categories/${encodeURIComponent(id)}`,
+        body,
+      )
+      invalidateCatalog()
+      return updated
+    },
+    async deleteCategory(id) {
+      await send('delete', `/admin/categories/${encodeURIComponent(id)}`)
+      invalidateCatalog()
+    },
+    async reviews(status) {
+      const [reviews, products] = await Promise.all([
+        allPages<Review>(
+          '/admin/reviews',
+          { status: status === 'all' ? undefined : status },
+          REVIEW_PAGE_SIZE,
+        ),
+        adminCatalog(),
+      ])
+      return reviews.map((r) => ({ ...r, product: products.find((p) => p.id === r.productId) }))
+    },
+    async setReviewStatus(id, status) {
+      await send('patch', `/admin/reviews/${encodeURIComponent(id)}`, { status })
+      catalog.clear() // the product's rating changed
+    },
+    async settings() {
+      try {
+        return await get<Settings>('/admin/settings')
+      } catch (e) {
+        // 404 until the settings are saved once: start from the defaults.
+        if (e instanceof ApiError && e.code === 'not_found') return DEFAULT_SETTINGS
+        throw e
+      }
+    },
+    updateSettings: (body) => send<Settings>('put', '/admin/settings', body),
   },
 }

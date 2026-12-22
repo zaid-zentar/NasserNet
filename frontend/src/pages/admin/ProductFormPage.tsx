@@ -10,7 +10,7 @@ import { z } from 'zod'
 
 import { FilterTabs, Panel } from '@/components/admin/Panel'
 import { BoughtTogetherPicker, QuantityOffersEditor } from '@/components/admin/ProductExtras'
-import { Button, Spinner } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/Field'
 import { Img } from '@/components/ui/Img'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -18,7 +18,7 @@ import { ErrorState } from '@/components/ui/States'
 import { useCategories } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api } from '@/lib/api'
+import { api, errorMessage } from '@/lib/api'
 import { pick } from '@/lib/formatters'
 import type { Language, Product, ProductCreate, QuantityOffer } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -31,8 +31,18 @@ const schema = z
       en: z.string().trim().min(1, 'required'),
       ar: z.string().trim().min(1, 'required'),
     }),
-    description: z.object({ fr: z.string(), en: z.string(), ar: z.string() }),
-    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug'),
+    // The backend needs the French description; the others fall back to it.
+    description: z.object({
+      fr: z.string().trim().min(1, 'required'),
+      en: z.string(),
+      ar: z.string(),
+    }),
+    // Empty: the backend makes one from the French title.
+    slug: z
+      .string()
+      .trim()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug')
+      .or(z.literal('')),
     categoryId: z.string().min(1, 'required'),
     priceBefore: int.refine((v) => v > 0, 'number'),
     priceAfter: int.refine((v) => v > 0, 'number'),
@@ -46,6 +56,8 @@ type Values = z.infer<typeof schema>
 
 const MAX_BYTES = 5 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp']
+/** Backend MAX_IMAGES. */
+const MAX_IMAGES = 10
 
 function toValues(p?: Product): Values {
   return {
@@ -65,41 +77,77 @@ function toValues(p?: Product): Values {
   }
 }
 
+interface Upload {
+  key: string
+  name: string
+  preview: string
+  progress: number
+}
+
 function ImagesField({
   images,
   setImages,
 }: {
   images: string[]
-  setImages: (v: string[]) => void
+  setImages: (update: (prev: string[]) => string[]) => void
 }) {
   const { t } = useTranslation()
   const input = useRef<HTMLInputElement>(null)
-  const [uploading, setUploading] = useState(0)
-  const [error, setError] = useState('')
+  const [uploads, setUploads] = useState<Upload[]>([])
+  const [errors, setErrors] = useState<string[]>([])
 
   const onFiles = async (files: FileList | null) => {
     if (!files?.length) return
-    setError('')
+    const problems: string[] = []
+    const room = MAX_IMAGES - images.length - uploads.length
     const valid = Array.from(files).filter((f) => {
-      if (!TYPES.includes(f.type)) return (setError(t('admin.form.errors.fileType')), false)
-      if (f.size > MAX_BYTES) return (setError(t('admin.form.errors.fileSize')), false)
+      if (!TYPES.includes(f.type)) {
+        problems.push(t('admin.form.errors.fileType', { name: f.name }))
+        return false
+      }
+      if (f.size > MAX_BYTES) {
+        problems.push(t('admin.form.errors.fileSize', { name: f.name }))
+        return false
+      }
       return true
     })
-    setUploading(valid.length)
-    const urls: string[] = []
-    for (const f of valid) {
-      urls.push(await api.admin.uploadImage(f))
-      setUploading((n) => n - 1)
-    }
-    setImages([...images, ...urls])
+    if (valid.length > room) problems.push(t('admin.form.errors.tooMany', { max: MAX_IMAGES }))
+    setErrors(problems)
     if (input.current) input.current.value = ''
+
+    const batch = valid.slice(0, Math.max(0, room)).map((file) => ({
+      file,
+      key: `${file.name}-${file.size}-${Math.random().toString(36).slice(2)}`,
+      preview: URL.createObjectURL(file),
+    }))
+    setUploads((u) => [
+      ...u,
+      ...batch.map((b) => ({ key: b.key, name: b.file.name, preview: b.preview, progress: 0 })),
+    ])
+    // One at a time keeps the order the admin picked and the progress readable.
+    for (const b of batch) {
+      try {
+        const url = await api.admin.uploadImage(b.file, (progress) =>
+          setUploads((u) => u.map((x) => (x.key === b.key ? { ...x, progress } : x))),
+        )
+        setImages((prev) => [...prev, url])
+      } catch (e) {
+        setErrors((list) => [
+          ...list,
+          t('admin.form.errors.uploadFailed', { name: b.file.name, reason: errorMessage(t, e) }),
+        ])
+      } finally {
+        URL.revokeObjectURL(b.preview)
+        setUploads((u) => u.filter((x) => x.key !== b.key))
+      }
+    }
   }
 
   return (
     <div>
-      <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+      <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4" data-testid="product-images">
         {images.map((src, i) => (
-          <li key={src} className="group relative">
+          <li key={src} className="group relative" data-testid="product-image">
             <Img
               src={src}
               alt={t('product.image', { n: i + 1 })}
@@ -118,7 +166,7 @@ function ImagesField({
               {i > 0 && (
                 <button
                   type="button"
-                  onClick={() => setImages([src, ...images.filter((x) => x !== src)])}
+                  onClick={() => setImages((prev) => [src, ...prev.filter((x) => x !== src)])}
                   aria-label={t('admin.form.makeCover')}
                   title={t('admin.form.makeCover')}
                   className="grid size-7 place-items-center rounded-full bg-surface/95 text-ink shadow-sm hover:bg-saffron-100"
@@ -128,7 +176,7 @@ function ImagesField({
               )}
               <button
                 type="button"
-                onClick={() => setImages(images.filter((x) => x !== src))}
+                onClick={() => setImages((prev) => prev.filter((x) => x !== src))}
                 aria-label={t('admin.form.removeImage', { n: i + 1 })}
                 className="grid size-7 place-items-center rounded-full bg-surface/95 text-ink shadow-sm hover:bg-sale-50 hover:text-sale-600"
               >
@@ -137,21 +185,41 @@ function ImagesField({
             </div>
           </li>
         ))}
-        {Array.from({ length: uploading }, (_, i) => (
-          <li key={`u-${i}`} className="grid aspect-[4/5] place-items-center rounded-xl bg-mist">
-            <Spinner className="size-6 text-brand-600" />
+        {uploads.map((u) => (
+          <li key={u.key} className="relative overflow-hidden rounded-xl bg-mist">
+            <img src={u.preview} alt="" className="aspect-[4/5] w-full object-cover opacity-60" />
+            <div className="absolute inset-x-2 bottom-2">
+              <div
+                role="progressbar"
+                aria-label={t('admin.form.uploadingFile', { name: u.name })}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(u.progress * 100)}
+                className="h-1.5 overflow-hidden rounded-full bg-surface/80"
+              >
+                <div
+                  className="h-full rounded-full bg-brand-600 transition-[width]"
+                  style={{ width: `${Math.round(u.progress * 100)}%` }}
+                />
+              </div>
+              <p className="tabular mt-1 text-center text-[0.65rem] font-semibold text-ink">
+                {Math.round(u.progress * 100)}%
+              </p>
+            </div>
           </li>
         ))}
-        <li>
-          <button
-            type="button"
-            onClick={() => input.current?.click()}
-            className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line-strong p-2 text-center text-caption font-semibold text-muted transition-colors hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700"
-          >
-            <ImagePlus className="size-6" aria-hidden />
-            {uploading ? t('admin.form.uploading') : t('admin.form.upload')}
-          </button>
-        </li>
+        {images.length + uploads.length < MAX_IMAGES && (
+          <li>
+            <button
+              type="button"
+              onClick={() => input.current?.click()}
+              className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line-strong p-2 text-center text-caption font-semibold text-muted transition-colors hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700"
+            >
+              <ImagePlus className="size-6" aria-hidden />
+              {uploads.length ? t('admin.form.uploading') : t('admin.form.upload')}
+            </button>
+          </li>
+        )}
       </ul>
       <input
         ref={input}
@@ -161,13 +229,18 @@ function ImagesField({
         className="sr-only"
         tabIndex={-1}
         aria-hidden
+        data-testid="image-input"
         onChange={(e) => void onFiles(e.target.files)}
       />
       <p className="mt-2 text-caption text-muted">{t('admin.form.imagesHint')}</p>
-      {error && (
-        <p role="alert" className="mt-1 text-caption font-medium text-danger">
-          {error}
-        </p>
+      {errors.length > 0 && (
+        <ul role="alert" className="mt-1 flex flex-col gap-0.5">
+          {errors.map((msg) => (
+            <li key={msg} className="text-caption font-medium text-danger">
+              {msg}
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   )
@@ -218,7 +291,7 @@ export default function ProductFormPage() {
       const body: ProductCreate = {
         title: v.title,
         description: v.description,
-        slug: v.slug,
+        slug: v.slug.trim(),
         categoryId: v.categoryId,
         priceBefore: v.priceBefore,
         priceAfter: v.priceAfter,
@@ -231,13 +304,18 @@ export default function ProductFormPage() {
           .map((size) => ({ size, color: null })),
         isActive: v.isActive,
         isFeatured: v.isFeatured,
-        // Sent only once used, so saving still works on a backend without these fields.
-        ...(offers.length || existing.data?.quantityOffers
+        // Only where the data layer stores them (the backend does not yet).
+        ...(api.features.productExtras && (offers.length || existing.data?.quantityOffers)
           ? { quantityOffers: offers.filter((o) => o.qty >= 2 && o.price > 0) }
           : {}),
-        ...(paired.length || existing.data?.boughtTogether ? { boughtTogether: paired } : {}),
+        ...(api.features.productExtras && (paired.length || existing.data?.boughtTogether)
+          ? { boughtTogether: paired }
+          : {}),
       }
-      return isNew ? api.admin.createProduct(body) : api.admin.updateProduct(id!, body)
+      if (isNew) return api.admin.createProduct(body)
+      // An empty slug keeps the current one (PATCH refuses an empty value).
+      const { slug, ...rest } = body
+      return api.admin.updateProduct(id!, slug ? body : rest)
     },
     onSuccess: () => {
       toast.success(t('admin.form.saved'))
@@ -245,7 +323,7 @@ export default function ProductFormPage() {
       void qc.invalidateQueries({ queryKey: ['products'] })
       navigate('/admin/products')
     },
-    onError: () => toast.error(t('errors.text')),
+    onError: (err) => toast.error(errorMessage(t, err)),
   })
 
   if (!isNew && existing.isError)
@@ -318,7 +396,10 @@ export default function ProductFormPage() {
                 >
                   {(p) => <Input {...p} {...register(`title.${l}`)} />}
                 </Field>
-                <Field label={`${t('admin.form.descriptionField')} (${l.toUpperCase()})`}>
+                <Field
+                  label={`${t('admin.form.descriptionField')} (${l.toUpperCase()})`}
+                  error={e(errors.description?.[l]?.message)}
+                >
                   {(p) => <Textarea {...p} {...register(`description.${l}`)} rows={5} />}
                 </Field>
               </div>
@@ -365,12 +446,16 @@ export default function ProductFormPage() {
               </Field>
             </div>
           </Panel>
-          <Panel title={t('admin.offers.title')}>
-            <QuantityOffersEditor value={offers} onChange={setOffers} unitPrice={priceAfter} />
-          </Panel>
-          <Panel title={t('admin.bundle.title')}>
-            <BoughtTogetherPicker value={paired} onChange={setPaired} productId={id} />
-          </Panel>
+          {api.features.productExtras && (
+            <>
+              <Panel title={t('admin.offers.title')}>
+                <QuantityOffersEditor value={offers} onChange={setOffers} unitPrice={priceAfter} />
+              </Panel>
+              <Panel title={t('admin.bundle.title')}>
+                <BoughtTogetherPicker value={paired} onChange={setPaired} productId={id} />
+              </Panel>
+            </>
+          )}
           <Panel title={t('admin.form.category')}>
             <div className="flex flex-col gap-4">
               <Field label={t('admin.form.category')} error={e(errors.categoryId?.message)}>

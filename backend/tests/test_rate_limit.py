@@ -193,12 +193,12 @@ def test_real_routers_public_limited_and_admin_exempt(client: TestClient, as_adm
     )
 
     for _ in range(120):
-        assert client.get("/api/categories").status_code == 200
-    assert client.get("/api/products").status_code == 429
+        assert client.get("/api/v1/categories").status_code == 200
+    assert client.get("/api/v1/products").status_code == 429
 
     for _ in range(5):
-        assert client.get("/api/admin/products", headers=ADMIN_AUTH).status_code == 200
-        assert client.get("/api/admin/categories/missing", headers=ADMIN_AUTH).status_code == 404
+        assert client.get("/api/v1/admin/products", headers=ADMIN_AUTH).status_code == 200
+        assert client.get("/api/v1/admin/categories/missing", headers=ADMIN_AUTH).status_code == 404
 
 
 def test_limits_are_counted_per_ip(proxied_client: TestClient) -> None:

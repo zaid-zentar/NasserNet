@@ -24,7 +24,7 @@ class Category(ApiModel):
 
 
 class CategoryCreate(ApiModel):
-    """``POST /api/admin/categories``. ``id`` is assigned by Firestore."""
+    """``POST /api/v1/admin/categories``. ``id`` is assigned by Firestore."""
 
     slug: OptionalSlug = Field(
         default=None, description="Leave empty to generate one from the French name."
@@ -35,7 +35,7 @@ class CategoryCreate(ApiModel):
 
 
 class CategoryUpdate(PartialUpdateModel):
-    """``PATCH /api/admin/categories/{id}``. Only the fields sent are changed."""
+    """``PATCH /api/v1/admin/categories/{id}``. Only the fields sent are changed."""
 
     slug: str | None = Field(default=None, min_length=1, max_length=80, pattern=SLUG_PATTERN)
     name: NameInput | None = None

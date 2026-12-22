@@ -31,7 +31,7 @@ class Review(ApiModel):
 
 
 class ReviewCreate(ApiModel):
-    """``POST /api/products/{id}/reviews`` body.
+    """``POST /api/v1/products/{id}/reviews`` body.
 
     Unknown fields (photos, a phone number, ...) are ignored rather than rejected.
     """
@@ -48,7 +48,7 @@ class ReviewCreate(ApiModel):
 
 
 class ReviewSubmitted(ApiModel):
-    """``POST /api/products/{id}/reviews`` response."""
+    """``POST /api/v1/products/{id}/reviews`` response."""
 
     status: Literal["pending"] = "pending"
     message_key: str = Field(
@@ -76,7 +76,7 @@ class RatingSummary(ApiModel):
 
 
 class ProductReviews(ApiModel):
-    """``GET /api/products/{id}/reviews``: one page of approved reviews, newest first."""
+    """``GET /api/v1/products/{id}/reviews``: one page of approved reviews, newest first."""
 
     items: list[PublicReview]
     next_cursor: str | None = None
@@ -84,6 +84,6 @@ class ProductReviews(ApiModel):
 
 
 class ReviewModeration(ApiModel):
-    """``PATCH /api/admin/reviews/{id}``."""
+    """``PATCH /api/v1/admin/reviews/{id}``."""
 
     status: ModerationStatus

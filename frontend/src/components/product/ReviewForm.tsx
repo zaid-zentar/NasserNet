@@ -5,13 +5,16 @@ import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/Button'
 import { Field, Input, Textarea } from '@/components/ui/Field'
-import { api } from '@/lib/api'
+import { api, errorMessage } from '@/lib/api'
 import { normalizeMoroccanPhone } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 
 const MAX_PHOTOS = 3
 const MAX_BYTES = 5 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
+/** Photos and the verified-buyer phone only where the data layer supports them. */
+const WITH_EXTRAS = api.features.reviewPhotos
 
 /**
  * Review with optional photos. The phone number is only used by the backend to
@@ -29,6 +32,8 @@ export function ReviewForm({ productId, className }: { productId: string; classN
   const [photos, setPhotos] = useState<string[]>([])
   const [uploading, setUploading] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  /** Honeypot: hidden from people; bots fill it in and the backend refuses the review. */
+  const [website, setWebsite] = useState('')
 
   const submit = useMutation({
     mutationFn: () =>
@@ -37,8 +42,8 @@ export function ReviewForm({ productId, className }: { productId: string; classN
         authorName: name.trim(),
         rating,
         comment: comment.trim(),
-        photos,
-        phone: normalizeMoroccanPhone(phone)!,
+        website,
+        ...(WITH_EXTRAS ? { photos, phone: normalizeMoroccanPhone(phone)! } : {}),
       }),
   })
 
@@ -71,11 +76,11 @@ export function ReviewForm({ productId, className }: { productId: string; classN
     e.preventDefault()
     const next: Record<string, string> = {}
     if (name.trim().length < 2) next.name = t('reviewForm.errors.name')
-    if (!normalizeMoroccanPhone(phone)) next.phone = t('checkout.errors.phone')
+    if (WITH_EXTRAS && !normalizeMoroccanPhone(phone)) next.phone = t('checkout.errors.phone')
     if (rating < 1) next.rating = t('reviewForm.errors.rating')
     if (comment.trim().length < 10) next.comment = t('reviewForm.errors.comment')
     setErrors(next)
-    if (Object.keys(next).length === 0) submit.mutate()
+    if (Object.keys(next).length === 0 && !submit.isPending) submit.mutate()
   }
 
   if (submit.isSuccess)
@@ -93,7 +98,25 @@ export function ReviewForm({ productId, className }: { productId: string; classN
     )
 
   return (
-    <form onSubmit={onSubmit} noValidate className={cn('flex flex-col gap-4', className)}>
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      data-testid="review-form"
+      className={cn('flex flex-col gap-4', className)}
+    >
+      <div aria-hidden="true" className="sr-only">
+        <label>
+          Website
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </label>
+      </div>
       <h3 className="font-display text-h3">{t('reviewForm.title')}</h3>
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">{t('reviewForm.rating')}</legend>
@@ -132,7 +155,7 @@ export function ReviewForm({ productId, className }: { productId: string; classN
           </p>
         )}
       </fieldset>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={cn('grid gap-4', WITH_EXTRAS && 'sm:grid-cols-2')}>
         <Field label={t('reviewForm.name')} error={errors.name}>
           {(p) => (
             <Input
@@ -145,20 +168,22 @@ export function ReviewForm({ productId, className }: { productId: string; classN
             />
           )}
         </Field>
-        <Field label={t('checkout.phone')} hint={t('reviewForm.phoneHint')} error={errors.phone}>
-          {(p) => (
-            <Input
-              {...p}
-              className="h-12"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              dir="ltr"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
-          )}
-        </Field>
+        {WITH_EXTRAS && (
+          <Field label={t('checkout.phone')} hint={t('reviewForm.phoneHint')} error={errors.phone}>
+            {(p) => (
+              <Input
+                {...p}
+                className="h-12"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                dir="ltr"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            )}
+          </Field>
+        )}
       </div>
       <Field label={t('reviewForm.comment')} error={errors.comment}>
         {(p) => (
@@ -171,52 +196,54 @@ export function ReviewForm({ productId, className }: { productId: string; classN
           />
         )}
       </Field>
-      <div>
-        <p className="text-sm font-semibold">{t('reviewForm.photos')}</p>
-        <p className="text-caption text-muted">{t('reviewForm.photosHint')}</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {photos.map((url, i) => (
-            <div key={url} className="relative size-20 overflow-hidden rounded-xl bg-paper-2">
-              <img src={url} alt="" className="size-full object-cover" />
+      {WITH_EXTRAS && (
+        <div>
+          <p className="text-sm font-semibold">{t('reviewForm.photos')}</p>
+          <p className="text-caption text-muted">{t('reviewForm.photosHint')}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {photos.map((url, i) => (
+              <div key={url} className="relative size-20 overflow-hidden rounded-xl bg-paper-2">
+                <img src={url} alt="" className="size-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => setPhotos((p) => p.filter((x) => x !== url))}
+                  aria-label={t('reviewForm.removePhoto', { n: i + 1 })}
+                  className="absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-ink/80 text-paper"
+                >
+                  <X className="size-3.5" aria-hidden />
+                </button>
+              </div>
+            ))}
+            {photos.length < MAX_PHOTOS && (
               <button
                 type="button"
-                onClick={() => setPhotos((p) => p.filter((x) => x !== url))}
-                aria-label={t('reviewForm.removePhoto', { n: i + 1 })}
-                className="absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-ink/80 text-paper"
+                onClick={() => fileInput.current?.click()}
+                disabled={uploading}
+                className="grid size-20 place-items-center rounded-xl border border-dashed border-line-strong text-muted transition-colors hover:border-ink hover:text-ink disabled:opacity-60"
               >
-                <X className="size-3.5" aria-hidden />
+                <span className="flex flex-col items-center gap-1 text-caption">
+                  <Camera className="size-5" strokeWidth={1.5} aria-hidden />
+                  {uploading ? t('admin.form.uploading') : t('reviewForm.addPhoto')}
+                </span>
               </button>
-            </div>
-          ))}
-          {photos.length < MAX_PHOTOS && (
-            <button
-              type="button"
-              onClick={() => fileInput.current?.click()}
-              disabled={uploading}
-              className="grid size-20 place-items-center rounded-xl border border-dashed border-line-strong text-muted transition-colors hover:border-ink hover:text-ink disabled:opacity-60"
-            >
-              <span className="flex flex-col items-center gap-1 text-caption">
-                <Camera className="size-5" strokeWidth={1.5} aria-hidden />
-                {uploading ? t('admin.form.uploading') : t('reviewForm.addPhoto')}
-              </span>
-            </button>
-          )}
-          <input
-            ref={fileInput}
-            type="file"
-            accept={TYPES.join(',')}
-            multiple
-            className="sr-only"
-            tabIndex={-1}
-            aria-hidden
-            onChange={(e) => void onFiles(e.target.files)}
-          />
+            )}
+            <input
+              ref={fileInput}
+              type="file"
+              accept={TYPES.join(',')}
+              multiple
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden
+              onChange={(e) => void onFiles(e.target.files)}
+            />
+          </div>
+          {errors.photos && <p className="mt-1 text-caption text-danger">{errors.photos}</p>}
         </div>
-        {errors.photos && <p className="mt-1 text-caption text-danger">{errors.photos}</p>}
-      </div>
+      )}
       {submit.isError && (
         <p role="alert" className="text-sm font-semibold text-danger">
-          {t('reviewForm.errors.failed')}
+          {errorMessage(t, submit.error)}
         </p>
       )}
       <Button

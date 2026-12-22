@@ -106,6 +106,14 @@ class OrderRepository(Protocol):
 
     def has_orders_for_product(self, product_id: str) -> bool: ...
 
+    def count_created_after(self, since: datetime) -> int:
+        """Orders with ``createdAt > since`` (an aggregation: no document reads)."""
+        ...
+
+    def latest_created_after(self, since: datetime, limit: int) -> list[Order]:
+        """At most ``limit`` orders with ``createdAt > since``, newest first."""
+        ...
+
 
 def order_from_snapshot(snapshot: DocumentSnapshot) -> Order:
     return Order.model_validate({**(snapshot.to_dict() or {}), "id": snapshot.id})
@@ -247,3 +255,18 @@ class FirestoreOrderRepository:
             filter=FieldFilter("productIds", "array_contains", product_id)
         ).limit(1)
         return any(True for _ in query.stream())
+
+    def count_created_after(self, since: datetime) -> int:
+        """A count aggregation on the automatic ``createdAt`` index: billed as one read
+        per 1,000 matches, so polling it every few seconds stays cheap."""
+        query = self._collection.where(filter=FieldFilter("createdAt", ">", since))
+        results = query.count(alias="n").get()
+        return int(results[0][0].value) if results and results[0] else 0
+
+    def latest_created_after(self, since: datetime, limit: int) -> list[Order]:
+        query = (
+            self._collection.where(filter=FieldFilter("createdAt", ">", since))
+            .order_by("createdAt", direction=Query.DESCENDING)
+            .limit(limit)
+        )
+        return [order_from_snapshot(s) for s in query.stream()]

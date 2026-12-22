@@ -1,4 +1,4 @@
-"""HTTP tests for the public storefront API under /api, with in-memory repositories."""
+"""HTTP tests for the public storefront API under /api/v1, with in-memory repositories."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def _ids(response: Any) -> list[str]:
 INTERNAL_PRODUCT_FIELDS = {"views", "clicks"}
 
 
-# --- GET /api/products --------------------------------------------------------
+# --- GET /api/v1/products --------------------------------------------------------
 
 
 def test_list_products_pages_with_cursor(
@@ -86,13 +86,13 @@ def test_list_products_pages_with_cursor(
         _add(products, f"p_{i}", createdAt=BASE_TIME + timedelta(days=i))
     _add(products, "hidden", isActive=False, createdAt=BASE_TIME + timedelta(days=9))
 
-    first = client.get("/api/products", params={"limit": 2})
+    first = client.get("/api/v1/products", params={"limit": 2})
     assert first.status_code == 200
     assert _ids(first) == ["p_2", "p_1"]
     cursor = first.json()["nextCursor"]
     assert isinstance(cursor, str)
 
-    rest = client.get("/api/products", params={"limit": 2, "cursor": cursor})
+    rest = client.get("/api/v1/products", params={"limit": 2, "cursor": cursor})
     assert _ids(rest) == ["p_0"]
     assert rest.json()["nextCursor"] is None
 
@@ -115,14 +115,14 @@ def test_list_products_filters_sort_and_search(
         "in_stock": "true",
         "sort": "price_desc",
     }
-    assert _ids(client.get("/api/products", params=params)) == ["buds", "buds_2"]
+    assert _ids(client.get("/api/v1/products", params=params)) == ["buds", "buds_2"]
 
-    assert _ids(client.get("/api/products", params={**params, "on_sale": "true"})) == ["buds"]
-    on_sale = client.get("/api/products", params={"on_sale": "true", "sort": "discount"})
+    assert _ids(client.get("/api/v1/products", params={**params, "on_sale": "true"})) == ["buds"]
+    on_sale = client.get("/api/v1/products", params={"on_sale": "true", "sort": "discount"})
     assert _ids(on_sale) == ["buds", "cable"]
-    out_of_stock = client.get("/api/products", params={"in_stock": "false"})
+    out_of_stock = client.get("/api/v1/products", params={"in_stock": "false"})
     assert _ids(out_of_stock) == ["cable"]
-    assert _ids(client.get("/api/products", params={"q": "ecouteurs", "lang": "en"})) == []
+    assert _ids(client.get("/api/v1/products", params={"q": "ecouteurs", "lang": "en"})) == []
 
 
 def test_list_products_sends_cache_control_and_hides_internal_fields(
@@ -130,7 +130,7 @@ def test_list_products_sends_cache_control_and_hides_internal_fields(
 ) -> None:
     _add(products, "p", views=1000, clicks=50)
 
-    response = client.get("/api/products")
+    response = client.get("/api/v1/products")
 
     assert response.headers["cache-control"] == PUBLIC_CACHE_CONTROL
     assert "s-maxage=" in PUBLIC_CACHE_CONTROL
@@ -158,7 +158,7 @@ def test_list_products_sends_cache_control_and_hides_internal_fields(
 def test_list_products_rejects_bad_queries(
     client: TestClient, params: dict[str, Any], status: int, code: str
 ) -> None:
-    response = client.get("/api/products", params=params)
+    response = client.get("/api/v1/products", params=params)
 
     assert response.status_code == status
     assert response.json()["error"]["code"] == code
@@ -171,9 +171,9 @@ def test_cursor_from_another_sort_is_rejected(
 ) -> None:
     _add(products, "a")
     _add(products, "b")
-    cursor = client.get("/api/products", params={"limit": 1}).json()["nextCursor"]
+    cursor = client.get("/api/v1/products", params={"limit": 1}).json()["nextCursor"]
 
-    response = client.get("/api/products", params={"cursor": cursor, "sort": "price_asc"})
+    response = client.get("/api/v1/products", params={"cursor": cursor, "sort": "price_asc"})
 
     assert response.status_code == 400
 
@@ -181,10 +181,10 @@ def test_cursor_from_another_sort_is_rejected(
 def test_blank_search_is_ignored(client: TestClient, products: FakeProductRepository) -> None:
     _add(products, "a")
 
-    assert _ids(client.get("/api/products", params={"q": "   "})) == ["a"]
+    assert _ids(client.get("/api/v1/products", params={"q": "   "})) == ["a"]
 
 
-# --- GET /api/products/{slug} ---------------------------------------------------
+# --- GET /api/v1/products/{slug} ---------------------------------------------------
 
 
 def test_product_detail_with_related(client: TestClient, products: FakeProductRepository) -> None:
@@ -193,7 +193,7 @@ def test_product_detail_with_related(client: TestClient, products: FakeProductRe
     _add(products, "elsewhere", categoryId="cat_2")
     _add(products, "hidden", categoryId="cat_1", isActive=False)
 
-    response = client.get("/api/products/main")
+    response = client.get("/api/v1/products/main")
 
     assert response.status_code == 200
     assert response.headers["cache-control"] == PUBLIC_CACHE_CONTROL
@@ -210,29 +210,29 @@ def test_inactive_or_unknown_product_is_404(
 ) -> None:
     _add(products, "hidden", isActive=False)
 
-    response = client.get(f"/api/products/{slug}")
+    response = client.get(f"/api/v1/products/{slug}")
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "not_found"
     assert "cache-control" not in response.headers
 
 
-# --- GET /api/categories --------------------------------------------------------
+# --- GET /api/v1/categories --------------------------------------------------------
 
 
 def test_categories_in_display_order_with_cache_control(client: TestClient) -> None:
-    response = client.get("/api/categories")
+    response = client.get("/api/v1/categories")
 
     assert response.status_code == 200
     assert [c["slug"] for c in response.json()] == ["fashion", "electronics"]
     assert response.headers["cache-control"] == PUBLIC_CACHE_CONTROL
 
 
-# --- GET /api/settings/public ---------------------------------------------------
+# --- GET /api/v1/settings/public ---------------------------------------------------
 
 
 def test_public_settings(client: TestClient) -> None:
-    response = client.get("/api/settings/public")
+    response = client.get("/api/v1/settings/public")
 
     assert response.status_code == 200
     assert response.headers["cache-control"] == PUBLIC_CACHE_CONTROL
@@ -260,7 +260,7 @@ def test_missing_settings_document_is_503(
 ) -> None:
     store_settings.data = None
 
-    response = client.get("/api/settings/public")
+    response = client.get("/api/v1/settings/public")
 
     # 503 makes the storefront fall back to its built-in defaults.
     assert response.status_code == 503
@@ -300,9 +300,11 @@ def test_no_public_route_schema_mentions_internal_fields(client: TestClient) -> 
     public_paths = [
         p
         for p, item in schema["paths"].items()
-        if p.startswith("/api/") and "/admin" not in p and "get" in item
+        if p.startswith("/api/v1/") and "/admin" not in p and "get" in item
     ]
-    assert {"/api/products", "/api/products/{slug}", "/api/settings/public"} <= set(public_paths)
+    assert {"/api/v1/products", "/api/v1/products/{slug}", "/api/v1/settings/public"} <= set(
+        public_paths
+    )
     for path in public_paths:
         ok = schema["paths"][path]["get"]["responses"]["200"]["content"]["application/json"]
         exposed = properties(ok["schema"], set())

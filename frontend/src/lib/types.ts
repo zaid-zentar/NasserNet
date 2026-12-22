@@ -49,8 +49,9 @@ export interface Product {
   variants: ProductVariant[]
   isActive: boolean
   isFeatured: boolean
-  views: number
-  clicks: number
+  /** Internal counters: only admin responses carry them. */
+  views?: number
+  clicks?: number
   soldCount: number
   ratingAvg: number
   ratingCount: number
@@ -181,15 +182,21 @@ export interface Review {
   createdAt: string
 }
 
-/** Body of `POST /reviews`. Reviews start as pending until an admin approves them. */
+/**
+ * Body of `POST /products/{productId}/reviews`. Reviews start as pending until
+ * an admin approves them.
+ */
 export interface ReviewCreate {
   productId: string
   authorName: string
   rating: number
   comment: string
-  photos: string[]
+  /** Only where the data layer supports review photos (`api.features.reviewPhotos`). */
+  photos?: string[]
   /** Used only to check for a delivered order (verified buyer); never shown. */
-  phone: string
+  phone?: string
+  /** Honeypot: a hidden field people never fill in. */
+  website?: string
 }
 
 export type EventType =
@@ -246,6 +253,7 @@ export type ProductSort = 'newest' | 'price_asc' | 'price_desc' | 'best_selling'
  * counters and the timestamps. `priceAfter` must be <= `priceBefore`.
  */
 export interface ProductCreate {
+  /** Empty: the backend generates one from the French title. */
   slug: string
   title: LocalizedText
   description: LocalizedText

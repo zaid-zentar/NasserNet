@@ -28,7 +28,7 @@ class EventInput(ApiModel):
 
 
 class EventBatch(ApiModel):
-    """``POST /api/events``. Sent only after the visitor accepted analytics cookies;
+    """``POST /api/v1/events``. Sent only after the visitor accepted analytics cookies;
     the anonymous ``sessionId`` is required."""
 
     session_id: str = Field(pattern=SESSION_ID_PATTERN)
