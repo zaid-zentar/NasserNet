@@ -13,6 +13,10 @@
 
 - Rate-limit counters live in memory. With several API instances each one counts
   separately, until `RATE_LIMIT_STORAGE_URI` points to Redis.
+- While Firestore is unreachable, API requests keep retrying for more than 50 seconds
+  before they fail. Shoppers see a translated error after 15 seconds, when the site stops
+  waiting, and `/ready` answers 503 within seconds. A long outage could still use up the
+  API's workers.
 - The contact form and review photos stay hidden with the real API: there is no admin
   screen for messages, and anonymous uploads would invite abuse. The contact page offers
   WhatsApp instead.

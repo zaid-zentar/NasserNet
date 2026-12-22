@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import json
+import threading
 from collections.abc import Iterator
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from google.auth.credentials import AnonymousCredentials
+from google.cloud import firestore
 
 from app.core import firebase as firebase_module
 from app.core.config import Settings
@@ -147,3 +150,28 @@ def test_unrelated_firebase_initialization_error_is_not_swallowed(
 
     with pytest.raises(ValueError, match="invalid credential options"):
         firebase_module.get_app()
+
+
+def test_ping_gives_up_quickly_when_firestore_is_unreachable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The real client library, on a closed port: its own retries must not keep /ready waiting."""
+    monkeypatch.setenv("FIRESTORE_EMULATOR_HOST", "127.0.0.1:1")
+    firebase_module._db = firestore.Client(
+        project=firebase_module.EMULATOR_PROJECT_ID, credentials=AnonymousCredentials()
+    )
+    errors: list[Exception] = []
+
+    def ping() -> None:
+        try:
+            firebase_module.ping_firestore(timeout=1.0)
+        except Exception as exc:
+            errors.append(exc)
+
+    # In a daemon thread, so a regression fails here instead of blocking the suite.
+    thread = threading.Thread(target=ping, daemon=True)
+    thread.start()
+    thread.join(timeout=15)
+
+    assert not thread.is_alive(), "still retrying after 15 seconds"
+    assert len(errors) == 1

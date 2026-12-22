@@ -143,4 +143,5 @@ def ping_firestore(timeout: float = READY_TIMEOUT_SECONDS) -> None:
     Billed as one read, so ``/ready`` caches its answer for a few seconds and
     platform health checks should use ``/health`` instead.
     """
-    get_db().collection("settings").document("store").get(timeout=timeout)
+    # Without retry=None the client library retries for minutes and ignores ``timeout``.
+    get_db().collection("settings").document("store").get(retry=None, timeout=timeout)
