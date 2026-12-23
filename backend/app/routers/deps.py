@@ -24,6 +24,7 @@ from app.repositories import (
     SettingsRepository,
 )
 from app.repositories.analytics import AnalyticsRepository, FirestoreAnalyticsRepository
+from app.repositories.blacklist import BlacklistRepository, FirestoreBlacklistRepository
 from app.services import (
     CatalogService,
     CategoryService,
@@ -35,6 +36,7 @@ from app.services import (
     build_notifier,
 )
 from app.services.analytics import EventService
+from app.services.blacklist import BlacklistService
 from app.services.dashboard import DashboardService
 from app.services.uploads import CloudinarySigner, build_signer
 
@@ -102,6 +104,16 @@ def get_event_service(
     return EventService(analytics)
 
 
+def get_blacklist_repository() -> BlacklistRepository:
+    return FirestoreBlacklistRepository(get_db())
+
+
+def get_blacklist_service(
+    entries: Annotated[BlacklistRepository, Depends(get_blacklist_repository)],
+) -> BlacklistService:
+    return BlacklistService(entries)
+
+
 def get_dashboard_service(
     analytics: Annotated[AnalyticsRepository, Depends(get_analytics_repository)],
     products: Annotated[ProductRepository, Depends(get_product_repository)],
@@ -156,3 +168,4 @@ UploadSignerDep = Annotated[CloudinarySigner, Depends(get_upload_signer)]
 ReviewServiceDep = Annotated[ReviewService, Depends(get_review_service)]
 EventServiceDep = Annotated[EventService, Depends(get_event_service)]
 DashboardServiceDep = Annotated[DashboardService, Depends(get_dashboard_service)]
+BlacklistServiceDep = Annotated[BlacklistService, Depends(get_blacklist_service)]

@@ -20,8 +20,8 @@ from app.repositories import (
     ProductQuery,
     ProductSort,
 )
+from app.repositories import firestore as firestore_module
 from app.repositories import orders as orders_module
-from app.repositories import reviews as reviews_module
 from tests.fakes import category_data, product_data, settings_data
 
 
@@ -246,7 +246,7 @@ class _OrdersDb:
     def collection(self, name: str) -> FakeCollection:
         return self.collections.setdefault(name, FakeCollection([], {}))
 
-    def transaction(self) -> MagicMock:
+    def transaction(self, max_attempts: int = 5) -> MagicMock:
         return self.transaction_obj
 
     def get_all(self, refs: list[Any], transaction: Any = None) -> list[MagicMock]:
@@ -257,8 +257,7 @@ class _OrdersDb:
 @pytest.fixture
 def run_transactions_inline(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace Firestore's @transactional (which needs a server) with a direct call."""
-    monkeypatch.setattr(orders_module, "transactional", lambda fn: fn)
-    monkeypatch.setattr(reviews_module, "transactional", lambda fn: fn)
+    monkeypatch.setattr(firestore_module, "transactional", lambda fn: fn)
 
 
 def test_order_transaction_reads_in_the_transaction_and_writes_at_the_end(
@@ -407,7 +406,6 @@ def test_event_transaction_reads_markers_and_buffers_increments(
 ) -> None:
     from app.repositories import analytics as analytics_module
 
-    monkeypatch.setattr(analytics_module, "transactional", lambda fn: fn)
     seen_at = datetime(2026, 12, 21, tzinfo=UTC)
     db = _OrdersDb({"eventDedupe": FakeCollection([], {"k1": {"at": seen_at}})})
     repo = analytics_module.FirestoreAnalyticsRepository(db)  # type: ignore[arg-type]

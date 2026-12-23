@@ -6,3 +6,9 @@ pytest-asyncio==1.5.0
 pytest-cov==7.0.0
 httpx2==2.18.1
 ruff==0.17.7
+
+# Windows only: Smart App Control blocks the native file of newer grpcio builds
+# ("An Application Control policy has blocked this file"). Servers and CI run Linux
+# and are not affected. Drop these two lines once a newer build is accepted.
+grpcio==1.74.0; sys_platform == "win32"
+grpcio-status==1.74.0; sys_platform == "win32"

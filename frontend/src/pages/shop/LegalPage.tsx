@@ -2,8 +2,10 @@ import { useTranslation } from 'react-i18next'
 
 import { Container } from '@/components/ui/Container'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
+import { useSettings } from '@/hooks/queries'
 import { useLang } from '@/hooks/useLang'
 import { formatDate } from '@/lib/formatters'
+import type { BusinessInfo } from '@/lib/types'
 
 import { Breadcrumbs } from './Breadcrumbs'
 
@@ -12,6 +14,11 @@ const UPDATED = '2026-12-01T00:00:00Z'
 export default function LegalPage({ doc }: { doc: 'privacy' | 'terms' | 'returns' }) {
   const { t } = useTranslation()
   const lang = useLang()
+  const { data: settings } = useSettings()
+  const business = settings?.business
+  const seller = (['legalName', 'address', 'ice', 'rc', 'email'] as (keyof BusinessInfo)[]).filter(
+    (k) => business?.[k],
+  )
   const title = t(`legal.${doc}.title`)
   useDocumentMeta(title)
   const sections = t(`legal.${doc}.sections`, { returnObjects: true }) as unknown as {
@@ -52,6 +59,19 @@ export default function LegalPage({ doc }: { doc: 'privacy' | 'terms' | 'returns
               <p className="mt-2 text-lg leading-relaxed text-ink-2">{s.p}</p>
             </section>
           ))}
+          {business && seller.length > 0 && (
+            <section className="mt-8 scroll-mt-40" data-testid="seller">
+              <h2 className="font-display text-h3">{t('business.title')}</h2>
+              <dl className="mt-2 text-lg leading-relaxed text-ink-2">
+                {seller.map((k) => (
+                  <div key={k} className="flex flex-wrap gap-x-2">
+                    <dt className="text-muted">{t(`business.${k}`)}</dt>
+                    <dd dir="auto">{business[k]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
         </article>
       </div>
     </Container>

@@ -11,7 +11,6 @@ import { Img } from '@/components/ui/Img'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { ErrorState } from '@/components/ui/States'
 import { useCategories, useProducts } from '@/hooks/queries'
-import { useMidnightCountdown } from '@/hooks/useCountdown'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { pick } from '@/lib/formatters'
@@ -109,32 +108,6 @@ function CategoryWall() {
   )
 }
 
-function Countdown() {
-  const { t } = useTranslation()
-  const { h, m, s } = useMidnightCountdown()
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const cells = [
-    [pad(h), t('time.hours')],
-    [pad(m), t('time.minutes')],
-    [pad(s), t('time.seconds')],
-  ] as const
-  return (
-    <div className="flex items-center gap-1.5" dir="ltr">
-      <span className="sr-only">
-        {t('home.flashEnds')} {h}:{pad(m)}:{pad(s)}
-      </span>
-      {cells.map(([v, label], i) => (
-        <span key={label} className="flex items-center gap-1.5" aria-hidden>
-          {i > 0 && <span className="text-subtle">:</span>}
-          <span className="tabular grid h-10 min-w-11 place-items-center rounded-xl bg-surface px-2 text-lg font-medium text-ink shadow-xs">
-            {v}
-          </span>
-        </span>
-      ))}
-    </div>
-  )
-}
-
 function DailyDeals() {
   const { t } = useTranslation()
   const { data, isLoading, isError, refetch } = useProducts({
@@ -152,11 +125,8 @@ function DailyDeals() {
             <h2 id="flash-title" className="font-display text-h2 text-ink">
               {t('home.flashDeals')}
             </h2>
-            <p className="mt-3 text-ink-2">{t('home.flashHint')}</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="text-sm text-muted">{t('home.flashEnds')}</span>
-            <Countdown />
             <Link to="/shop?sale=1" className="text-link ms-2 text-sm sm:text-base">
               {t('common.viewAll')}
             </Link>
@@ -174,11 +144,16 @@ function DailyDeals() {
 
 function BestSellers() {
   const { t } = useTranslation()
-  const { data, isLoading, isError, refetch } = useProducts({ sort: 'best_selling', pageSize: 10 })
+  const { data, isLoading, isError, refetch } = useProducts({
+    sort: 'best_selling',
+    featuredFirst: true,
+    pageSize: 10,
+  })
+  const title = data?.items.some((p) => p.isFeatured) ? 'home.ourSelection' : 'home.bestSellers'
   return (
     <section aria-labelledby="best-title">
       <Container>
-        <Head id="best-title" title={t('home.bestSellers')} to="/shop?sort=best_selling" />
+        <Head id="best-title" title={t(title)} to="/shop?sort=best_selling" />
         {isError ? (
           <ErrorState onRetry={() => void refetch()} />
         ) : (
@@ -201,19 +176,22 @@ function Stories() {
     text: string
     cta: string
   }[]
-  const items = [
-    { to: '/category/beauty', image: 'local:photos/banner-beauty', frame: 'aspect-[4/3]' },
+  const { data: categories } = useCategories()
+  const stories = [
+    { slug: 'beauty', image: 'local:photos/banner-beauty', frame: 'aspect-[4/3]' },
     {
-      to: '/category/bags',
+      slug: 'bags',
       image: 'local:photos/banner-bags',
       frame: 'aspect-[4/3] md:aspect-[5/6]',
     },
   ]
+  // The pictures sell two given categories: without both, they would lead nowhere.
+  if (categories && !stories.every((s) => categories.some((c) => c.slug === s.slug))) return null
   return (
     <section>
       <Container className="grid items-end gap-x-8 gap-y-14 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-12">
-        {items.map((b, i) => (
-          <Link key={b.to} to={b.to} className="group block">
+        {stories.map((b, i) => (
+          <Link key={b.slug} to={`/category/${b.slug}`} className="group block">
             <Img
               src={b.image}
               alt=""

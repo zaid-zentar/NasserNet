@@ -24,6 +24,7 @@ import { EmptyState, ErrorState } from '@/components/ui/States'
 import { useCategories, useProduct, useSettings } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
+import { track } from '@/lib/analytics'
 import { api, ApiError } from '@/lib/api'
 import { formatNumber, formatPrice, pick } from '@/lib/formatters'
 import type { Product, ProductVariant } from '@/lib/types'
@@ -157,7 +158,9 @@ export default function ProductPage() {
   useDocumentMeta(name, product ? pick(product.description, lang) : undefined)
 
   useEffect(() => {
-    if (product?.id) recentlyViewed.add(product.id)
+    if (!product?.id) return
+    recentlyViewed.add(product.id)
+    track('product_view', product.id)
   }, [product?.id])
 
   const [shownSlug, setShownSlug] = useState(slug)

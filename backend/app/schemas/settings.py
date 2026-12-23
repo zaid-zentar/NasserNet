@@ -17,6 +17,16 @@ class SocialLinks(ApiModel):
     youtube: str | None = None
 
 
+class BusinessInfo(ApiModel):
+    """Who sells: shown on the contact and legal pages. Empty text hides a line."""
+
+    legal_name: str = ""
+    email: str = ""
+    address: str = ""
+    ice: str = Field(default="", description="Identifiant commun de l'entreprise, 15 digits.")
+    rc: str = Field(default="", description="Trade register number and city.")
+
+
 class Settings(ApiModel):
     """Store settings stored in the single document ``settings/store``."""
 
@@ -31,10 +41,11 @@ class Settings(ApiModel):
         description="Announcement banner text per language; empty strings hide the banner."
     )
     social_links: SocialLinks
+    business: BusinessInfo = Field(default_factory=BusinessInfo)
 
 
 class PublicSettings(ApiModel):
-    """``GET /api/settings/public``: what the storefront needs from ``settings/store``.
+    """``GET /api/v1/settings/public``: what the storefront needs from ``settings/store``.
 
     Built field by field from :class:`Settings`, so a private setting added there
     later is never served here by accident.
@@ -49,6 +60,7 @@ class PublicSettings(ApiModel):
     )
     announcement_banner: LocalizedText
     social_links: SocialLinks
+    business: BusinessInfo
 
 
 class SocialLinksInput(ApiModel):
@@ -66,8 +78,16 @@ class BannerInput(ApiModel):
     en: TrimmedStr = Field(default="", max_length=200)
 
 
+class BusinessInput(ApiModel):
+    legal_name: TrimmedStr = Field(default="", max_length=120)
+    email: TrimmedStr = Field(default="", max_length=120, pattern=r"^$|^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    address: TrimmedStr = Field(default="", max_length=250)
+    ice: TrimmedStr = Field(default="", pattern=r"^$|^[0-9]{15}$")
+    rc: TrimmedStr = Field(default="", max_length=60)
+
+
 class SettingsUpdate(ApiModel):
-    """``PUT /api/admin/settings``: the whole ``settings/store`` document."""
+    """``PUT /api/v1/admin/settings``: the whole ``settings/store`` document."""
 
     store_name: TrimmedStr = Field(min_length=1, max_length=80)
     whatsapp_number: Annotated[TrimmedStr, AfterValidator(normalize_whatsapp_number)] = Field(
@@ -77,3 +97,4 @@ class SettingsUpdate(ApiModel):
     free_delivery_threshold: int = Field(ge=0, le=1_000_000)
     announcement_banner: BannerInput = Field(default_factory=BannerInput)
     social_links: SocialLinksInput = Field(default_factory=SocialLinksInput)
+    business: BusinessInput = Field(default_factory=BusinessInput)

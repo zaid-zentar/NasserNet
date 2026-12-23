@@ -125,12 +125,13 @@ class DashboardService:
         status_counts: dict[str, int] = totals.get("statusCounts", {})
         orders = sum(int(n) for n in status_counts.values())
         cancelled = int(status_counts.get("cancelled", 0))
+        kept = orders - cancelled - int(status_counts.get("returned", 0))
         revenue = int(totals.get("revenue", 0))
         sessions = int(totals.get("viewSessions", 0))
         kpis = DashboardKpis(
             orders=orders,
             revenue=revenue,
-            average_order_value=round(revenue / (orders - cancelled)) if orders > cancelled else 0,
+            average_order_value=round(revenue / kept) if kept > 0 else 0,
             new_orders_waiting=self._analytics.count_orders_with_status("new"),
             conversion_rate=_rate(orders, sessions),
             cancellation_rate=_rate(cancelled, orders),

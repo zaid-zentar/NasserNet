@@ -8,6 +8,7 @@ import {
   ShoppingCart,
   Truck,
 } from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
 import { useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -25,13 +26,14 @@ import { Panel } from '@/components/admin/Panel'
 import { StatusBadge } from '@/components/admin/StatusBadge'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { ErrorState } from '@/components/ui/States'
-import { useAdminOrders } from '@/hooks/adminQueries'
+import { useAdminOrders, useDashboardInsights } from '@/hooks/adminQueries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
+import { api } from '@/lib/api'
 import { computeCodStats, computeDashboard, type Outcome } from '@/lib/codStats'
 import { formatDate, formatNumber, formatPrice, pick } from '@/lib/formatters'
 import { ORDER_STATUSES } from '@/lib/orderStatus'
-import type { Language } from '@/lib/types'
+import type { Language, Recommendation } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 /** Recharts writes colours as SVG attributes, which do not resolve var(); read the token instead. */
@@ -174,9 +176,131 @@ function OutcomeTable({
   )
 }
 
+/** Rates in recommendation texts are shown as percentages. */
+function recommendationParams(r: Recommendation, lang: Language) {
+  return Object.fromEntries(
+    Object.entries(r.params).map(([k, v]) => [
+      k,
+      typeof v === 'number' ? (/Rate$/.test(k) ? percent(v, lang) : formatNumber(v, lang)) : v,
+    ]),
+  )
+}
+
+const SEVERITY_DOT = { high: 'bg-sale-600', medium: 'bg-saffron-500', low: 'bg-muted' }
+
+/** What the backend's rules found, low stock and store traffic, last 30 days. */
+function Insights() {
+  const { t } = useTranslation()
+  const lang = useLang()
+  const { data, isError, error, refetch } = useDashboardInsights()
+  const named = !!data?.recommendations.some((r) => r.productId)
+  const products = useQuery({
+    queryKey: ['admin', 'products', '', ''],
+    queryFn: () => api.admin.products({}),
+    enabled: named,
+  })
+  if (isError)
+    return (
+      <Panel title={t('admin.dashboard.toReview')}>
+        <ErrorState error={error} onRetry={() => void refetch()} />
+      </Panel>
+    )
+  const nameOf = (id: string) => {
+    const p = products.data?.find((x) => x.id === id)
+    return p ? pick(p.title, lang) : undefined
+  }
+  const loading = Array.from({ length: 3 }, (_, i) => (
+    <li key={i}>
+      <Skeleton className="h-6" />
+    </li>
+  ))
+  return (
+    <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <Panel title={t('admin.dashboard.toReview')}>
+        <ul className="flex flex-col gap-3" data-testid="recommendations">
+          {!data && loading}
+          {data?.recommendations.length === 0 && (
+            <li className="text-sm text-muted">{t('admin.dashboard.nothingToReview')}</li>
+          )}
+          {data?.recommendations.slice(0, 8).map((r, i) => (
+            <li key={i} className="flex items-start gap-3 text-sm">
+              <span
+                className={cn('mt-1.5 size-2 shrink-0 rounded-full', SEVERITY_DOT[r.severity])}
+                aria-hidden
+              />
+              <span className="min-w-0">
+                {r.productId && (
+                  <Link
+                    to={`/admin/products/${r.productId}`}
+                    className="block truncate font-medium hover:underline"
+                  >
+                    {nameOf(r.productId) ?? '…'}
+                  </Link>
+                )}
+                <span className="text-ink-2">
+                  {t(`admin.${r.messageKey}`, recommendationParams(r, lang))}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+      <div className="flex flex-col gap-5">
+        <Panel title={t('admin.dashboard.lowStock')}>
+          <ul className="flex flex-col gap-3" data-testid="low-stock">
+            {!data && loading}
+            {data?.lowStock.length === 0 && (
+              <li className="text-sm text-muted">{t('admin.dashboard.stockOk')}</li>
+            )}
+            {data?.lowStock.slice(0, 6).map((p) => (
+              <li key={p.productId} className="flex items-center gap-3 text-sm">
+                <Link
+                  to={`/admin/products/${p.productId}`}
+                  className="min-w-0 flex-1 truncate font-medium hover:underline"
+                >
+                  {pick(p.title, lang)}
+                </Link>
+                <span className={cn('tabular font-semibold', p.stock === 0 && 'text-sale-700')}>
+                  {formatNumber(p.stock, lang)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+        <Panel title={t('admin.dashboard.mostViewed')}>
+          <p className="mb-3 text-caption text-muted">
+            {data
+              ? t('admin.dashboard.conversion', {
+                  rate: percent(data.kpis.conversionRate, lang),
+                  sessions: formatNumber(data.kpis.sessionsWithViews, lang),
+                })
+              : ' '}
+          </p>
+          <ol className="flex flex-col gap-3">
+            {!data && loading}
+            {data?.mostViewed.length === 0 && (
+              <li className="text-sm text-muted">{t('admin.dashboard.noViews')}</li>
+            )}
+            {data?.mostViewed.slice(0, 5).map((p, i) => (
+              <li key={p.productId} className="flex items-center gap-3 text-sm">
+                <span className="tabular w-4 font-semibold text-muted">{i + 1}</span>
+                <span className="min-w-0 flex-1 truncate font-medium">
+                  {p.title ? pick(p.title, lang) : '—'}
+                </span>
+                <span className="tabular text-muted">{formatNumber(p.value, lang)}</span>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+      </div>
+    </div>
+  )
+}
+
 /**
- * COD dashboard. Every figure is computed from the real orders list
- * (src/lib/codStats.ts); nothing is estimated or padded.
+ * COD dashboard. Order figures are computed from the real orders list
+ * (src/lib/codStats.ts); views, low stock and recommendations come from
+ * `GET /admin/dashboard`. Nothing is estimated or padded.
  */
 export default function DashboardPage() {
   const { t } = useTranslation()
@@ -328,6 +452,8 @@ export default function DashboardPage() {
           </ul>
         </Panel>
       </div>
+
+      <Insights />
 
       <OutcomeTable
         title={t('admin.cod.bySource')}

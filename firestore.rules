@@ -1,41 +1,13 @@
 rules_version = '2';
 
+// The browser never talks to Firestore: the storefront and the admin only use the
+// FastAPI backend, whose Admin SDK bypasses these rules. So every client read and
+// write is refused, signed in or not, admin claim or not. This also keeps hidden
+// products, internal counters, customer orders and pending reviews private.
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Default deny for every collection and subcollection. Orders, analytics
-    // events, admin data, and any future private collection are therefore
-    // unreachable directly from a browser, regardless of auth state.
     match /{document=**} {
       allow read, write: if false;
-    }
-
-    // Orders, events, and admin data are backend-only: nobody can read or
-    // write them from a client SDK, even with an admin custom claim. The
-    // FastAPI backend uses the Admin SDK, which bypasses these rules.
-    match /orders/{orderId} {
-      allow read, write: if false;
-    }
-
-    match /events/{eventId} {
-      allow read, write: if false;
-    }
-
-    match /admin/{adminId} {
-      allow read, write: if false;
-    }
-
-    // Storefront catalog: publicly readable, writable only by the backend.
-    match /products/{productId} {
-      allow read: if true;
-      allow write: if false;
-    }
-
-    // Reviews: publicly readable only once moderated to status "approved".
-    // Pending/rejected reviews stay private; every client write is denied.
-    match /reviews/{reviewId} {
-      allow read: if resource.data.status == 'approved';
-      allow write: if false;
     }
   }
 }

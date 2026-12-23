@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { captureAttribution, getAttribution } from '@/lib/attribution'
+import { captureAttribution, getAttribution, orderAttribution } from '@/lib/attribution'
+import { saveConsent } from '@/lib/consent'
 import { computeCodStats, computeDashboard, phoneHistories, riskFlags } from '@/lib/codStats'
 import { lineTotal, offerSaving, usableOffers } from '@/lib/offers'
 import { ORDER_STATUSES } from '@/lib/orderStatus'
@@ -156,6 +157,20 @@ describe('attribution', () => {
     expect(getAttribution()?.source).toBe('tiktok')
     captureAttribution(new URL('https://shop.ma/shop'))
     expect(getAttribution()?.source).toBe('tiktok')
+  })
+  it('stays off the device and out of orders until analytics cookies are accepted', () => {
+    const key = 'nn-attribution-v1'
+    captureAttribution(new URL('https://shop.ma/?utm_source=google'))
+    expect(localStorage.getItem(key)).toBeNull()
+    expect(orderAttribution()).toBeNull()
+
+    saveConsent({ analytics: true, functional: false })
+    expect(localStorage.getItem(key)).toContain('google')
+    expect(orderAttribution()?.source).toBe('google')
+
+    saveConsent({ analytics: false, functional: false })
+    expect(localStorage.getItem(key)).toBeNull()
+    expect(orderAttribution()).toBeNull()
   })
   it('expires after 30 days', () => {
     vi.useFakeTimers()

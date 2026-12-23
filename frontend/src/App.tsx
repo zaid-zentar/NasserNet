@@ -19,6 +19,7 @@ const NotFoundPage = lazy(() => import('@/pages/shop/NotFoundPage'))
 const WishlistPage = lazy(() => import('@/pages/shop/WishlistPage'))
 const LandingPage = lazy(() => import('@/pages/shop/LandingPage'))
 
+const AdminRoot = lazy(() => import('@/components/auth/AdminRoot'))
 const AdminLayout = lazy(() => import('@/layouts/AdminLayout'))
 const LoginPage = lazy(() => import('@/pages/admin/LoginPage'))
 const DashboardPage = lazy(() => import('@/pages/admin/DashboardPage'))
@@ -55,22 +56,30 @@ const routes: RouteObject[] = [
   },
   // Ad-campaign landing pages: one product, no navigation, the order form on the page.
   { path: 'lp/:slug', element: <LandingPage />, errorElement: <RouteError /> },
-  { path: 'admin/login', element: <LoginPage />, errorElement: <RouteError /> },
+  // Admin: one AuthProvider (and the Firebase chunk) for the login and every
+  // admin page; AdminLayout lets only an account with the admin claim in.
+  // There is no sign-up route: admins are created in the Firebase console.
   {
     path: 'admin',
-    element: <AdminLayout />,
+    element: <AdminRoot />,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'orders', element: <OrdersPage /> },
-      { path: 'calls', element: <CallQueuePage /> },
-      { path: 'blacklist', element: <BlacklistPage /> },
-      { path: 'products', element: <ProductsPage /> },
-      { path: 'products/new', element: <ProductFormPage /> },
-      { path: 'products/:id', element: <ProductFormPage /> },
-      { path: 'categories', element: <CategoriesPage /> },
-      { path: 'reviews', element: <ReviewsPage /> },
-      { path: 'settings', element: <SettingsPage /> },
+      { path: 'login', element: <LoginPage /> },
+      {
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <DashboardPage /> },
+          { path: 'orders', element: <OrdersPage /> },
+          { path: 'calls', element: <CallQueuePage /> },
+          { path: 'blacklist', element: <BlacklistPage /> },
+          { path: 'products', element: <ProductsPage /> },
+          { path: 'products/new', element: <ProductFormPage /> },
+          { path: 'products/:id', element: <ProductFormPage /> },
+          { path: 'categories', element: <CategoriesPage /> },
+          { path: 'reviews', element: <ReviewsPage /> },
+          { path: 'settings', element: <SettingsPage /> },
+        ],
+      },
     ],
   },
 ]

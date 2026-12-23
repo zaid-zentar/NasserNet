@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { m, useReducedMotion } from 'framer-motion'
 import { Banknote, MessageCircle, PackageX, RotateCcw, Truck } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -22,8 +22,9 @@ import { EmptyState, ErrorState } from '@/components/ui/States'
 import { useProduct, useSettings } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api, ApiError } from '@/lib/api'
-import { getAttribution } from '@/lib/attribution'
+import { analyticsSessionId } from '@/lib/analytics'
+import { api, ApiError, errorMessage } from '@/lib/api'
+import { orderAttribution } from '@/lib/attribution'
 import { CITIES } from '@/lib/cities'
 import { formatPrice, normalizeMoroccanPhone, pick } from '@/lib/formatters'
 import { lineTotal } from '@/lib/offers'
@@ -41,7 +42,10 @@ const schema = z.object({
     .refine((v) => v.split(/\s+/).length >= 2, 'fullName'),
   phone: z.string().refine((v) => normalizeMoroccanPhone(v) !== null, 'phone'),
   city: z.string().min(1, 'city'),
-  address: z.string().trim().min(8, 'address'),
+  // Same minimum as the backend (CustomerInput.address).
+  address: z.string().trim().min(10, 'address'),
+  /** Honeypot: hidden from people, only bots fill it in. */
+  website: z.string().optional(),
 })
 type FormValues = z.infer<typeof schema>
 
@@ -89,6 +93,8 @@ export default function LandingPage() {
     formState: { errors },
   } = useForm<FormValues>({ resolver: zodResolver(schema), mode: 'onTouched' })
 
+  // A second tap while the first is on its way must not place a second order.
+  const submitting = useRef(false)
   const place = useMutation({
     mutationFn: (v: FormValues) =>
       api.placeOrder({
@@ -101,8 +107,13 @@ export default function LandingPage() {
           notes: '',
         },
         lang,
-        attribution: getAttribution(),
+        attribution: orderAttribution(),
+        sessionId: analyticsSessionId(),
+        website: v.website ?? '',
       }),
+    onSettled: () => {
+      submitting.current = false
+    },
     onSuccess: (placed, v) => {
       saveReceipt({
         ...placed,
@@ -177,20 +188,17 @@ export default function LandingPage() {
   const fee = settings?.deliveryFee ?? 35
   const delivery = subtotal >= threshold ? 0 : fee
   const err = (k: keyof FormValues) => (errors[k] ? t(`checkout.errors.${k}`) : undefined)
-  const failure =
-    place.error instanceof ApiError && place.error.message === 'out_of_stock'
-      ? t('checkout.errors.stock')
-      : place.error
-        ? t('checkout.errors.failed')
-        : null
+  const failure = place.error ? errorMessage(t, place.error) : null
 
-  const submit = handleSubmit((v) => {
+  const submit = (v: FormValues) => {
     if (product.variants.length && !variant) {
       setVariantError(true)
       return
     }
+    if (submitting.current) return
+    submitting.current = true
     place.mutate(v)
-  })
+  }
 
   const toForm = () =>
     formEl?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
@@ -232,7 +240,7 @@ export default function LandingPage() {
             ) : (
               <form
                 ref={setFormEl}
-                onSubmit={submit}
+                onSubmit={(e) => void handleSubmit(submit)(e)}
                 noValidate
                 aria-labelledby="lp-order"
                 className="flex scroll-mt-4 flex-col gap-5 rounded-3xl border border-line bg-surface p-5 sm:p-7"
@@ -338,6 +346,18 @@ export default function LandingPage() {
                       />
                     )}
                   </Field>
+                  {/* Honeypot: off-screen and skipped by keyboard and screen readers. */}
+                  <div aria-hidden="true" className="sr-only">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        {...register('website')}
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 <dl className="flex flex-col gap-1.5 border-t border-line pt-4 text-sm">

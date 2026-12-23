@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  Download,
   Megaphone,
   MapPin,
   MessageCircle,
@@ -8,7 +9,7 @@ import {
   Search,
   ShoppingCart,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 
@@ -23,8 +24,11 @@ import { EmptyState, ErrorState } from '@/components/ui/States'
 import { useAdminOrders, useRisk } from '@/hooks/adminQueries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api } from '@/lib/api'
+import { api, errorMessage } from '@/lib/api'
 import { ORDER_STATUSES } from '@/lib/orderStatus'
+import { cn } from '@/lib/utils'
+import { newOrders, useNewOrders } from '@/store/newOrdersStore'
+import { changedFields } from '@/lib/changes'
 import { formatDate, formatPrice, pick } from '@/lib/formatters'
 import type { Order, OrderStatus } from '@/lib/types'
 import { confirmMessage, customerWhatsapp } from '@/lib/whatsapp'
@@ -52,12 +56,17 @@ function OrderDrawer({
     }
   }
   const save = useMutation({
-    mutationFn: () => api.admin.updateOrder(order!.id, { status, adminNotes: notes }),
+    mutationFn: async () => {
+      // Only what was edited: another admin may have moved the order since.
+      const changes = changedFields(order!, { status, adminNotes: notes })
+      return Object.keys(changes).length ? api.admin.updateOrder(order!.id, changes) : order!
+    },
     onSuccess: () => {
       toast.success(t('admin.orders.updated'))
       void qc.invalidateQueries({ queryKey: ['admin'] })
       onClose()
     },
+    onError: (e) => toast.error(errorMessage(t, e)),
   })
   return (
     <Sheet
@@ -93,6 +102,7 @@ function OrderDrawer({
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <a
+                data-testid="order-call"
                 href={`tel:${order.customer.phone}`}
                 className="inline-flex h-9 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-paper hover:bg-ink-2"
               >
@@ -100,6 +110,7 @@ function OrderDrawer({
                 {t('admin.orders.call')}
               </a>
               <a
+                data-testid="order-whatsapp"
                 href={customerWhatsapp(order.customer.phone, confirmMessage(order))}
                 target="_blank"
                 rel="noreferrer"
@@ -171,7 +182,11 @@ function OrderDrawer({
           </div>
           <label className="flex flex-col gap-1.5">
             <span className="text-sm font-semibold">{t('admin.orders.changeStatus')}</span>
-            <Select value={status} onChange={(e) => setStatus(e.target.value as OrderStatus)}>
+            <Select
+              name="status"
+              value={status}
+              onChange={(e) => setStatus(e.target.value as OrderStatus)}
+            >
               {ORDER_STATUSES.map((s) => (
                 <option key={s} value={s}>
                   {t(`track.status.${s}`)}
@@ -181,7 +196,13 @@ function OrderDrawer({
           </label>
           <label className="flex flex-col gap-1.5">
             <span className="text-sm font-semibold">{t('admin.orders.adminNotes')}</span>
-            <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
+            <Textarea
+              name="adminNotes"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              rows={3}
+              maxLength={5000}
+            />
           </label>
         </div>
       )}
@@ -197,6 +218,8 @@ export default function OrdersPage() {
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Order | null>(null)
   const [flaggedOnly, setFlaggedOnly] = useState(false)
+  const [exporting, setExporting] = useState(false)
+  const { highlighted } = useNewOrders()
   const all = useAdminOrders()
   const risk = useRisk()
   const query = useQuery({
@@ -209,6 +232,33 @@ export default function OrdersPage() {
   }
 
   const count = (s: OrderStatus) => all.data?.filter((o) => o.status === s).length
+  const isNew = (o: Order) => highlighted.includes(o.id)
+  const open = (o: Order) => {
+    newOrders.unhighlight(o.id)
+    setSelected(o)
+  }
+
+  // Looking at the list counts as seeing the new orders (the bell resets).
+  useEffect(() => newOrders.markSeen(), [])
+
+  const exportCsv = async () => {
+    setExporting(true)
+    try {
+      const blob = await api.admin.exportOrders({ status, search })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`
+      document.body.append(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch (e) {
+      toast.error(errorMessage(t, e))
+    } finally {
+      setExporting(false)
+    }
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -236,19 +286,30 @@ export default function OrdersPage() {
             />
             {t('admin.orders.flaggedOnly')}
           </label>
-          <label className="relative flex-1 lg:w-80 lg:flex-none">
-            <span className="sr-only">{t('admin.orders.search')}</span>
-            <Search
-              className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
-              aria-hidden
-            />
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t('admin.orders.search')}
-              className="h-10 rounded-full ps-10 text-sm"
-            />
-          </label>
+          <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              loading={exporting}
+              onClick={() => void exportCsv()}
+              icon={<Download className="size-4" aria-hidden />}
+            >
+              {t('admin.orders.export')}
+            </Button>
+            <label className="relative flex-1 lg:w-80 lg:flex-none">
+              <span className="sr-only">{t('admin.orders.search')}</span>
+              <Search
+                className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+                aria-hidden
+              />
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t('admin.orders.search')}
+                className="h-10 rounded-full ps-10 text-sm"
+              />
+            </label>
+          </div>
         </div>
       </div>
 
@@ -283,15 +344,20 @@ export default function OrdersPage() {
                   {list.data?.map((o) => (
                     <tr
                       key={o.id}
-                      className="cursor-pointer hover:bg-mist"
-                      onClick={() => setSelected(o)}
+                      data-testid="order-row"
+                      data-new={isNew(o) || undefined}
+                      className={cn(
+                        'cursor-pointer hover:bg-mist',
+                        isNew(o) && 'bg-saffron-100/60 hover:bg-saffron-100',
+                      )}
+                      onClick={() => open(o)}
                     >
                       <td className="px-5 py-3">
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation()
-                            setSelected(o)
+                            open(o)
                           }}
                           aria-label={t('admin.orders.open', { code: o.publicCode })}
                           className="tabular font-semibold text-ink hover:underline"
@@ -299,6 +365,11 @@ export default function OrdersPage() {
                         >
                           {o.publicCode}
                         </button>
+                        {isNew(o) && (
+                          <span className="ms-2 rounded-full bg-saffron-400 px-2 py-0.5 text-[0.65rem] font-semibold text-ink">
+                            {t('admin.newOrders.badge')}
+                          </span>
+                        )}
                       </td>
                       <td className="px-5 py-3">
                         <span className="block font-medium">{o.customer.fullName}</span>
@@ -334,12 +405,22 @@ export default function OrdersPage() {
                 <li key={o.id}>
                   <button
                     type="button"
-                    onClick={() => setSelected(o)}
-                    className="flex w-full items-start justify-between gap-3 p-4 text-start hover:bg-mist"
+                    data-testid="order-card"
+                    data-new={isNew(o) || undefined}
+                    onClick={() => open(o)}
+                    className={cn(
+                      'flex w-full items-start justify-between gap-3 p-4 text-start hover:bg-mist',
+                      isNew(o) && 'bg-saffron-100/60',
+                    )}
                   >
                     <span className="min-w-0">
                       <span className="tabular block font-semibold" dir="ltr">
                         {o.publicCode}
+                        {isNew(o) && (
+                          <span className="ms-2 rounded-full bg-saffron-400 px-2 py-0.5 text-[0.65rem] font-semibold text-ink">
+                            {t('admin.newOrders.badge')}
+                          </span>
+                        )}
                       </span>
                       <span className="block truncate text-sm text-muted">
                         {o.customer.fullName}, {o.customer.city}
@@ -359,7 +440,7 @@ export default function OrdersPage() {
           </>
         )}
       </Panel>
-      <OrderDrawer order={selected} onClose={() => setSelected(null)} onOpen={setSelected} />
+      <OrderDrawer order={selected} onClose={() => setSelected(null)} onOpen={open} />
     </div>
   )
 }

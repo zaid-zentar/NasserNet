@@ -2,7 +2,7 @@
 
 NasserNet is a Cash on Delivery (COD) online store built for the Moroccan market. This monorepo holds the React storefront/admin client, the FastAPI backend, and project documentation.
 
-> **Status:** foundation in progress — the frontend scaffold and the FastAPI health/API skeleton are in place; business features are not implemented yet.
+> **Status:** storefront, admin and API are complete and tested locally; not deployed. See `docs/progress.md`.
 
 ## Structure
 
@@ -33,12 +33,18 @@ npm run dev
 
 Runs at http://localhost:5173. See `frontend/README.md` for scripts and conventions.
 
+### Everything at once, without any account
+
+After installing both parts below, `npm --prefix frontend run demo` starts the storefront
+(http://127.0.0.1:5173), the API (port 8000) and a local sign-in with sample products in
+memory. The test accounts are in `scripts/emulator_users.json`.
+
 ### Backend (Python 3.11)
 
 ```powershell
 cd backend
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```

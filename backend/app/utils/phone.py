@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import re
 
+# ASCII digits only: \d would also accept Arabic-Indic digits, stored as another number.
 # Mobile (6, 7) and landline (5) numbers in any of the three usual prefixes.
-MOROCCAN_PHONE_PATTERN = re.compile(r"^(?:\+212|00212|0)[5-7]\d{8}$")
+MOROCCAN_PHONE_PATTERN = re.compile(r"^(?:\+212|00212|0)[5-7][0-9]{8}$")
 
 # Separators people type between digit groups: "06 12-34.56 78", "(0)6...".
 _SEPARATORS = re.compile(r"[\s.\-()/]")
@@ -37,7 +38,7 @@ def phone_search_digits(query: str) -> str:
     return digits
 
 
-_E164 = re.compile(r"^\+[1-9]\d{7,14}$")
+_E164 = re.compile(r"^\+[1-9][0-9]{7,14}$")
 
 
 def normalize_whatsapp_number(value: str) -> str:

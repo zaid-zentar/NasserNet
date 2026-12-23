@@ -1,12 +1,16 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import { Suspense } from 'react'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 
 import App from '@/App'
 import i18n from '@/i18n'
 
 describe('App', () => {
+  // The page is a lazy chunk: compile it first, so the time limits below measure
+  // rendering and not how busy the computer is.
+  beforeAll(() => import('@/pages/shop/HomePage'), 60_000)
+
   it('renders the storefront home page with the hero and trust bar', async () => {
     await i18n.changeLanguage('en')
     render(

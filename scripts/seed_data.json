@@ -1,0 +1,1002 @@
+{
+  "settings": {
+    "storeName": "NasserNet",
+    "whatsappNumber": "+212600000000",
+    "deliveryFee": 35,
+    "freeDeliveryThreshold": 499,
+    "announcementBanner": {
+      "fr": "Livraison gratuite dès 499 MAD · Paiement à la livraison partout au Maroc",
+      "en": "Free delivery from 499 MAD · Cash on delivery across Morocco",
+      "ar": "توصيل مجاني ابتداءً من 499 درهم · الدفع عند الاستلام في جميع أنحاء المغرب"
+    },
+    "socialLinks": {
+      "facebook": null,
+      "instagram": null,
+      "tiktok": null,
+      "youtube": null
+    }
+  },
+  "categories": [
+    {
+      "id": "fashion",
+      "slug": "fashion",
+      "name": {
+        "fr": "Mode",
+        "en": "Fashion",
+        "ar": "الأزياء"
+      },
+      "image": "local:photos/category-fashion",
+      "order": 1
+    },
+    {
+      "id": "shoes",
+      "slug": "shoes",
+      "name": {
+        "fr": "Chaussures",
+        "en": "Shoes",
+        "ar": "الأحذية"
+      },
+      "image": "local:photos/category-shoes",
+      "order": 2
+    },
+    {
+      "id": "electronics",
+      "slug": "electronics",
+      "name": {
+        "fr": "Audio & high-tech",
+        "en": "Audio & tech",
+        "ar": "الصوتيات والتقنية"
+      },
+      "image": "local:photos/category-electronics",
+      "order": 3
+    },
+    {
+      "id": "phones",
+      "slug": "phones",
+      "name": {
+        "fr": "Téléphones",
+        "en": "Phones",
+        "ar": "الهواتف"
+      },
+      "image": "local:photos/category-phones",
+      "order": 4
+    },
+    {
+      "id": "home",
+      "slug": "home",
+      "name": {
+        "fr": "Maison & cuisine",
+        "en": "Home & kitchen",
+        "ar": "المنزل والمطبخ"
+      },
+      "image": "local:photos/category-home",
+      "order": 5
+    },
+    {
+      "id": "beauty",
+      "slug": "beauty",
+      "name": {
+        "fr": "Beauté",
+        "en": "Beauty",
+        "ar": "الجمال"
+      },
+      "image": "local:photos/category-beauty",
+      "order": 6
+    },
+    {
+      "id": "watches",
+      "slug": "watches",
+      "name": {
+        "fr": "Montres & lunettes",
+        "en": "Watches & eyewear",
+        "ar": "الساعات والنظارات"
+      },
+      "image": "local:photos/category-watches",
+      "order": 7
+    },
+    {
+      "id": "bags",
+      "slug": "bags",
+      "name": {
+        "fr": "Sacs",
+        "en": "Bags",
+        "ar": "الحقائب"
+      },
+      "image": "local:photos/category-bags",
+      "order": 8
+    }
+  ],
+  "products": [
+    {
+      "id": "kaftan-zellige",
+      "slug": "kaftan-zellige",
+      "title": {
+        "fr": "Caftan brodé Majorelle",
+        "en": "Majorelle embroidered kaftan",
+        "ar": "قفطان مطرز ماجوريل"
+      },
+      "description": {
+        "fr": "Caftan en crêpe fluide, galon doré brodé à la main sur le devant et les manches. Coupe droite, se porte avec ou sans ceinture.",
+        "en": "Flowing crepe kaftan with hand-embroidered gold trim along the front and sleeves. Straight cut, worn with or without a belt.",
+        "ar": "قفطان من الكريب الانسيابي بشريط ذهبي مطرز يدويًا على الواجهة والأكمام. قصة مستقيمة تُلبس بحزام أو بدونه."
+      },
+      "categoryId": "fashion",
+      "images": [
+        "local:products/kaftan-zellige-1",
+        "local:products/kaftan-zellige-2"
+      ],
+      "priceBefore": 890,
+      "priceAfter": 649,
+      "stock": 4,
+      "variants": [
+        {
+          "size": "S",
+          "color": null
+        },
+        {
+          "size": "M",
+          "color": null
+        },
+        {
+          "size": "L",
+          "color": null
+        },
+        {
+          "size": "XL",
+          "color": null
+        }
+      ],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 1140
+        },
+        {
+          "qty": 3,
+          "price": 1560
+        }
+      ],
+      "boughtTogether": [
+        "babouche-saffron",
+        "smartwatch-sport"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "kaftan-emerald",
+      "slug": "kaftan-emerald",
+      "title": {
+        "fr": "Caftan émeraude Fès",
+        "en": "Fès emerald kaftan",
+        "ar": "قفطان فاس الزمردي"
+      },
+      "description": {
+        "fr": "Satin émeraude, sfifa dorée et boutons tressés. Doublure respirante pour les longues soirées.",
+        "en": "Emerald satin with gold sfifa trim and braided buttons. Breathable lining for long evenings.",
+        "ar": "ساتان زمردي مع سفيفة ذهبية وأزرار مضفورة. بطانة تسمح بمرور الهواء للسهرات الطويلة."
+      },
+      "categoryId": "fashion",
+      "images": [
+        "local:products/kaftan-emerald-1",
+        "local:products/kaftan-emerald-2"
+      ],
+      "priceBefore": 1190,
+      "priceAfter": 990,
+      "stock": 18,
+      "variants": [
+        {
+          "size": "S",
+          "color": null
+        },
+        {
+          "size": "M",
+          "color": null
+        },
+        {
+          "size": "L",
+          "color": null
+        }
+      ],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "headphones-studio",
+        "teapot-silver"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "djellaba-sand",
+      "slug": "djellaba-sand",
+      "title": {
+        "fr": "Djellaba lin sable",
+        "en": "Sand linen djellaba",
+        "ar": "جلابة كتان رملية"
+      },
+      "description": {
+        "fr": "Djellaba en lin lavé, légère et facile à entretenir. Capuche et poches latérales.",
+        "en": "Washed linen djellaba, light and easy to care for. Hood and side pockets.",
+        "ar": "جلابة من الكتان المغسول، خفيفة وسهلة العناية. بقلنسوة وجيوب جانبية."
+      },
+      "categoryId": "fashion",
+      "images": [
+        "local:products/djellaba-sand-1",
+        "local:products/djellaba-sand-2"
+      ],
+      "priceBefore": 590,
+      "priceAfter": 459,
+      "stock": 32,
+      "variants": [
+        {
+          "size": "M",
+          "color": null
+        },
+        {
+          "size": "L",
+          "color": null
+        },
+        {
+          "size": "XL",
+          "color": null
+        },
+        {
+          "size": "XXL",
+          "color": null
+        }
+      ],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "headphones-sky",
+        "tajine-clay"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "sneaker-urban",
+      "slug": "sneaker-urban",
+      "title": {
+        "fr": "Baskets Urban gris perle",
+        "en": "Urban sneakers, pearl grey",
+        "ar": "حذاء رياضي أوربان رمادي"
+      },
+      "description": {
+        "fr": "Tige en mesh respirant, semelle amortissante et lacets plats. Taille normalement.",
+        "en": "Breathable mesh upper, cushioned sole and flat laces. True to size.",
+        "ar": "جزء علوي من شبك يسمح بالتهوية، نعل مريح ورباط مسطح. المقاس عادي."
+      },
+      "categoryId": "shoes",
+      "images": [
+        "local:products/sneaker-urban-1",
+        "local:products/sneaker-urban-2"
+      ],
+      "priceBefore": 499,
+      "priceAfter": 349,
+      "stock": 22,
+      "variants": [
+        {
+          "size": "39",
+          "color": null
+        },
+        {
+          "size": "40",
+          "color": null
+        },
+        {
+          "size": "41",
+          "color": null
+        },
+        {
+          "size": "42",
+          "color": null
+        },
+        {
+          "size": "43",
+          "color": null
+        },
+        {
+          "size": "44",
+          "color": null
+        }
+      ],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 615
+        },
+        {
+          "qty": 3,
+          "price": 840
+        }
+      ],
+      "boughtTogether": [
+        "speaker-mini",
+        "lantern-brass"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "sneaker-runner",
+      "slug": "sneaker-runner",
+      "title": {
+        "fr": "Running Atlas rouge",
+        "en": "Atlas running shoes, red",
+        "ar": "حذاء الجري أطلس أحمر"
+      },
+      "description": {
+        "fr": "Chaussure de course légère (240 g), drop 8 mm, semelle en caoutchouc adhérente.",
+        "en": "Lightweight running shoe (240 g), 8 mm drop, grippy rubber outsole.",
+        "ar": "حذاء جري خفيف (240 غ)، فرق ارتفاع 8 مم، نعل مطاطي ثابت."
+      },
+      "categoryId": "shoes",
+      "images": [
+        "local:products/sneaker-runner-1",
+        "local:products/sneaker-runner-2"
+      ],
+      "priceBefore": 650,
+      "priceAfter": 429,
+      "stock": 3,
+      "variants": [
+        {
+          "size": "40",
+          "color": null
+        },
+        {
+          "size": "41",
+          "color": null
+        },
+        {
+          "size": "42",
+          "color": null
+        },
+        {
+          "size": "43",
+          "color": null
+        }
+      ],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "phone-pro",
+        "perfume-rose"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "babouche-saffron",
+      "slug": "babouche-saffron",
+      "title": {
+        "fr": "Babouches cuir safran",
+        "en": "Saffron leather babouches",
+        "ar": "بلغة جلدية بلون الزعفران"
+      },
+      "description": {
+        "fr": "Cuir de chèvre tanné à Fès, coutures à la main, semelle souple.",
+        "en": "Goat leather tanned in Fès, hand-stitched, soft sole.",
+        "ar": "جلد ماعز مدبوغ في فاس، خياطة يدوية ونعل لين."
+      },
+      "categoryId": "shoes",
+      "images": [
+        "local:products/babouche-saffron-1",
+        "local:products/babouche-saffron-2"
+      ],
+      "priceBefore": 260,
+      "priceAfter": 199,
+      "stock": 45,
+      "variants": [
+        {
+          "size": "38",
+          "color": null
+        },
+        {
+          "size": "39",
+          "color": null
+        },
+        {
+          "size": "40",
+          "color": null
+        },
+        {
+          "size": "41",
+          "color": null
+        },
+        {
+          "size": "42",
+          "color": null
+        },
+        {
+          "size": "43",
+          "color": null
+        }
+      ],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "earbuds-air",
+        "argan-cream"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "headphones-studio",
+      "slug": "headphones-studio",
+      "title": {
+        "fr": "Casque Studio ANC noir",
+        "en": "Studio ANC headphones, black",
+        "ar": "سماعة ستوديو بعزل الضوضاء سوداء"
+      },
+      "description": {
+        "fr": "Réduction de bruit active, 40 h d’autonomie, charge USB-C, coussinets mémoire de forme.",
+        "en": "Active noise cancelling, 40 h battery, USB-C charging, memory-foam cushions.",
+        "ar": "عزل نشط للضوضاء، بطارية 40 ساعة، شحن USB-C، وسائد من الإسفنج المرن."
+      },
+      "categoryId": "electronics",
+      "images": [
+        "local:products/headphones-studio-1",
+        "local:products/headphones-studio-2"
+      ],
+      "priceBefore": 1290,
+      "priceAfter": 899,
+      "stock": 9,
+      "variants": [],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 1580
+        },
+        {
+          "qty": 3,
+          "price": 2160
+        }
+      ],
+      "boughtTogether": [
+        "smartwatch-sport",
+        "perfume-oud"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "headphones-sky",
+      "slug": "headphones-sky",
+      "title": {
+        "fr": "Casque sans fil Sky",
+        "en": "Sky wireless headphones",
+        "ar": "سماعة سكاي اللاسلكية"
+      },
+      "description": {
+        "fr": "Bluetooth 5.3, 30 h d’autonomie, pliable avec housse de transport.",
+        "en": "Bluetooth 5.3, 30 h battery, folds into a carry pouch.",
+        "ar": "بلوتوث 5.3، بطارية 30 ساعة، قابلة للطي مع حقيبة."
+      },
+      "categoryId": "electronics",
+      "images": [
+        "local:products/headphones-sky-1",
+        "local:products/headphones-sky-2"
+      ],
+      "priceBefore": 549,
+      "priceAfter": 379,
+      "stock": 27,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "teapot-silver",
+        "watch-classic"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "speaker-mini",
+      "slug": "speaker-mini",
+      "title": {
+        "fr": "Enceinte Bluetooth Mini",
+        "en": "Mini Bluetooth speaker",
+        "ar": "مكبر صوت بلوتوث صغير"
+      },
+      "description": {
+        "fr": "Son 360°, résistante aux éclaboussures (IPX6), 12 h d’autonomie.",
+        "en": "360° sound, splash resistant (IPX6), 12 h battery.",
+        "ar": "صوت 360 درجة، مقاوم للرذاذ (IPX6)، بطارية 12 ساعة."
+      },
+      "categoryId": "electronics",
+      "images": [
+        "local:products/speaker-mini-1",
+        "local:products/speaker-mini-2"
+      ],
+      "priceBefore": 399,
+      "priceAfter": 249,
+      "stock": 2,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "tajine-clay",
+        "sunglasses-aviator"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "phone-pro",
+      "slug": "phone-pro",
+      "title": {
+        "fr": "Smartphone Nova 6,7\" 256 Go",
+        "en": "Nova 6.7\" smartphone, 256 GB",
+        "ar": "هاتف نوفا 6.7 بوصة 256 جيجا"
+      },
+      "description": {
+        "fr": "Écran AMOLED 120 Hz, triple capteur 50 MP, batterie 5000 mAh, double SIM. Garantie 12 mois.",
+        "en": "120 Hz AMOLED screen, 50 MP triple camera, 5000 mAh battery, dual SIM. 12-month warranty.",
+        "ar": "شاشة AMOLED بتردد 120 هرتز، كاميرا ثلاثية 50 ميغابكسل، بطارية 5000 مللي أمبير، شريحتان. ضمان 12 شهرًا."
+      },
+      "categoryId": "phones",
+      "images": [
+        "local:products/phone-pro-1",
+        "local:products/phone-pro-2"
+      ],
+      "priceBefore": 3990,
+      "priceAfter": 3290,
+      "stock": 11,
+      "variants": [
+        {
+          "size": null,
+          "color": "Bleu nuit"
+        },
+        {
+          "size": null,
+          "color": "Graphite"
+        }
+      ],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 5790
+        },
+        {
+          "qty": 3,
+          "price": 7895
+        }
+      ],
+      "boughtTogether": [
+        "lantern-brass",
+        "watch-steel"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "earbuds-air",
+      "slug": "earbuds-air",
+      "title": {
+        "fr": "Écouteurs sans fil Air",
+        "en": "Air true wireless earbuds",
+        "ar": "سماعات إير اللاسلكية"
+      },
+      "description": {
+        "fr": "Écouteurs sans fil, boîtier de charge compact, 24 h d’écoute au total.",
+        "en": "True wireless earbuds, compact charging case, 24 h total listening.",
+        "ar": "سماعات لاسلكية بعلبة شحن صغيرة، 24 ساعة استماع إجمالية."
+      },
+      "categoryId": "phones",
+      "images": [
+        "local:products/earbuds-air-1",
+        "local:products/earbuds-air-2"
+      ],
+      "priceBefore": 349,
+      "priceAfter": 219,
+      "stock": 60,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "perfume-rose",
+        "handbag-cognac"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "smartwatch-sport",
+      "slug": "smartwatch-sport",
+      "title": {
+        "fr": "Montre connectée Sport",
+        "en": "Sport smartwatch",
+        "ar": "ساعة ذكية رياضية"
+      },
+      "description": {
+        "fr": "Suivi cardio et sommeil, GPS, 7 jours d’autonomie, bracelet silicone.",
+        "en": "Heart-rate and sleep tracking, GPS, 7-day battery, silicone strap.",
+        "ar": "تتبع نبضات القلب والنوم، GPS، بطارية 7 أيام، سوار سيليكون."
+      },
+      "categoryId": "phones",
+      "images": [
+        "local:products/smartwatch-sport-1",
+        "local:products/smartwatch-sport-2"
+      ],
+      "priceBefore": 790,
+      "priceAfter": 549,
+      "stock": 14,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "argan-cream",
+        "backpack-city"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "teapot-silver",
+      "slug": "teapot-silver",
+      "title": {
+        "fr": "Théière berrad ciselée",
+        "en": "Engraved berrad teapot",
+        "ar": "براد منقوش"
+      },
+      "description": {
+        "fr": "Théière en maillechort ciselé, 1 L, poignée isolée. Pour le thé à la menthe de tous les jours.",
+        "en": "Engraved nickel-silver teapot, 1 L, insulated handle. For everyday mint tea.",
+        "ar": "براد من المعدن المنقوش، 1 لتر، مقبض عازل. لأتاي النعناع كل يوم."
+      },
+      "categoryId": "home",
+      "images": [
+        "local:products/teapot-silver-1",
+        "local:products/teapot-silver-2"
+      ],
+      "priceBefore": 320,
+      "priceAfter": 239,
+      "stock": 38,
+      "variants": [],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 420
+        },
+        {
+          "qty": 3,
+          "price": 575
+        }
+      ],
+      "boughtTogether": [
+        "perfume-oud",
+        "handbag-noir"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "tajine-clay",
+      "slug": "tajine-clay",
+      "title": {
+        "fr": "Tajine en terre cuite Safi",
+        "en": "Safi clay tajine",
+        "ar": "طاجين فخاري من آسفي"
+      },
+      "description": {
+        "fr": "Terre cuite émaillée de Safi, 30 cm, compatible gaz et four. Pour 4 à 6 personnes.",
+        "en": "Glazed Safi clay, 30 cm, gas and oven safe. Serves 4 to 6.",
+        "ar": "فخار آسفي المزجج، 30 سم، صالح للغاز والفرن. يكفي من 4 إلى 6 أشخاص."
+      },
+      "categoryId": "home",
+      "images": [
+        "local:products/tajine-clay-1",
+        "local:products/tajine-clay-2"
+      ],
+      "priceBefore": 220,
+      "priceAfter": 169,
+      "stock": 5,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "watch-classic",
+        "kaftan-zellige"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "lantern-brass",
+      "slug": "lantern-brass",
+      "title": {
+        "fr": "Lanterne en laiton ajouré",
+        "en": "Pierced brass lantern",
+        "ar": "فانوس نحاسي مخرم"
+      },
+      "description": {
+        "fr": "Lanterne suspendue en laiton martelé et verre dépoli, ampoule E27 non incluse.",
+        "en": "Hanging lantern in hammered brass and frosted glass, E27 bulb not included.",
+        "ar": "فانوس معلق من النحاس المطروق والزجاج المصنفر، المصباح E27 غير مرفق."
+      },
+      "categoryId": "home",
+      "images": [
+        "local:products/lantern-brass-1",
+        "local:products/lantern-brass-2"
+      ],
+      "priceBefore": 690,
+      "priceAfter": 529,
+      "stock": 7,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "sunglasses-aviator",
+        "kaftan-emerald"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "perfume-rose",
+      "slug": "perfume-rose",
+      "title": {
+        "fr": "Eau de parfum Rose de Kelâa",
+        "en": "Kelâa Rose eau de parfum",
+        "ar": "عطر ورد قلعة مكونة"
+      },
+      "description": {
+        "fr": "Rose de la vallée du Dadès, notes de musc blanc et de bois de cèdre. 100 ml.",
+        "en": "Rose from the Dadès valley, with white musk and cedarwood. 100 ml.",
+        "ar": "ورد وادي دادس مع لمسات المسك الأبيض وخشب الأرز. 100 مل."
+      },
+      "categoryId": "beauty",
+      "images": [
+        "local:products/perfume-rose-1",
+        "local:products/perfume-rose-2"
+      ],
+      "priceBefore": 450,
+      "priceAfter": 329,
+      "stock": 19,
+      "variants": [],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 580
+        },
+        {
+          "qty": 3,
+          "price": 790
+        }
+      ],
+      "boughtTogether": [
+        "watch-steel",
+        "djellaba-sand"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "argan-cream",
+      "slug": "argan-cream",
+      "title": {
+        "fr": "Crème visage à l’argan bio",
+        "en": "Organic argan face cream",
+        "ar": "كريم الوجه بزيت الأركان العضوي"
+      },
+      "description": {
+        "fr": "Huile d’argan pressée à froid d’Essaouira, texture légère, sans parfum ajouté. 50 ml.",
+        "en": "Cold-pressed argan oil from Essaouira, light texture, no added fragrance. 50 ml.",
+        "ar": "زيت أركان معصور على البارد من الصويرة، قوام خفيف، بدون عطر مضاف. 50 مل."
+      },
+      "categoryId": "beauty",
+      "images": [
+        "local:products/argan-cream-1",
+        "local:products/argan-cream-2"
+      ],
+      "priceBefore": 189,
+      "priceAfter": 139,
+      "stock": 80,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "handbag-cognac",
+        "sneaker-urban"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "perfume-oud",
+      "slug": "perfume-oud",
+      "title": {
+        "fr": "Eau de parfum Oud ambré",
+        "en": "Amber oud eau de parfum",
+        "ar": "عطر العود العنبري"
+      },
+      "description": {
+        "fr": "Oud, ambre et safran. Sillage chaud et tenace. 80 ml.",
+        "en": "Oud, amber and saffron. Warm and long-lasting. 80 ml.",
+        "ar": "عود وعنبر وزعفران. أثر دافئ يدوم طويلاً. 80 مل."
+      },
+      "categoryId": "beauty",
+      "images": [
+        "local:products/perfume-oud-1",
+        "local:products/perfume-oud-2"
+      ],
+      "priceBefore": 520,
+      "priceAfter": 520,
+      "stock": 24,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "backpack-city",
+        "sneaker-runner"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "watch-classic",
+      "slug": "watch-classic",
+      "title": {
+        "fr": "Montre classique cuir",
+        "en": "Classic leather watch",
+        "ar": "ساعة كلاسيكية بسوار جلدي"
+      },
+      "description": {
+        "fr": "Boîtier doré 40 mm, mouvement quartz japonais, bracelet cuir véritable, étanche 3 ATM.",
+        "en": "40 mm gold-tone case, Japanese quartz movement, genuine leather strap, 3 ATM water resistant.",
+        "ar": "علبة ذهبية 40 مم، حركة كوارتز يابانية، سوار جلد طبيعي، مقاومة للماء 3 ATM."
+      },
+      "categoryId": "watches",
+      "images": [
+        "local:products/watch-classic-1",
+        "local:products/watch-classic-2"
+      ],
+      "priceBefore": 790,
+      "priceAfter": 499,
+      "stock": 6,
+      "variants": [],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 880
+        },
+        {
+          "qty": 3,
+          "price": 1200
+        }
+      ],
+      "boughtTogether": [
+        "handbag-noir",
+        "babouche-saffron"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "sunglasses-aviator",
+      "slug": "sunglasses-aviator",
+      "title": {
+        "fr": "Lunettes de soleil polarisées",
+        "en": "Polarised sunglasses",
+        "ar": "نظارات شمسية مستقطبة"
+      },
+      "description": {
+        "fr": "Verres polarisés UV400, monture acétate, étui rigide inclus.",
+        "en": "UV400 polarised lenses, acetate frame, hard case included.",
+        "ar": "عدسات مستقطبة UV400، إطار أسيتات، مع علبة صلبة."
+      },
+      "categoryId": "watches",
+      "images": [
+        "local:products/sunglasses-aviator-1",
+        "local:products/sunglasses-aviator-2"
+      ],
+      "priceBefore": 299,
+      "priceAfter": 179,
+      "stock": 50,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "kaftan-zellige",
+        "headphones-studio"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "watch-steel",
+      "slug": "watch-steel",
+      "title": {
+        "fr": "Montre acier minimaliste",
+        "en": "Minimal steel watch",
+        "ar": "ساعة فولاذية بسيطة"
+      },
+      "description": {
+        "fr": "Acier inoxydable brossé 38 mm, verre minéral, bracelet milanais.",
+        "en": "Brushed stainless steel 38 mm, mineral glass, mesh strap.",
+        "ar": "فولاذ مقاوم للصدأ 38 مم، زجاج معدني، سوار شبكي."
+      },
+      "categoryId": "watches",
+      "images": [
+        "local:products/watch-steel-1",
+        "local:products/watch-steel-2"
+      ],
+      "priceBefore": 690,
+      "priceAfter": 590,
+      "stock": 0,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "kaftan-emerald",
+        "headphones-sky"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "handbag-cognac",
+      "slug": "handbag-cognac",
+      "title": {
+        "fr": "Sac à main cuir cognac",
+        "en": "Cognac leather handbag",
+        "ar": "حقيبة يد جلدية بلون الكونياك"
+      },
+      "description": {
+        "fr": "Cuir pleine fleur, fermoir doré, compartiment zippé et bandoulière amovible.",
+        "en": "Full-grain leather, gold clasp, zipped compartment and removable shoulder strap.",
+        "ar": "جلد طبيعي كامل، مشبك ذهبي، جيب بسحاب وحزام كتف قابل للإزالة."
+      },
+      "categoryId": "bags",
+      "images": [
+        "local:products/handbag-cognac-1",
+        "local:products/handbag-cognac-2"
+      ],
+      "priceBefore": 790,
+      "priceAfter": 559,
+      "stock": 8,
+      "variants": [],
+      "quantityOffers": [
+        {
+          "qty": 2,
+          "price": 985
+        },
+        {
+          "qty": 3,
+          "price": 1340
+        }
+      ],
+      "boughtTogether": [
+        "djellaba-sand",
+        "speaker-mini"
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "backpack-city",
+      "slug": "backpack-city",
+      "title": {
+        "fr": "Sac à dos City 20 L",
+        "en": "City backpack 20 L",
+        "ar": "حقيبة ظهر سيتي 20 لتر"
+      },
+      "description": {
+        "fr": "Toile déperlante, poche ordinateur 15\", dos rembourré.",
+        "en": "Water-repellent canvas, 15\" laptop sleeve, padded back.",
+        "ar": "قماش طارد للماء، جيب لحاسوب 15 بوصة، ظهر مبطن."
+      },
+      "categoryId": "bags",
+      "images": [
+        "local:products/backpack-city-1",
+        "local:products/backpack-city-2"
+      ],
+      "priceBefore": 399,
+      "priceAfter": 289,
+      "stock": 31,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "sneaker-urban",
+        "phone-pro"
+      ],
+      "isFeatured": false
+    },
+    {
+      "id": "handbag-noir",
+      "slug": "handbag-noir",
+      "title": {
+        "fr": "Sac cabas noir",
+        "en": "Black tote bag",
+        "ar": "حقيبة تسوق سوداء"
+      },
+      "description": {
+        "fr": "Simili-cuir texturé, grand volume, pochette intérieure assortie.",
+        "en": "Textured faux leather, roomy, matching inner pouch.",
+        "ar": "جلد صناعي محبب، سعة كبيرة، مع جيب داخلي مطابق."
+      },
+      "categoryId": "bags",
+      "images": [
+        "local:products/handbag-noir-1",
+        "local:products/handbag-noir-2"
+      ],
+      "priceBefore": 450,
+      "priceAfter": 349,
+      "stock": 12,
+      "variants": [],
+      "quantityOffers": [],
+      "boughtTogether": [
+        "sneaker-runner",
+        "earbuds-air"
+      ],
+      "isFeatured": false
+    }
+  ]
+}

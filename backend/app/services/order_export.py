@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from collections.abc import Iterable
 
-from app.schemas import Order
+from app.schemas import Order, localized
 
 # Excel needs the BOM to read UTF-8, otherwise Arabic and accents come out garbled.
 UTF8_BOM = "\ufeff"
@@ -29,14 +30,17 @@ COLUMNS = [
     "adminNotes",
 ]
 
-# A cell starting with one of these is run as a formula by spreadsheet apps
-# ("CSV injection"); customer-typed text must never be able to do that.
-_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+# A cell starting with one of these (or its full-width form) is run as a formula by
+# spreadsheet apps ("CSV injection"); customer-typed text must never be able to do that.
+# Excel splits the file on the PC's own list separator (";" on a French Windows), so any
+# separator inside the text may start a new cell too.
+_FORMULA_START = re.compile(r"""(^|[;,\t])([\s"']*)(?=[=+\-@＝＋－＠])""")  # noqa: RUF001
 
 
 def _safe(value: object) -> str:
     text = "" if value is None else str(value)
-    return "'" + text if text.startswith(_FORMULA_PREFIXES) else text
+    # One line per order: a line break could start a new row.
+    return _FORMULA_START.sub(r"\1'\2", " ".join(text.splitlines()))
 
 
 def _items_cell(order: Order) -> str:
@@ -44,8 +48,10 @@ def _items_cell(order: Order) -> str:
     for item in order.items:
         options = [v for v in (item.variant.size, item.variant.color) if v] if item.variant else []
         suffix = f" ({' / '.join(options)})" if options else ""
-        title = getattr(item.title, order.lang)
-        parts.append(f"{item.qty} x {title}{suffix} @ {item.price}")
+        title = localized(item.title, order.lang)
+        # Shown only when a quantity offer made the line cheaper than qty x price.
+        offer = f" = {item.amount}" if item.amount != item.price * item.qty else ""
+        parts.append(f"{item.qty} x {title}{suffix} @ {item.price}{offer}")
     return "; ".join(parts)
 
 

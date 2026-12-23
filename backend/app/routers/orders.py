@@ -1,4 +1,4 @@
-"""Cash-on-Delivery checkout (``POST /api/orders``) and admin order management."""
+"""Cash-on-Delivery checkout (``POST /api/v1/orders``) and admin order management."""
 
 from __future__ import annotations
 
@@ -7,11 +7,22 @@ from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, Response, status
 
-from app.core.rate_limit import order_create_limit
+from app.core.rate_limit import order_create_limit, order_track_limit
 from app.core.security import require_admin
 from app.repositories import OrderFilters
 from app.routers.deps import NotifierDep, OrderServiceDep, no_store
-from app.schemas import Order, OrderCreate, OrderPlaced, OrderStatus, OrderUpdate, Page
+from app.schemas import (
+    CallLog,
+    NewOrdersSummary,
+    Order,
+    OrderCreate,
+    OrderPlaced,
+    OrderStatus,
+    OrderTrack,
+    OrderUpdate,
+    Page,
+    TrackedOrder,
+)
 from app.services.order_export import orders_to_csv
 from app.services.orders import DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE
 
@@ -33,7 +44,7 @@ ToFilter = Annotated[
 ]
 SearchFilter = Annotated[
     str | None,
-    Query(max_length=100, description="Part of the customer name or phone (any format)."),
+    Query(max_length=100, description="Part of the order code, customer name, city or phone."),
 ]
 
 
@@ -81,6 +92,23 @@ def create_order(
     return OrderPlaced(public_code=order.public_code, total=order.total)
 
 
+@router.post(
+    "/track",
+    response_model=TrackedOrder,
+    summary="Track an order",
+    dependencies=[Depends(no_store)],
+    responses={
+        404: {"description": "No order has this code and phone number."},
+        429: {"description": "More than 10 tracking requests from this IP in 10 minutes."},
+    },
+)
+@order_track_limit
+def track_order(request: Request, payload: OrderTrack, service: OrderServiceDep) -> TrackedOrder:
+    """Needs the order code and the phone number used for the order. Returns the status,
+    items and amounts, never the customer's name, address or notes."""
+    return service.track(payload)
+
+
 @admin_router.get("", response_model=Page[Order], summary="List orders")
 def admin_list_orders(
     service: OrderServiceDep,
@@ -126,6 +154,22 @@ def admin_export_orders(
     )
 
 
+@admin_router.get("/summary", response_model=NewOrdersSummary, summary="New orders since a moment")
+def admin_new_orders_summary(
+    service: OrderServiceDep,
+    since: Annotated[
+        datetime,
+        Query(description="Count orders created after this moment (ISO 8601; naive means UTC)."),
+    ],
+) -> NewOrdersSummary:
+    """Polled by the admin every 15 seconds while its tab is visible. One count
+    aggregation and one small query: cheap enough to poll. Send `serverTime` back as
+    the next `since`."""
+    utc_since = _as_utc(since)
+    assert utc_since is not None
+    return service.new_orders_summary(utc_since)
+
+
 @admin_router.get("/{order_id}", response_model=Order, summary="Get an order")
 def admin_get_order(order_id: str, service: OrderServiceDep) -> Order:
     return service.get(order_id)
@@ -133,8 +177,15 @@ def admin_get_order(order_id: str, service: OrderServiceDep) -> Order:
 
 @admin_router.patch("/{order_id}", response_model=Order, summary="Update status or notes")
 def admin_update_order(order_id: str, payload: OrderUpdate, service: OrderServiceDep) -> Order:
-    """Setting `status` to `cancelled` returns the items to stock; a cancelled order is final."""
+    """`cancelled` and `returned` put the items back in stock; such an order is final."""
     return service.update(order_id, payload)
+
+
+@admin_router.post("/{order_id}/calls", response_model=Order, summary="Log a confirmation call")
+def admin_log_call(order_id: str, payload: CallLog, service: OrderServiceDep) -> Order:
+    """The outcome becomes the order's status and the attempt is counted. Only for orders
+    still waiting for a call (`new`, `no_answer`, `postponed`), otherwise 409."""
+    return service.log_call(order_id, payload)
 
 
 @admin_router.delete(

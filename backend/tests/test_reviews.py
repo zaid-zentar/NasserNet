@@ -29,7 +29,7 @@ from tests.test_main import _build_app
 
 ADMIN = {"Authorization": "Bearer admin-token"}
 CUSTOMER = {"Authorization": "Bearer customer-token"}
-URL = "/api/products/prod_1/reviews"
+URL = "/api/v1/products/prod_1/reviews"
 
 
 class Clock:
@@ -109,7 +109,9 @@ def _submit(client: TestClient, **overrides: Any) -> Any:
 
 
 def _approve(client: TestClient, review_id: str, status: str = "approved") -> Any:
-    return client.patch(f"/api/admin/reviews/{review_id}", json={"status": status}, headers=ADMIN)
+    return client.patch(
+        f"/api/v1/admin/reviews/{review_id}", json={"status": status}, headers=ADMIN
+    )
 
 
 # --- Submission -------------------------------------------------------------------
@@ -181,7 +183,7 @@ def test_honeypot_rejects_the_review(
 
 @pytest.mark.parametrize("product_id", ["prod_hidden", "prod_missing"])
 def test_review_of_unknown_or_hidden_product_is_404(client: TestClient, product_id: str) -> None:
-    response = client.post(f"/api/products/{product_id}/reviews", json=_review())
+    response = client.post(f"/api/v1/products/{product_id}/reviews", json=_review())
 
     assert response.status_code == 404
 
@@ -253,7 +255,7 @@ def test_public_reviews_are_paginated_newest_first(
 
 
 def test_reviews_of_a_hidden_product_are_404(client: TestClient) -> None:
-    assert client.get("/api/products/prod_hidden/reviews").status_code == 404
+    assert client.get("/api/v1/products/prod_hidden/reviews").status_code == 404
 
 
 # --- Moderation and rating recomputation ----------------------------------------------
@@ -327,11 +329,11 @@ def test_deleting_an_approved_review_recomputes_the_rating(
     _approve(client, first)
     _approve(client, second)
 
-    assert client.delete(f"/api/admin/reviews/{first}", headers=ADMIN).status_code == 204
+    assert client.delete(f"/api/v1/admin/reviews/{first}", headers=ADMIN).status_code == 204
 
     assert _rating(products)[:2] == (3.0, 1)
     assert first not in reviews.docs
-    assert client.delete(f"/api/admin/reviews/{first}", headers=ADMIN).status_code == 404
+    assert client.delete(f"/api/v1/admin/reviews/{first}", headers=ADMIN).status_code == 404
 
 
 def test_deleting_the_last_approved_review_resets_to_zero(
@@ -340,7 +342,7 @@ def test_deleting_the_last_approved_review_resets_to_zero(
     _submit(client, rating=2)
     (review_id,) = reviews.docs
     _approve(client, review_id)
-    client.delete(f"/api/admin/reviews/{review_id}", headers=ADMIN)
+    client.delete(f"/api/v1/admin/reviews/{review_id}", headers=ADMIN)
 
     assert _rating(products) == (0.0, 0, {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0})
 
@@ -381,7 +383,7 @@ def test_admin_lists_reviews_by_status(client: TestClient, reviews: FakeReviewRe
     _approve(client, ids[0])
 
     def listed(**params: Any) -> list[str]:
-        response = client.get("/api/admin/reviews", params=params, headers=ADMIN)
+        response = client.get("/api/v1/admin/reviews", params=params, headers=ADMIN)
         assert response.status_code == 200
         assert response.headers["cache-control"] == "no-store"
         return [r["id"] for r in response.json()["items"]]
@@ -390,13 +392,13 @@ def test_admin_lists_reviews_by_status(client: TestClient, reviews: FakeReviewRe
     assert listed(status="approved") == [ids[0]]
     assert listed(status="rejected") == []
     assert listed() == [ids[2], ids[1], ids[0]]
-    first = client.get("/api/admin/reviews", params={"limit": 2}, headers=ADMIN).json()
+    first = client.get("/api/v1/admin/reviews", params={"limit": 2}, headers=ADMIN).json()
     rest = client.get(
-        "/api/admin/reviews", params={"limit": 2, "cursor": first["nextCursor"]}, headers=ADMIN
+        "/api/v1/admin/reviews", params={"limit": 2, "cursor": first["nextCursor"]}, headers=ADMIN
     ).json()
     assert [r["id"] for r in rest["items"]] == [ids[0]]
     assert (
-        client.get("/api/admin/reviews", params={"status": "spam"}, headers=ADMIN).status_code
+        client.get("/api/v1/admin/reviews", params={"status": "spam"}, headers=ADMIN).status_code
         == 422
     )
 
@@ -418,9 +420,9 @@ def test_moderating_an_unknown_review_is_404(client: TestClient) -> None:
 @pytest.mark.parametrize(
     ("method", "path", "body"),
     [
-        ("get", "/api/admin/reviews", None),
-        ("patch", "/api/admin/reviews/r1", {"status": "approved"}),
-        ("delete", "/api/admin/reviews/r1", None),
+        ("get", "/api/v1/admin/reviews", None),
+        ("patch", "/api/v1/admin/reviews/r1", {"status": "approved"}),
+        ("delete", "/api/v1/admin/reviews/r1", None),
     ],
 )
 def test_admin_routes_are_admin_only(

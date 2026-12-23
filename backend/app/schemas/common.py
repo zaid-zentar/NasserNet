@@ -98,6 +98,12 @@ class ProductVariant(ApiModel):
     color: str | None = None
 
 
+def localized(text: LocalizedText, lang: Language) -> str:
+    """The text in ``lang``, or in French when that translation was left empty."""
+    value: str = getattr(text, lang)
+    return value or text.fr
+
+
 class PartialUpdateModel(ApiModel):
     """Base for PATCH bodies: every field is optional, but a sent field may not be null.
 

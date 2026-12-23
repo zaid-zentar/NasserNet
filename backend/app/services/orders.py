@@ -8,6 +8,7 @@ subtotal, delivery fee and total from ``settings/store``.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import itertools
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -22,16 +23,25 @@ from app.repositories import (
     SettingsRepository,
 )
 from app.schemas import (
+    AWAITING_CALL_STATUSES,
+    CLOSED_STATUSES,
+    MAX_ADMIN_NOTES,
     MAX_LINE_QTY,
+    CallLog,
     Customer,
+    NewOrderBrief,
+    NewOrdersSummary,
     Order,
     OrderCreate,
     OrderItem,
     OrderItemInput,
+    OrderTrack,
     OrderUpdate,
     Page,
     Product,
     ProductVariant,
+    TrackedOrder,
+    localized,
 )
 from app.services.errors import (
     BusinessRuleError,
@@ -40,6 +50,7 @@ from app.services.errors import (
     NotFoundError,
     ServiceUnavailableError,
 )
+from app.services.pricing import line_total
 from app.services.stats import (
     day_key,
     order_placed_delta,
@@ -52,6 +63,7 @@ DUPLICATE_WINDOW = timedelta(minutes=5)
 EVENT_RETENTION = timedelta(days=90)
 DEFAULT_PAGE_SIZE = 20
 MAX_PAGE_SIZE = 100
+SUMMARY_LATEST = 5
 
 
 class SpamRejectedError(InvalidRequestError):
@@ -61,13 +73,19 @@ class SpamRejectedError(InvalidRequestError):
 class ProductUnavailableError(ConflictError):
     """A product in the cart is missing, inactive, or the variant does not exist."""
 
+    code = "product_unavailable"
+
 
 class OutOfStockError(ConflictError):
     """A product does not have enough stock for the quantity ordered."""
 
+    code = "out_of_stock"
+
 
 class DuplicateOrderError(ConflictError):
     """The same phone ordered the same items within :data:`DUPLICATE_WINDOW`."""
+
+    code = "duplicate_order"
 
 
 def _utcnow() -> datetime:
@@ -137,14 +155,15 @@ def format_public_code(year: int, number: int) -> str:
 
 
 def _search_matcher(search: str | None) -> Callable[[Order], bool]:
-    """Match the customer name (case-insensitive) or phone (any typed format)."""
+    """Match the order code, name or city (any case), or the phone (any typed format)."""
     if not search or not search.strip():
         return lambda _order: True
     text = search.strip().casefold()
     digits = phone_search_digits(search)
 
     def matches(order: Order) -> bool:
-        if text in order.customer.full_name.casefold():
+        fields = (order.public_code, order.customer.full_name, order.customer.city)
+        if any(text in field.casefold() for field in fields):
             return True
         return len(digits) >= 4 and digits in order.customer.phone
 
@@ -194,7 +213,7 @@ class OrderService:
             for product_id, qty in _qty_per_product(lines).items():
                 product = products[product_id]
                 if product.stock < qty:
-                    title = getattr(product.title, payload.lang)
+                    title = localized(product.title, payload.lang)
                     raise OutOfStockError(
                         f"Only {product.stock} left of “{title}”."
                         if product.stock
@@ -202,7 +221,7 @@ class OrderService:
                         details={"productId": product_id, "available": product.stock},
                     )
 
-            subtotal = sum(item.price * item.qty for item in items)
+            subtotal = sum(item.amount for item in items)
             delivery_fee = 0 if subtotal >= store.free_delivery_threshold else store.delivery_fee
             data: dict[str, Any] = {
                 "publicCode": format_public_code(now.year, number),
@@ -216,6 +235,12 @@ class OrderService:
                 "adminNotes": "",
                 "lang": payload.lang,
                 "productIds": sorted(_qty_per_product(lines)),
+                "callAttempts": 0,
+                "lastCallAt": None,
+                "nextCallAt": None,
+                "attribution": (
+                    payload.attribution.model_dump(mode="python") if payload.attribution else None
+                ),
                 "createdAt": now,
                 "updatedAt": now,
             }
@@ -276,7 +301,22 @@ class OrderService:
             title=product.title,
             price=product.price_after,
             qty=line.qty,
+            line_total=line_total(line.qty, product.price_after, product.quantity_offers),
             variant=line.variant,
+        )
+
+    def track(self, payload: OrderTrack) -> TrackedOrder:
+        """The order behind a code, for whoever also knows its phone number.
+
+        A wrong code and a wrong phone give the same answer, so the route cannot be
+        used to learn which codes exist.
+        """
+        order = self._orders.get_by_public_code(payload.code.strip().upper())
+        phone = order.customer.phone if order else ""
+        if order is None or not hmac.compare_digest(phone, payload.phone):
+            raise NotFoundError("No order matches this code and phone number.")
+        return TrackedOrder.model_validate(
+            order.model_dump(include=set(TrackedOrder.model_fields), mode="python")
         )
 
     # --- Admin ----------------------------------------------------------------
@@ -297,6 +337,34 @@ class OrderService:
         next_cursor = items[-1].id if len(matches) > limit else None
         return Page[Order](items=items, next_cursor=next_cursor)
 
+    def new_orders_summary(
+        self, since: datetime, *, limit: int = SUMMARY_LATEST
+    ) -> NewOrdersSummary:
+        """Orders placed after ``since``, for the admin's new-order notifications.
+
+        ``serverTime`` is read before the queries, so an order created while they
+        run is reported by the next poll rather than lost.
+        """
+        now = self._clock()
+        if since > now:
+            since = now
+        latest = self._orders.latest_created_after(since, limit)
+        count = len(latest) if len(latest) < limit else self._orders.count_created_after(since)
+        return NewOrdersSummary(
+            count=count,
+            latest=[
+                NewOrderBrief(
+                    id=order.id,
+                    public_code=order.public_code,
+                    customer_name=order.customer.full_name,
+                    total=order.total,
+                    created_at=order.created_at,
+                )
+                for order in latest
+            ],
+            server_time=now,
+        )
+
     def export(self, filters: OrderFilters, *, search: str | None = None) -> list[Order]:
         """Every matching order, newest first, for the CSV export."""
         return list(self._matching(filters, search, None))
@@ -308,26 +376,52 @@ class OrderService:
         return order
 
     def update(self, order_id: str, payload: OrderUpdate) -> Order:
-        """Change status and/or admin notes. Cancelling returns the stock.
+        """Change status and/or admin notes. Cancelling or returning restocks the items.
 
-        A cancelled order is final: reopening it would have to take the stock
-        again, which may no longer be there. Place a new order instead.
+        Such an order is final: reopening it would have to take the stock again, which
+        may no longer be there. Place a new order instead.
         """
         changes = payload.sent_fields()
         if not changes:
             return self.get(order_id)
+        return self._change(order_id, lambda _order: changes)
+
+    def log_call(self, order_id: str, call: CallLog) -> Order:
+        """Record one confirmation call: its outcome becomes the order's status."""
+
+        def changes(order: Order) -> dict[str, Any]:
+            if order.status not in AWAITING_CALL_STATUSES:
+                raise ConflictError("This order is no longer waiting for a call.")
+            notes = "\n".join(part for part in (order.admin_notes, call.note) if part)
+            if len(notes) > MAX_ADMIN_NOTES:
+                raise BusinessRuleError(f"Notes are longer than {MAX_ADMIN_NOTES} characters.")
+            again = call.outcome in AWAITING_CALL_STATUSES
+            return {
+                "status": call.outcome,
+                "callAttempts": order.call_attempts + 1,
+                "lastCallAt": self._clock(),
+                "nextCallAt": call.next_call_at if again else None,
+                "adminNotes": notes,
+            }
+
+        return self._change(order_id, changes)
+
+    def _change(self, order_id: str, changes_for: Callable[[Order], dict[str, Any]]) -> Order:
+        """Apply changes in a transaction, with the stock and statistics they imply."""
         now = self._clock()
 
         def work(tx: OrderTransaction) -> Order:
             order = tx.get_order(order_id)
             if order is None:
                 raise NotFoundError("Order not found.")
+            changes = changes_for(order)
             new_status = changes.get("status", order.status)
-            if order.status == "cancelled" and new_status != "cancelled":
-                raise ConflictError("A cancelled order cannot be reopened.")
-            cancelling = new_status == "cancelled" and order.status != "cancelled"
+            was_closed = order.status in CLOSED_STATUSES
+            if was_closed and new_status not in CLOSED_STATUSES:
+                raise ConflictError(f"A {order.status} order cannot be reopened.")
+            closing = new_status in CLOSED_STATUSES and not was_closed
 
-            quantities = _qty_per_product(order.items) if cancelling else {}
+            quantities = _qty_per_product(order.items) if closing else {}
             products = tx.get_products(sorted(quantities)) if quantities else {}
 
             for product_id, qty in quantities.items():

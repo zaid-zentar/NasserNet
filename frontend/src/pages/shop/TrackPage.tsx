@@ -1,18 +1,20 @@
 import { useMutation } from '@tanstack/react-query'
-import { Check, PackageSearch } from 'lucide-react'
+import { Check, MessageCircle, PackageSearch } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { Field, Input } from '@/components/ui/Field'
+import { useSettings } from '@/hooks/queries'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api } from '@/lib/api'
+import { api, ApiError, errorMessage } from '@/lib/api'
 import { formatDate, formatPrice, pick } from '@/lib/formatters'
 import type { OrderStatus } from '@/lib/types'
 import { cn } from '@/lib/utils'
+import { whatsappLink } from '@/lib/whatsapp'
 
 const FLOW: OrderStatus[] = ['new', 'confirmed', 'shipped', 'out_for_delivery', 'delivered']
 
@@ -31,7 +33,46 @@ export default function TrackPage() {
     if (code && phone) track.mutate()
   }
 
+  const { data: settings } = useSettings()
   const step = order ? FLOW.indexOf(order.status) : -1
+
+  // A data layer without tracking: the order code goes to the store on WhatsApp.
+  if (!api.features.trackOrder)
+    return (
+      <Container className="max-w-3xl py-10 sm:py-14">
+        <div className="flex items-start gap-4">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-paper-2 text-brand-600">
+            <PackageSearch className="size-7" aria-hidden />
+          </span>
+          <div>
+            <h1 className="font-display text-h1">{t('track.title')}</h1>
+            <p className="mt-2 text-muted">{t('track.byWhatsapp')}</p>
+          </div>
+        </div>
+        <div className="mt-8 flex flex-col items-start gap-4 rounded-3xl border border-line p-5 sm:p-6">
+          {code && (
+            <p className="text-sm">
+              {t('track.code')}:{' '}
+              <span className="tabular font-semibold" dir="ltr">
+                {code}
+              </span>
+            </p>
+          )}
+          <ButtonLink
+            to={whatsappLink(
+              settings?.whatsappNumber,
+              t('track.whatsappText', { code: code || '…' }),
+            )}
+            target="_blank"
+            rel="noreferrer"
+            variant="whatsapp"
+            icon={<MessageCircle className="size-5" aria-hidden />}
+          >
+            {t('common.chatOnWhatsapp')}
+          </ButtonLink>
+        </div>
+      </Container>
+    )
 
   return (
     <Container className="max-w-3xl py-10 sm:py-14">
@@ -82,7 +123,9 @@ export default function TrackPage() {
 
       {track.isError && (
         <p role="alert" className="mt-6 rounded-2xl bg-sale-50 p-4 font-medium text-danger">
-          {t('track.notFound')}
+          {track.error instanceof ApiError && track.error.code === 'not_found'
+            ? t('track.notFound')
+            : errorMessage(t, track.error)}
         </p>
       )}
 
@@ -144,8 +187,8 @@ export default function TrackPage() {
 
           <h2 className="mt-8 mb-3 font-semibold">{t('track.items')}</h2>
           <ul className="flex flex-col gap-2 text-sm">
-            {order.items.map((it) => (
-              <li key={it.productId} className="flex justify-between gap-4">
+            {order.items.map((it, i) => (
+              <li key={i} className="flex justify-between gap-4">
                 <span>
                   {it.qty} × {pick(it.title, lang)}
                 </span>

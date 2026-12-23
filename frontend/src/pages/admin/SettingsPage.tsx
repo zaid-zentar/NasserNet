@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
@@ -7,16 +7,21 @@ import { Panel } from '@/components/admin/Panel'
 import { Button } from '@/components/ui/Button'
 import { Field, Input } from '@/components/ui/Field'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { useSettings } from '@/hooks/queries'
+import { ErrorState } from '@/components/ui/States'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
-import { api } from '@/lib/api'
-import type { Settings, SocialLinks } from '@/lib/types'
+import { api, errorMessage } from '@/lib/api'
+import type { BusinessInfo, Settings, SocialLinks } from '@/lib/types'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
   const qc = useQueryClient()
   useDocumentMeta(t('admin.nav.settings'))
-  const { data } = useSettings()
+  // The saved document (GET /admin/settings), not the cached storefront copy.
+  const query = useQuery({
+    queryKey: ['admin', 'settings'],
+    queryFn: () => api.admin.settings(),
+  })
+  const data = query.data
   const [s, setS] = useState<Settings | null>(null)
   const [source, setSource] = useState<Settings | undefined>(undefined)
   if (data !== source) {
@@ -27,9 +32,12 @@ export default function SettingsPage() {
     mutationFn: () => api.admin.updateSettings(s!),
     onSuccess: (next) => {
       qc.setQueryData(['settings'], next)
+      qc.setQueryData(['admin', 'settings'], next)
       toast.success(t('admin.settings.saved'))
     },
+    onError: (err) => toast.error(errorMessage(t, err)),
   })
+  if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />
   if (!s) return <Skeleton className="h-96 w-full rounded-2xl" />
 
   return (
@@ -62,6 +70,28 @@ export default function SettingsPage() {
               />
             )}
           </Field>
+        </div>
+      </Panel>
+      <Panel title={t('admin.settings.business')}>
+        <p className="-mt-2 mb-4 text-sm text-muted">{t('admin.settings.businessHint')}</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {(['legalName', 'email', 'address', 'ice', 'rc'] as (keyof BusinessInfo)[]).map((k) => (
+            <Field key={k} label={t(`business.${k}`)}>
+              {(p) => (
+                <Input
+                  {...p}
+                  type={k === 'email' ? 'email' : 'text'}
+                  dir={k === 'legalName' || k === 'address' ? 'auto' : 'ltr'}
+                  pattern={k === 'ice' ? '[0-9]{15}' : undefined}
+                  title={k === 'ice' ? t('business.iceHint') : undefined}
+                  value={s.business[k]}
+                  onChange={(e) =>
+                    setS({ ...s, business: { ...s.business, [k]: e.target.value.trimStart() } })
+                  }
+                />
+              )}
+            </Field>
+          ))}
         </div>
       </Panel>
       <Panel title={t('admin.settings.delivery')}>

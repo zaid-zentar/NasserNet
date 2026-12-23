@@ -11,6 +11,11 @@ interface ImportMetaEnv {
   readonly VITE_WHATSAPP_NUMBER?: string
   /** 'true' runs the dev server on the in-browser mock data layer. Ignored by builds. */
   readonly VITE_USE_MOCK?: string
+  /**
+   * Dev server only: `127.0.0.1:9099` points admin sign-in at the Firebase Auth
+   * emulator (used by the e2e tests). Builds ignore it.
+   */
+  readonly VITE_FIREBASE_AUTH_EMULATOR_HOST?: string
 }
 
 interface ImportMeta {

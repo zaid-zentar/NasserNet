@@ -36,20 +36,20 @@ three in sync whenever a field changes.
 
 | Collection | Document path | Document ID | Browser access (Firestore rules) |
 | --- | --- | --- | --- |
-| `products` | `products/{id}` | Auto-generated | Public read; no client writes |
+| `products` | `products/{id}` | Auto-generated | No direct access; storefront reads via FastAPI |
 | `categories` | `categories/{id}` | Auto-generated | No direct access; storefront reads via FastAPI |
 | `orders` | `orders/{id}` | Auto-generated | No direct access; FastAPI only |
-| `reviews` | `reviews/{id}` | Auto-generated | Read only when `status == "approved"`; no client writes |
+| `reviews` | `reviews/{id}` | Auto-generated | No direct access; storefront reads via FastAPI |
 | `events` | `events/{id}` | Auto-generated | No direct access; FastAPI only |
 | `settings` | `settings/store` | Fixed: `store` | No direct access; storefront/admin read via FastAPI |
 | `counters` | `counters/orders-{year}` | Fixed per year | No direct access; FastAPI only |
 | `orderLocks` | `orderLocks/{sha256}` | Hash of phone + items | No direct access; FastAPI only |
+| `blacklist` | `blacklist/{digits}` | Phone without `+` | No direct access; FastAPI only |
 | `dailyStats` | `dailyStats/{YYYY-MM-DD}` | UTC day | No direct access; FastAPI only |
 | `eventDedupe` | `eventDedupe/{sha256}` | Hash of session + product + type | No direct access; FastAPI only |
 
 All writes go through the FastAPI backend (Firebase Admin SDK bypasses Firestore rules).
-The storefront reads products/reviews either through FastAPI or the public rules above;
-categories, settings, orders, events, and admin views are served by FastAPI.
+The rules refuse every direct client read and write; all data is served by FastAPI.
 
 ## `products/{id}`
 
@@ -323,6 +323,7 @@ the admin dashboard updates it through FastAPI.
 | `freeDeliveryThreshold` | integer | Required, `>= 0` | Order subtotal in MAD at or above which delivery is free |
 | `announcementBanner` | `LocalizedText` | Required | Banner text for each of `ar`, `fr`, `en`; empty string hides the banner for that language |
 | `socialLinks` | `SocialLinks` | Required | Social profile URLs |
+| `business` | `BusinessInfo` | Default: empty texts | Seller identity for the legal pages: `legalName`, `email`, `address`, `ice` (15 digits), `rc`. Public. |
 
 `SocialLinks`:
 
@@ -408,6 +409,7 @@ to two days ahead. Enable Firestore TTL on both once per project:
 ```powershell
 gcloud firestore fields ttls update expiresAt --collection-group=events --enable-ttl
 gcloud firestore fields ttls update expiresAt --collection-group=eventDedupe --enable-ttl
+gcloud firestore fields ttls update expiresAt --collection-group=orderLocks --enable-ttl
 ```
 
 TTL deletion runs in the background, usually within a day of expiry.
@@ -464,3 +466,23 @@ firebase deploy --only firestore:indexes
 
 Index builds run asynchronously in Firebase; Firestore may also return a console link
 if a new query needs an index that is not listed here.
+
+## Fields added in December 2026
+
+All have defaults, so documents stored before then still load.
+
+| Document | Field | Type | Notes |
+| --- | --- | --- | --- |
+| product | `quantityOffers` | `{qty, price}[]` | At most 3, `qty` 2 to 10, `price` is the total for `qty` units. The server applies them at checkout. |
+| product | `boughtTogether` | `string[]` | At most 3 product IDs shown as a bundle. |
+| order | `items[].lineTotal` | integer MAD | Line price with offers. Missing means `price * qty`. |
+| order | `callAttempts`, `lastCallAt`, `nextCallAt` | integer, timestamps | Confirmation calls logged by the admin. |
+| order | `attribution` | object or null | `source`, `medium`, `campaign`, `content`, `landingPath`; sent only with analytics consent. |
+| orderLocks | `expiresAt` | timestamp | One day after the order, for the TTL policy. |
+
+Order statuses `cancelled` and `returned` are final: the items go back in stock and the order
+leaves revenue and units sold.
+
+### `blacklist/{digits}`
+
+`phone` (`+212...`), `reason`, `createdAt`. Orders from a listed number are accepted and flagged.

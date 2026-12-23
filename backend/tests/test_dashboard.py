@@ -1,4 +1,4 @@
-"""GET /api/admin/dashboard built from daily stats written by real order and event flows."""
+"""GET /api/v1/admin/dashboard built from daily stats written by real order and event flows."""
 
 from __future__ import annotations
 
@@ -131,7 +131,7 @@ def _place(client: TestClient, product_id: str, qty: int, *, city: str, phone: s
         },
         "lang": "fr",
     }
-    response = client.post("/api/orders", json=body)
+    response = client.post("/api/v1/orders", json=body)
     assert response.status_code == 201, response.text
     return response.json()["publicCode"]
 
@@ -143,7 +143,7 @@ def _order_id(orders: FakeOrderRepository, code: str) -> str:
 def _view(client: TestClient, session: str, *product_ids: str) -> None:
     events = [{"type": "product_view", "productId": pid} for pid in product_ids]
     body = {"sessionId": session, "lang": "fr", "events": events}
-    assert client.post("/api/events", json=body, headers=BROWSER).status_code == 202
+    assert client.post("/api/v1/events", json=body, headers=BROWSER).status_code == 202
 
 
 def test_dashboard_kpis_series_and_top_lists(
@@ -153,7 +153,7 @@ def test_dashboard_kpis_series_and_top_lists(
         _view(client, f"session_{n:04d}", "buds")
     _view(client, "session_0000", "shirt")
     client.post(
-        "/api/events",
+        "/api/v1/events",
         json={
             "sessionId": "session_0001",
             "lang": "fr",
@@ -167,15 +167,17 @@ def test_dashboard_kpis_series_and_top_lists(
     cancelled = _place(client, "buds", 1, city="Fès", phone="0633333333")  # 200 + 30
     clock.now += timedelta(days=1)
     client.patch(
-        f"/api/admin/orders/{_order_id(orders, cancelled)}",
+        f"/api/v1/admin/orders/{_order_id(orders, cancelled)}",
         json={"status": "cancelled"},
         headers=ADMIN,
     )
     client.patch(
-        f"/api/admin/orders/{_order_id(orders, first)}", json={"status": "confirmed"}, headers=ADMIN
+        f"/api/v1/admin/orders/{_order_id(orders, first)}",
+        json={"status": "confirmed"},
+        headers=ADMIN,
     )
 
-    response = client.get("/api/admin/dashboard", params={"range": "7d"}, headers=ADMIN)
+    response = client.get("/api/v1/admin/dashboard", params={"range": "7d"}, headers=ADMIN)
 
     assert response.status_code == 200
     assert response.headers["cache-control"] == "no-store"
@@ -212,7 +214,7 @@ def test_dashboard_kpis_series_and_top_lists(
 def test_dashboard_reads_only_daily_documents(
     client: TestClient, analytics: FakeAnalyticsRepository
 ) -> None:
-    client.get("/api/admin/dashboard", params={"range": "90d"}, headers=ADMIN)
+    client.get("/api/v1/admin/dashboard", params={"range": "90d"}, headers=ADMIN)
 
     (days,) = analytics.daily_reads
     assert len(days) == 90
@@ -226,12 +228,12 @@ def test_city_rule_comes_through_the_dashboard(
     codes = [_place(client, "buds", 1, city="Fès", phone=f"06000000{n:02d}") for n in range(5)]
     for code in codes[:2]:
         client.patch(
-            f"/api/admin/orders/{_order_id(orders, code)}",
+            f"/api/v1/admin/orders/{_order_id(orders, code)}",
             json={"status": "no_answer"},
             headers=ADMIN,
         )
 
-    body = client.get("/api/admin/dashboard", headers=ADMIN).json()
+    body = client.get("/api/v1/admin/dashboard", headers=ADMIN).json()
 
     (city_rule,) = [r for r in body["recommendations"] if r["type"] == "check_city_delivery"]
     assert city_rule["params"] == {
@@ -245,20 +247,20 @@ def test_city_rule_comes_through_the_dashboard(
 def test_dashboard_is_cached_for_sixty_seconds(
     client: TestClient, analytics: FakeAnalyticsRepository, cache_time: ManualTime
 ) -> None:
-    client.get("/api/admin/dashboard", headers=ADMIN)
-    client.get("/api/admin/dashboard", headers=ADMIN)
+    client.get("/api/v1/admin/dashboard", headers=ADMIN)
+    client.get("/api/v1/admin/dashboard", headers=ADMIN)
     assert len(analytics.daily_reads) == 1
 
-    client.get("/api/admin/dashboard", params={"range": "7d"}, headers=ADMIN)
+    client.get("/api/v1/admin/dashboard", params={"range": "7d"}, headers=ADMIN)
     assert len(analytics.daily_reads) == 2  # cached per range
 
     cache_time.value += 61
-    client.get("/api/admin/dashboard", headers=ADMIN)
+    client.get("/api/v1/admin/dashboard", headers=ADMIN)
     assert len(analytics.daily_reads) == 3
 
 
 def test_empty_store_dashboard(client: TestClient) -> None:
-    body = client.get("/api/admin/dashboard", params={"range": "30d"}, headers=ADMIN).json()
+    body = client.get("/api/v1/admin/dashboard", params={"range": "30d"}, headers=ADMIN).json()
 
     assert body["kpis"]["orders"] == 0
     assert body["kpis"]["conversionRate"] == 0.0
@@ -269,14 +271,15 @@ def test_empty_store_dashboard(client: TestClient) -> None:
 
 def test_dashboard_range_is_validated(client: TestClient) -> None:
     assert (
-        client.get("/api/admin/dashboard", params={"range": "1y"}, headers=ADMIN).status_code == 422
+        client.get("/api/v1/admin/dashboard", params={"range": "1y"}, headers=ADMIN).status_code
+        == 422
     )
 
 
 def test_dashboard_is_admin_only(client: TestClient) -> None:
-    assert client.get("/api/admin/dashboard").status_code == 401
+    assert client.get("/api/v1/admin/dashboard").status_code == 401
     customer = {"Authorization": "Bearer customer-token"}
-    assert client.get("/api/admin/dashboard", headers=customer).status_code == 403
+    assert client.get("/api/v1/admin/dashboard", headers=customer).status_code == 403
 
 
 def test_deleting_orders_updates_the_daily_stats(
@@ -285,7 +288,7 @@ def test_deleting_orders_updates_the_daily_stats(
     code = _place(client, "buds", 1, city="Rabat", phone="0644444444")
     order_id = _order_id(orders, code)
 
-    client.delete(f"/api/admin/orders/{order_id}", headers=ADMIN)
+    client.delete(f"/api/v1/admin/orders/{order_id}", headers=ADMIN)
 
     day = orders.daily_stats["2026-12-21"]
     assert day["statusCounts"] == {"new": 0}

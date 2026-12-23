@@ -49,8 +49,9 @@ export interface Product {
   variants: ProductVariant[]
   isActive: boolean
   isFeatured: boolean
-  views: number
-  clicks: number
+  /** Internal counters: only admin responses carry them. */
+  views?: number
+  clicks?: number
   soldCount: number
   ratingAvg: number
   ratingCount: number
@@ -153,6 +154,51 @@ export interface CallLogInput {
   note?: string
 }
 
+/** `POST /orders/track`: what a shopper sees, without any personal data. */
+export type TrackedOrder = Pick<
+  Order,
+  'publicCode' | 'status' | 'items' | 'subtotal' | 'deliveryFee' | 'total' | 'createdAt'
+>
+
+/** One product and a count, in the dashboard lists. */
+export interface ProductMetric {
+  productId: string
+  /** null when the product no longer exists. */
+  title: LocalizedText | null
+  value: number
+}
+
+/** Something the admin should look at, found by the backend's rules. */
+export interface Recommendation {
+  type: string
+  /** null for rules about a city. */
+  productId: string | null
+  /** Translation key under `admin.`, e.g. `dashboard.recommendations.restockNow`. */
+  messageKey: string
+  params: Record<string, string | number>
+  severity: 'high' | 'medium' | 'low'
+}
+
+/** `GET /admin/dashboard`: figures the orders list alone cannot give. */
+export interface DashboardInsights {
+  kpis: {
+    orders: number
+    revenue: number
+    averageOrderValue: number
+    newOrdersWaiting: number
+    /** Orders / sessions with a product view, 0 to 1. */
+    conversionRate: number
+    cancellationRate: number
+    /** Only visitors who accepted analytics cookies are counted. */
+    sessionsWithViews: number
+  }
+  mostViewed: ProductMetric[]
+  lowStock: { productId: string; title: LocalizedText; stock: number }[]
+  recommendations: Recommendation[]
+}
+
+export type DashboardRange = '7d' | '30d' | '90d'
+
 /** A phone number whose orders are blocked or flagged. */
 export interface BlacklistEntry {
   id: string
@@ -181,15 +227,21 @@ export interface Review {
   createdAt: string
 }
 
-/** Body of `POST /reviews`. Reviews start as pending until an admin approves them. */
+/**
+ * Body of `POST /products/{productId}/reviews`. Reviews start as pending until
+ * an admin approves them.
+ */
 export interface ReviewCreate {
   productId: string
   authorName: string
   rating: number
   comment: string
-  photos: string[]
+  /** Only where the data layer supports review photos (`api.features.reviewPhotos`). */
+  photos?: string[]
   /** Used only to check for a delivered order (verified buyer); never shown. */
-  phone: string
+  phone?: string
+  /** Honeypot: a hidden field people never fill in. */
+  website?: string
 }
 
 export type EventType =
@@ -215,6 +267,17 @@ export interface SocialLinks {
   youtube: string | null
 }
 
+/** Who sells, for the contact and legal pages; empty text hides a line. */
+export interface BusinessInfo {
+  legalName: string
+  email: string
+  address: string
+  /** Identifiant commun de l'entreprise, 15 digits. */
+  ice: string
+  /** Trade register number and city. */
+  rc: string
+}
+
 /** Store settings stored in the single document `settings/store`. */
 export interface Settings {
   storeName: string
@@ -226,6 +289,7 @@ export interface Settings {
   /** Announcement banner text per language; empty strings hide the banner. */
   announcementBanner: LocalizedText
   socialLinks: SocialLinks
+  business: BusinessInfo
 }
 
 // ---------------------------------------------------------------------------
@@ -246,6 +310,7 @@ export type ProductSort = 'newest' | 'price_asc' | 'price_desc' | 'best_selling'
  * counters and the timestamps. `priceAfter` must be <= `priceBefore`.
  */
 export interface ProductCreate {
+  /** Empty: the backend generates one from the French title. */
   slug: string
   title: LocalizedText
   description: LocalizedText

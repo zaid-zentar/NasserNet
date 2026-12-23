@@ -34,7 +34,7 @@ __all__ = [
 _DROP_CONTENT_TAGS = frozenset({"script", "style", "noscript", "template", "iframe", "object"})
 
 # Encoded markup such as "&amp;lt;b&amp;gt;" needs one pass per encoding level.
-_MAX_STRIP_PASSES = 5
+_MAX_PASSES = 10
 
 # Bidirectional embedding/override/isolate controls can visually reorder text
 # (for example to disguise a phone number). Plain LRM/RLM marks are kept because
@@ -79,7 +79,7 @@ def _strip_once(value: str) -> str:
 
 def strip_html(value: str) -> str:
     """Remove HTML tags, comments and entities, repeating until nothing changes."""
-    for _ in range(_MAX_STRIP_PASSES):
+    for _ in range(_MAX_PASSES):
         stripped = _strip_once(value)
         if stripped == value:
             break
@@ -104,12 +104,27 @@ def _drop_control_chars(value: str, *, keep_newlines: bool) -> str:
 def sanitize_text(value: str, *, multiline: bool = False) -> str:
     """Return ``value`` as trimmed plain text with all HTML removed.
 
+    Cleaning the result again never changes it. That matters: stored documents are
+    cleaned on every read, so text that kept shrinking could turn into an empty name
+    and make the document unreadable. Text that never settles raises ``ValueError``.
+
     Single-line text collapses every run of whitespace to one space. With
     ``multiline=True`` line breaks are kept, each line is trimmed and runs of
     blank lines are reduced to one.
     """
+    for _ in range(_MAX_PASSES):
+        cleaned = _clean_once(value, multiline=multiline)
+        if cleaned == value:
+            return cleaned
+        value = cleaned
+    raise ValueError("Too much nested markup.")
+
+
+def _clean_once(value: str, *, multiline: bool) -> str:
     text = unicodedata.normalize("NFC", value)
     text = text.replace("\r\n", "\n").replace("\r", "\n")
+    # First: "<\0b>" is not a tag until the control character is gone.
+    text = _drop_control_chars(text, keep_newlines=True)
     text = strip_html(text)
     text = _drop_control_chars(text, keep_newlines=multiline)
 

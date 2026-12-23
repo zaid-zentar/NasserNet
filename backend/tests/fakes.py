@@ -13,8 +13,9 @@ from datetime import UTC, datetime
 from typing import Any, TypeVar
 
 from app.repositories import InvalidCursorError, OrderFilters, ProductQuery, ProductSort
+from app.repositories.blacklist import AlreadyListedError, entry_id
 from app.repositories.orders import counter_id
-from app.schemas import Category, Order, Product, Review, Settings
+from app.schemas import BlacklistEntry, Category, Order, Product, Review, Settings
 from app.services.stats import merge_delta
 
 T = TypeVar("T")
@@ -218,6 +219,12 @@ class FakeOrderRepository:
             return None
         return Order.model_validate({**self.docs[order_id], "id": order_id})
 
+    def get_by_public_code(self, public_code: str) -> Order | None:
+        for order_id, doc in self.docs.items():
+            if doc["publicCode"] == public_code:
+                return self.get(order_id)
+        return None
+
     def iter_orders(self, filters: OrderFilters, *, after_id: str | None = None) -> Iterator[Order]:
         if after_id is not None and after_id not in self.docs:
             raise InvalidCursorError(after_id)
@@ -239,6 +246,14 @@ class FakeOrderRepository:
 
     def has_orders_for_product(self, product_id: str) -> bool:
         return any(product_id in doc.get("productIds", []) for doc in self.docs.values())
+
+    def count_created_after(self, since: datetime) -> int:
+        return sum(1 for doc in self.docs.values() if doc["createdAt"] > since)
+
+    def latest_created_after(self, since: datetime, limit: int) -> list[Order]:
+        newer = [i for i in self.docs if self.docs[i]["createdAt"] > since]
+        newer.sort(key=lambda i: (self.docs[i]["createdAt"], i), reverse=True)
+        return [Order.model_validate({**self.docs[i], "id": i}) for i in newer[:limit]]
 
 
 class _FakeReviewTransaction:
@@ -372,6 +387,25 @@ class FakeAnalyticsRepository:
     def count_orders_with_status(self, status: str) -> int:
         docs = self.orders.docs.values() if self.orders else []
         return sum(1 for doc in docs if doc["status"] == status)
+
+
+class FakeBlacklistRepository:
+    def __init__(self) -> None:
+        self.docs: dict[str, dict[str, Any]] = {}
+
+    def list_all(self) -> list[BlacklistEntry]:
+        newest = sorted(self.docs, key=lambda i: self.docs[i]["createdAt"], reverse=True)
+        return [BlacklistEntry.model_validate({**self.docs[i], "id": i}) for i in newest]
+
+    def add(self, *, phone: str, reason: str, created_at: datetime) -> BlacklistEntry:
+        if entry_id(phone) in self.docs:
+            raise AlreadyListedError(phone)
+        data = {"phone": phone, "reason": reason, "createdAt": created_at}
+        self.docs[entry_id(phone)] = data
+        return BlacklistEntry.model_validate({**data, "id": entry_id(phone)})
+
+    def remove(self, entry_id: str) -> bool:
+        return self.docs.pop(entry_id, None) is not None
 
 
 class FakeSettingsRepository:

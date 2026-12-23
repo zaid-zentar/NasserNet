@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { Banknote, Lock, MessageCircle, RotateCcw, ShoppingBag, Truck } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
@@ -14,10 +15,11 @@ import { Img } from '@/components/ui/Img'
 import { EmptyState } from '@/components/ui/States'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
-import { api, ApiError } from '@/lib/api'
+import { analyticsSessionId, track } from '@/lib/analytics'
+import { api, errorMessage } from '@/lib/api'
 import { CITIES } from '@/lib/cities'
 import { formatPrice, normalizeMoroccanPhone, pick } from '@/lib/formatters'
-import { getAttribution } from '@/lib/attribution'
+import { orderAttribution } from '@/lib/attribution'
 import { saveReceipt } from '@/lib/orders'
 import { cart, cartLineTotal, useCartLines, useCartSubtotal } from '@/store/cartStore'
 
@@ -31,8 +33,11 @@ const schema = z.object({
     .refine((v) => v.split(/\s+/).length >= 2, 'fullName'),
   phone: z.string().refine((v) => normalizeMoroccanPhone(v) !== null, 'phone'),
   city: z.string().min(1, 'city'),
-  address: z.string().trim().min(8, 'address'),
+  // Same minimum as the backend (CustomerInput.address).
+  address: z.string().trim().min(10, 'address'),
   notes: z.string().max(300).optional(),
+  /** Honeypot: hidden from people; bots fill it in and the backend refuses the order. */
+  website: z.string().optional(),
 })
 type FormValues = z.infer<typeof schema>
 
@@ -51,9 +56,18 @@ export default function CheckoutPage() {
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     mode: 'onTouched',
-    defaultValues: { notes: '' },
+    defaultValues: { notes: '', website: '' },
   })
 
+  useEffect(() => {
+    if (lines.length) track('checkout_start')
+    // Once per visit of the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // A second tap while the first is still on its way must not place a second
+  // order: the mutation state updates a render later, so a ref guards it.
+  const submitting = useRef(false)
   const place = useMutation({
     mutationFn: (v: FormValues) =>
       api.placeOrder({
@@ -66,8 +80,13 @@ export default function CheckoutPage() {
           notes: v.notes ?? '',
         },
         lang,
-        attribution: getAttribution(),
+        attribution: orderAttribution(),
+        sessionId: analyticsSessionId(),
+        website: v.website ?? '',
       }),
+    onSettled: () => {
+      submitting.current = false
+    },
     onSuccess: (placed, v) => {
       saveReceipt({
         ...placed,
@@ -100,12 +119,7 @@ export default function CheckoutPage() {
     )
 
   const err = (k: keyof FormValues) => (errors[k] ? t(`checkout.errors.${k}`) : undefined)
-  const failure =
-    place.error instanceof ApiError && place.error.message === 'out_of_stock'
-      ? t('checkout.errors.stock')
-      : place.error
-        ? t('checkout.errors.failed')
-        : null
+  const failure = place.error ? errorMessage(t, place.error) : null
 
   return (
     <Container className="pt-4 pb-8 sm:pt-6">
@@ -121,8 +135,15 @@ export default function CheckoutPage() {
       </div>
 
       <form
-        onSubmit={handleSubmit((v) => place.mutate(v))}
+        onSubmit={(e) =>
+          void handleSubmit((v) => {
+            if (submitting.current) return
+            submitting.current = true
+            place.mutate(v)
+          })(e)
+        }
         noValidate
+        data-testid="checkout-form"
         className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-10"
       >
         <div className="flex flex-col gap-6">
@@ -185,8 +206,15 @@ export default function CheckoutPage() {
                 )}
               </Field>
               <Field label={t('checkout.notes')} className="sm:col-span-2">
-                {(p) => <Textarea {...p} {...register('notes')} rows={2} />}
+                {(p) => <Textarea {...p} {...register('notes')} rows={2} maxLength={300} />}
               </Field>
+              {/* Honeypot: off-screen and skipped by keyboard and screen readers. */}
+              <div aria-hidden="true" className="sr-only">
+                <label>
+                  Website
+                  <input type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+                </label>
+              </div>
             </div>
           </section>
 
@@ -260,6 +288,8 @@ export default function CheckoutPage() {
                 size="xl"
                 block
                 loading={place.isPending}
+                disabled={place.isPending}
+                data-testid="place-order"
                 className="h-16 text-lg"
               >
                 {place.isPending ? t('checkout.confirming') : t('checkout.confirm')}

@@ -5,6 +5,7 @@ from typing import Any, Protocol
 from google.cloud.firestore_v1 import Client, DocumentSnapshot, FieldFilter
 
 from app.schemas import Category
+from app.utils.ids import is_document_id
 
 COLLECTION = "categories"
 
@@ -35,6 +36,8 @@ class FirestoreCategoryRepository:
         self._collection = db.collection(COLLECTION)
 
     def get(self, category_id: str) -> Category | None:
+        if not is_document_id(category_id):
+            return None
         snapshot = self._collection.document(category_id).get()
         return category_from_snapshot(snapshot) if snapshot.exists else None
 
