@@ -5,9 +5,10 @@ Tests replace these with ``app.dependency_overrides`` to run without Firestore.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Annotated
 
-from fastapi import Depends, Response
+from fastapi import BackgroundTasks, Depends, Response
 
 from app.core.config import get_settings
 from app.core.firebase import get_db
@@ -74,6 +75,20 @@ def get_order_repository() -> OrderRepository:
 
 def get_notifier() -> Notifier:
     return build_notifier(get_settings())
+
+
+def send_notification(
+    background_tasks: BackgroundTasks, send: Callable[..., None], *args: object
+) -> None:
+    """Run ``send`` after the response, or before it with ``NOTIFY_BEFORE_RESPONSE``.
+
+    Notifiers log their failures and never raise, so an order is never affected; sending
+    first only delays the answer, by five seconds at most.
+    """
+    if get_settings().notify_before_response:
+        send(*args)
+    else:
+        background_tasks.add_task(send, *args)
 
 
 def get_order_service(

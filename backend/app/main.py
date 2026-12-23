@@ -275,6 +275,7 @@ def create_app(
     )
     application.state.limiter = limiter
     application.state.trust_proxy_headers = app_settings.trust_proxy_headers
+    application.state.client_ip_header = app_settings.client_ip_header
 
     # Middleware runs outermost-last-added. Request order, outside in:
     #   RequestLogging -> SecurityHeaders -> CORS -> BodySizeLimit -> routes

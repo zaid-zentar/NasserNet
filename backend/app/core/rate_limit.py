@@ -42,9 +42,13 @@ def client_ip(request: Request) -> str:
 
     When ``TRUST_PROXY_HEADERS`` is on, the right-most ``X-Forwarded-For`` entry is
     used: that is the address the proxy in front of us saw, and the only one a
-    client cannot forge by sending its own header.
+    client cannot forge by sending its own header. ``CLIENT_IP_HEADER`` names a header to
+    read first, for hosts whose own proxies are the last entries.
     """
     if getattr(request.app.state, "trust_proxy_headers", False):
+        header = getattr(request.app.state, "client_ip_header", None)
+        if header and (address := request.headers.get(header, "").strip()):
+            return address
         forwarded = request.headers.get("x-forwarded-for", "")
         candidate = forwarded.rsplit(",", 1)[-1].strip()
         if candidate:
