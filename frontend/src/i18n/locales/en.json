@@ -71,8 +71,6 @@
   "home": {
     "shopByCategory": "Shop by category",
     "flashDeals": "Flash deals",
-    "flashEnds": "Ends in",
-    "flashHint": "New deals every night at midnight",
     "ourSelection": "Our selection",
     "bestSellers": "Best sellers this month",
     "newArrivals": "Just landed",
@@ -820,10 +818,5 @@
     "ice": "ICE",
     "rc": "Trade register (RC)",
     "iceHint": "15 digits"
-  },
-  "time": {
-    "hours": "Hours",
-    "minutes": "Minutes",
-    "seconds": "Seconds"
   }
 }

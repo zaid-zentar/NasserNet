@@ -11,7 +11,6 @@ import { Img } from '@/components/ui/Img'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { ErrorState } from '@/components/ui/States'
 import { useCategories, useProducts } from '@/hooks/queries'
-import { useMidnightCountdown } from '@/hooks/useCountdown'
 import { useDocumentMeta } from '@/hooks/useDocumentTitle'
 import { useLang } from '@/hooks/useLang'
 import { pick } from '@/lib/formatters'
@@ -109,32 +108,6 @@ function CategoryWall() {
   )
 }
 
-function Countdown() {
-  const { t } = useTranslation()
-  const { h, m, s } = useMidnightCountdown()
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const cells = [
-    [pad(h), t('time.hours')],
-    [pad(m), t('time.minutes')],
-    [pad(s), t('time.seconds')],
-  ] as const
-  return (
-    <div className="flex items-center gap-1.5" dir="ltr">
-      <span className="sr-only">
-        {t('home.flashEnds')} {h}:{pad(m)}:{pad(s)}
-      </span>
-      {cells.map(([v, label], i) => (
-        <span key={label} className="flex items-center gap-1.5" aria-hidden>
-          {i > 0 && <span className="text-subtle">:</span>}
-          <span className="tabular grid h-10 min-w-11 place-items-center rounded-xl bg-surface px-2 text-lg font-medium text-ink shadow-xs">
-            {v}
-          </span>
-        </span>
-      ))}
-    </div>
-  )
-}
-
 function DailyDeals() {
   const { t } = useTranslation()
   const { data, isLoading, isError, refetch } = useProducts({
@@ -152,11 +125,8 @@ function DailyDeals() {
             <h2 id="flash-title" className="font-display text-h2 text-ink">
               {t('home.flashDeals')}
             </h2>
-            <p className="mt-3 text-ink-2">{t('home.flashHint')}</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="text-sm text-muted">{t('home.flashEnds')}</span>
-            <Countdown />
             <Link to="/shop?sale=1" className="text-link ms-2 text-sm sm:text-base">
               {t('common.viewAll')}
             </Link>

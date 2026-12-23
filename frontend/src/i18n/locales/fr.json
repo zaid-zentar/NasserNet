@@ -71,8 +71,6 @@
   "home": {
     "shopByCategory": "Acheter par catégorie",
     "flashDeals": "Ventes flash",
-    "flashEnds": "Se termine dans",
-    "flashHint": "Nouvelles offres chaque nuit à minuit",
     "ourSelection": "Notre sélection",
     "bestSellers": "Meilleures ventes du mois",
     "newArrivals": "Tout juste arrivés",
@@ -820,10 +818,5 @@
     "ice": "ICE",
     "rc": "Registre du commerce",
     "iceHint": "15 chiffres"
-  },
-  "time": {
-    "hours": "Heures",
-    "minutes": "Minutes",
-    "seconds": "Secondes"
   }
 }
