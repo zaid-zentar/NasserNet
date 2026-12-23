@@ -10,7 +10,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, Respons
 from app.core.rate_limit import order_create_limit, order_track_limit
 from app.core.security import require_admin
 from app.repositories import OrderFilters
-from app.routers.deps import NotifierDep, OrderServiceDep, no_store
+from app.routers.deps import NotifierDep, OrderServiceDep, no_store, send_notification
 from app.schemas import (
     CallLog,
     NewOrdersSummary,
@@ -87,8 +87,7 @@ def create_order(
     Returns only the public order code and the amount to pay on delivery.
     """
     order = service.place_order(payload)
-    # Runs after the response is sent; it logs failures and never raises.
-    background_tasks.add_task(notifier.notify_new_order, order)
+    send_notification(background_tasks, notifier.notify_new_order, order)
     return OrderPlaced(public_code=order.public_code, total=order.total)
 
 

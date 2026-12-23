@@ -38,6 +38,9 @@ class Settings(BaseSettings):
 
     telegram_bot_token: str | None = Field(default=None, repr=False)
     telegram_chat_id: str | None = None
+    # Send Telegram messages before answering instead of just after. Needed where the
+    # host pauses the app once the response is sent (Cloud Run, Vercel).
+    notify_before_response: bool = False
 
     # Largest request body accepted, in bytes (413 above it). 1 MiB fits any JSON
     # order or review many times over; images go to Cloudinary, not through here.
@@ -50,6 +53,10 @@ class Settings(BaseSettings):
     # Read the client IP from X-Forwarded-For. Enable only behind a proxy that
     # sets that header itself (Vercel does), or clients can spoof their IP.
     trust_proxy_headers: bool = False
+    # With trust_proxy_headers: a header the host's edge always overwrites with the
+    # client IP, such as "CF-Connecting-IP" on Render. It is used when the last
+    # X-Forwarded-For entry is one of the host's own proxies.
+    client_ip_header: str | None = None
 
     @property
     def is_production(self) -> bool:
@@ -140,6 +147,7 @@ class Settings(BaseSettings):
         "cloudinary_api_secret",
         "telegram_bot_token",
         "telegram_chat_id",
+        "client_ip_header",
         mode="before",
     )
     @classmethod

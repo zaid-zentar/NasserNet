@@ -8,7 +8,13 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, Respons
 
 from app.core.rate_limit import review_submit_limit
 from app.core.security import require_admin
-from app.routers.deps import NotifierDep, ReviewServiceDep, no_store, public_cache
+from app.routers.deps import (
+    NotifierDep,
+    ReviewServiceDep,
+    no_store,
+    public_cache,
+    send_notification,
+)
 from app.schemas import (
     Page,
     ProductReviews,
@@ -67,7 +73,7 @@ def submit_review(
     """The review waits for moderation. `messageKey` is a translation key for the
     confirmation, e.g. `reviews.submitted.pending`."""
     review, product = service.submit(product_id, payload)
-    background_tasks.add_task(notifier.notify_new_review, review, product.title.fr)
+    send_notification(background_tasks, notifier.notify_new_review, review, product.title.fr)
     return ReviewSubmitted()
 
 

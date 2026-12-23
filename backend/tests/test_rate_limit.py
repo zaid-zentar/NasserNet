@@ -55,13 +55,14 @@ def admin_stats() -> dict[str, bool]:
     return {"admin": True}
 
 
-def _app(*, trust_proxy_headers: bool = False) -> FastAPI:
+def _app(*, trust_proxy_headers: bool = False, client_ip_header: str | None = None) -> FastAPI:
     settings = Settings(
         _env_file=None,
         env="test",
         allowed_origins=[ALLOWED_ORIGIN],
         firebase_credentials_json=None,
         trust_proxy_headers=trust_proxy_headers,
+        client_ip_header=client_ip_header,
     )
     application = create_app(settings)
     application.add_api_route("/_test/orders", create_order, methods=["POST"])
@@ -228,6 +229,28 @@ def test_forwarded_for_is_ignored_unless_trusted(client: TestClient) -> None:
 
     response = client.post("/_test/orders", headers={"X-Forwarded-For": "203.0.113.200"})
     assert response.status_code == 429
+
+
+def _ip_seen(application: FastAPI, headers: dict[str, str]) -> str:
+    raw = [(name.lower().encode(), value.encode()) for name, value in headers.items()]
+    scope = {"type": "http", "app": application, "headers": raw, "client": ("10.0.0.1", 1)}
+    return client_ip(Request(scope))
+
+
+def test_client_ip_header_wins_over_a_shared_proxy_address() -> None:
+    application = _app(trust_proxy_headers=True, client_ip_header="CF-Connecting-IP")
+    forwarded = {"X-Forwarded-For": "198.51.100.7, 172.70.0.1"}
+
+    assert _ip_seen(application, {**forwarded, "CF-Connecting-IP": "198.51.100.7"}) == (
+        "198.51.100.7"
+    )
+    assert _ip_seen(application, forwarded) == "172.70.0.1"
+
+
+def test_client_ip_header_is_ignored_unless_proxies_are_trusted() -> None:
+    application = _app(client_ip_header="CF-Connecting-IP")
+
+    assert _ip_seen(application, {"CF-Connecting-IP": "198.51.100.7"}) == "10.0.0.1"
 
 
 def test_rate_limited_response_keeps_cors_and_security_headers(client: TestClient) -> None:

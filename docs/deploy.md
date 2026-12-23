@@ -3,6 +3,10 @@
 Nothing here has been run: no service is deployed and no Firebase rule or index is
 published. Follow the steps in order. Commands are PowerShell, from the repository root.
 
+> **Free hosting for the client's store:** follow [client-handover.md](client-handover.md)
+> instead. Vercel's free plan does not allow commercial use, so the Vercel steps below need
+> its paid plan.
+
 | Part | Files | Target |
 | --- | --- | --- |
 | API | `backend/vercel.json`, `backend/api/index.py`, or `backend/Dockerfile` | Vercel, or Docker on Render |
@@ -47,6 +51,8 @@ npx firebase-tools@16.0.1 deploy --only firestore --project YOUR_PROJECT_ID
   answer an error.
 - Turn on the three TTL policies in [data-model.md](data-model.md#retention-ttl-policies).
 - Turn on point-in-time recovery or scheduled backups in the Firestore console.
+- TTL, recovery and backups need the Blaze plan and have no free allowance. Without them the
+  store works, but old visit records stay and lost data cannot be restored.
 
 Create the settings and categories (existing documents are never changed). The script
 uses the project in `backend/.env` and asks you to repeat its ID:

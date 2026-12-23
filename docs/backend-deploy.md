@@ -21,6 +21,8 @@ service (Environment). Values are plain strings.
 | `TELEGRAM_BOT_TOKEN` | **optional** | Bot token from @BotFather, e.g. `123456789:AA...`. Leave empty (or the `your-bot-token` placeholder) to keep notifications off. |
 | `TELEGRAM_CHAT_ID` | **optional** | Chat or channel ID, e.g. `-1001234567890` or `@nassernet_admin`. Both Telegram variables must be set for notifications. |
 | `TRUST_PROXY_HEADERS` | yes behind a proxy | `true` on Vercel and Render, so rate limits count the real client IP from `X-Forwarded-For`. Keep `false` when the app is reached directly. |
+| `CLIENT_IP_HEADER` | on Render | `CF-Connecting-IP`: read before `X-Forwarded-For`, whose last entry there is a proxy. Only set it to a header the host always overwrites. |
+| `NOTIFY_BEFORE_RESPONSE` | on Cloud Run and Vercel | `true`: send the Telegram message before answering, because these hosts pause the app afterwards. |
 | `RATE_LIMIT_ENABLED` | no | `true` (default). |
 | `RATE_LIMIT_STORAGE_URI` | no | `memory://` (default): counters per instance. For limits shared across instances use `redis://host:6379` and add the `redis` package to `requirements.txt`. |
 | `MAX_REQUEST_BODY_BYTES` | no | Default `1048576` (1 MiB). |
@@ -54,10 +56,8 @@ Things to know on serverless:
 
 - In-memory state is per instance: the rate-limit counters (unless Redis is set), the
   60-second dashboard cache and the 10-second `/ready` cache.
-- Telegram messages are sent from a FastAPI background task after the response. On
-  serverless platforms the instance may be frozen right after the response, so check
-  after the first deploy that a test order reaches Telegram. If it does not, use the
-  Docker deployment, where background tasks always finish.
+- Telegram messages are normally sent just after the response. Serverless platforms may
+  freeze the instance at that moment, so set `NOTIFY_BEFORE_RESPONSE=true` there.
 
 ## Docker (Render or any host)
 
